@@ -26,3 +26,6 @@ dist-ssr
 # プロジェクト共通（CLAUDE.mdルール）
 .claude/temp/
 .claude/.cache/
+
+# 取り込み元の生データ（容量大・非コミット。正規化後JSONのみコミット）
+data-src/

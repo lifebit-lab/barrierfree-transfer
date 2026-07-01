@@ -1,6 +1,14 @@
+import facilities from "./facilities.json";
+
 /* 層A：構造データ（駅レイアウト / EV・ES位置 / EV最寄り車両・ドア）
-   ── デモ用サンプル。実データは人力＋利用者報告で育てる前提（設計図 §6）。
+   ── 手動デモ値＋国交省ほこナビDPの実データ🔵。実データは人力＋利用者報告で育てる（設計図 §6）。
    各データに source と verifiedAt を必ず付ける。 */
+
+// ほこナビDP由来の実データ出典を付与（駅直近でEVを確認できた駅のみ🔵）
+const fac = (station) => {
+  const f = facilities[station];
+  return f && f.confidence === "estimated" ? { source: f.source, verifiedAt: f.verifiedAt } : null;
+};
 
 // 入力候補の駅（MVPは主要乗換駅から。実データの拡充に合わせて増やす）
 export const STATIONS = ["渋谷", "新宿", "池袋", "上野", "東京", "新橋", "品川"];
@@ -22,11 +30,11 @@ export const JOURNEYS = {
       {
         type: "ride", line: "JR山手線", color: "#9ACD32", dir: "東京・上野方面",
         cars: 11, recommendedCar: 8, doorNo: null, side: "進行方向 左",
-        evPlace: "中央付近（号車は推定）", evIndex: 7.2,
-        arriveAt: "東京", confidence: "estimated",
+        evPlace: "中央付近（駅直近のEV施設データ未収録・要確認）", evIndex: 7.2,
+        arriveAt: "東京", confidence: "needs_check",
         route: ["降車後 左手のEVで改札階へ", "丸の内側改札へ"],
-        source: ["ODPT 駅施設データ（自動推定）"],
-        verifiedAt: "2026-03", toGate: 60,
+        source: ["国交省 ほこナビDP：東京駅直近のEVは現データに収録なし・要確認"],
+        verifiedAt: "2025-10", toGate: 60,
       },
     ],
   },
@@ -37,11 +45,11 @@ export const JOURNEYS = {
       {
         type: "ride", line: "JR山手線", color: "#9ACD32", dir: "池袋・上野方面（外回り）",
         cars: 11, recommendedCar: 8, doorNo: null, side: "進行方向 右",
-        evPlace: "上野駅 中央付近（要再確認）", evIndex: 6.8,
-        arriveAt: "上野", confidence: "needs_check",
+        evPlace: "上野駅周辺でEV・段差なし経路を確認（下記出典）。ホーム上の号車位置は要確認", evIndex: 6.8,
+        arriveAt: "上野", confidence: "estimated",
         route: ["降車後 右手のEVで改札階へ", "公園口またはしのばず口へ"],
-        source: ["ODPT 駅施設データ（未確認・要再確認）"],
-        verifiedAt: "2024-11", toGate: 55,
+        toGate: 55,
+        ...(fac("上野") || { source: ["（出典未設定）"], verifiedAt: "—" }),
       },
     ],
   },
