@@ -13,8 +13,46 @@ const fac = (station) => {
 // 入力候補の駅（MVPは主要乗換駅から。実データの拡充に合わせて増やす）
 export const STATIONS = ["渋谷", "新宿", "池袋", "上野", "東京", "新橋", "品川"];
 
-// ルートは "出発→到着" をキーに引く。収録が無いペアは⚪フォールバック（設計図 §4）。
-export const JOURNEYS = {
+/* JR山手線ルートの自動生成
+   外回り方向の駅順インデックス（全30駅の実際の並び）。収録済み駅のペアを一括生成する。
+   これにより内回り/外回りを正確に算出（手書きの方向ミスを防ぐ）。 */
+const YAMANOTE_ORDER = { 東京: 0, 品川: 6, 渋谷: 11, 新宿: 14, 池袋: 18, 上野: 26 };
+const YAMANOTE_TOTAL = 30;
+const YAMANOTE_STATIONS = ["東京", "上野", "池袋", "新宿", "渋谷"]; // 施設データ収録済み
+
+function makeYamanote(from, to) {
+  const a = YAMANOTE_ORDER[from], b = YAMANOTE_ORDER[to];
+  const soto = ((b - a) % YAMANOTE_TOTAL + YAMANOTE_TOTAL) % YAMANOTE_TOTAL; // 外回りの歩数
+  const outer = soto <= YAMANOTE_TOTAL - soto;                              // 短い方が実経路
+  const f = facilities[to] || {};
+  const conf = f.confidence === "estimated" ? "estimated" : "needs_check";
+  return {
+    from, to,
+    legs: [
+      {
+        type: "ride", line: "JR山手線", color: "#9ACD32",
+        dir: `${to}方面（${outer ? "外回り" : "内回り"}）`,
+        cars: 11, recommendedCar: null, doorNo: null, side: "",
+        evPlace: conf === "estimated"
+          ? `${to}駅周辺でEV・段差なし経路を確認（下記出典）。ホーム上の号車位置は要確認`
+          : `${to}駅直近のEV施設データは現データに収録なし・要確認`,
+        evIndex: 6, arriveAt: to, confidence: conf,
+        route: ["降車後 EVで改札階へ"],
+        toGate: 60,
+        ...(fac(to) || { source: f.source || ["（出典未設定）"], verifiedAt: f.verifiedAt || "—" }),
+      },
+    ],
+  };
+}
+
+const yamanote = {};
+for (const from of YAMANOTE_STATIONS)
+  for (const to of YAMANOTE_STATIONS)
+    if (from !== to) yamanote[`${from}→${to}`] = makeYamanote(from, to);
+
+// 手動定義ルート（多区間・確認済みなど）。自動生成より優先。
+const HAND = {
+  // フラッグシップ：確認済み🟢の乗換デモ（銀座線→山手線）
   "渋谷→東京": {
     from: "渋谷", to: "東京",
     legs: [
@@ -38,67 +76,10 @@ export const JOURNEYS = {
       },
     ],
   },
-
-  "新宿→上野": {
-    from: "新宿", to: "上野",
-    legs: [
-      {
-        type: "ride", line: "JR山手線", color: "#9ACD32", dir: "池袋・上野方面（外回り）",
-        cars: 11, recommendedCar: 8, doorNo: null, side: "進行方向 右",
-        evPlace: "上野駅周辺でEV・段差なし経路を確認（下記出典）。ホーム上の号車位置は要確認", evIndex: 6.8,
-        arriveAt: "上野", confidence: "estimated",
-        route: ["降車後 右手のEVで改札階へ", "公園口またはしのばず口へ"],
-        toGate: 55,
-        ...(fac("上野") || { source: ["（出典未設定）"], verifiedAt: "—" }),
-      },
-    ],
-  },
-
-  "渋谷→新宿": {
-    from: "渋谷", to: "新宿",
-    legs: [
-      {
-        type: "ride", line: "JR山手線", color: "#9ACD32", dir: "新宿・池袋方面（内回り）",
-        cars: 11, recommendedCar: null, doorNo: null, side: "進行方向 左",
-        evPlace: "新宿駅周辺でEV・段差なし経路を確認（下記出典）。ホーム上の号車位置は要確認", evIndex: 6,
-        arriveAt: "新宿", confidence: "estimated",
-        route: ["降車後 EVで改札階へ", "南口・甲州街道方面はEV経由で"],
-        toGate: 70,
-        ...(fac("新宿") || { source: ["（出典未設定）"], verifiedAt: "—" }),
-      },
-    ],
-  },
-
-  "新宿→池袋": {
-    from: "新宿", to: "池袋",
-    legs: [
-      {
-        type: "ride", line: "JR山手線", color: "#9ACD32", dir: "池袋・田端方面（内回り）",
-        cars: 11, recommendedCar: null, doorNo: null, side: "進行方向 左",
-        evPlace: "池袋駅周辺でEV・段差なし経路を確認（下記出典）。ホーム上の号車位置は要確認", evIndex: 6,
-        arriveAt: "池袋", confidence: "estimated",
-        route: ["降車後 EVで改札階へ", "東口・西口とも段差なし経路あり"],
-        toGate: 60,
-        ...(fac("池袋") || { source: ["（出典未設定）"], verifiedAt: "—" }),
-      },
-    ],
-  },
-
-  "上野→渋谷": {
-    from: "上野", to: "渋谷",
-    legs: [
-      {
-        type: "ride", line: "JR山手線", color: "#9ACD32", dir: "池袋・新宿方面（外回り）",
-        cars: 11, recommendedCar: null, doorNo: null, side: "進行方向 右",
-        evPlace: "渋谷駅周辺でEV・段差なし経路を確認（下記出典）。ホーム上の号車位置は要確認", evIndex: 6,
-        arriveAt: "渋谷", confidence: "estimated",
-        route: ["降車後 EVで改札階へ", "ハチ公口・新南口方面はEV経由で"],
-        toGate: 65,
-        ...(fac("渋谷") || { source: ["（出典未設定）"], verifiedAt: "—" }),
-      },
-    ],
-  },
 };
+
+// ルートは "出発→到着" をキーに引く。収録が無いペアは⚪フォールバック（設計図 §4）。
+export const JOURNEYS = { ...yamanote, ...HAND };
 
 export function findJourney(from, to) {
   if (from === to) return null;
