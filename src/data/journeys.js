@@ -53,6 +53,51 @@ export const JOURNEYS = {
       },
     ],
   },
+
+  "渋谷→新宿": {
+    from: "渋谷", to: "新宿",
+    legs: [
+      {
+        type: "ride", line: "JR山手線", color: "#9ACD32", dir: "新宿・池袋方面（内回り）",
+        cars: 11, recommendedCar: null, doorNo: null, side: "進行方向 左",
+        evPlace: "新宿駅周辺でEV・段差なし経路を確認（下記出典）。ホーム上の号車位置は要確認", evIndex: 6,
+        arriveAt: "新宿", confidence: "estimated",
+        route: ["降車後 EVで改札階へ", "南口・甲州街道方面はEV経由で"],
+        toGate: 70,
+        ...(fac("新宿") || { source: ["（出典未設定）"], verifiedAt: "—" }),
+      },
+    ],
+  },
+
+  "新宿→池袋": {
+    from: "新宿", to: "池袋",
+    legs: [
+      {
+        type: "ride", line: "JR山手線", color: "#9ACD32", dir: "池袋・田端方面（内回り）",
+        cars: 11, recommendedCar: null, doorNo: null, side: "進行方向 左",
+        evPlace: "池袋駅周辺でEV・段差なし経路を確認（下記出典）。ホーム上の号車位置は要確認", evIndex: 6,
+        arriveAt: "池袋", confidence: "estimated",
+        route: ["降車後 EVで改札階へ", "東口・西口とも段差なし経路あり"],
+        toGate: 60,
+        ...(fac("池袋") || { source: ["（出典未設定）"], verifiedAt: "—" }),
+      },
+    ],
+  },
+
+  "上野→渋谷": {
+    from: "上野", to: "渋谷",
+    legs: [
+      {
+        type: "ride", line: "JR山手線", color: "#9ACD32", dir: "池袋・新宿方面（外回り）",
+        cars: 11, recommendedCar: null, doorNo: null, side: "進行方向 右",
+        evPlace: "渋谷駅周辺でEV・段差なし経路を確認（下記出典）。ホーム上の号車位置は要確認", evIndex: 6,
+        arriveAt: "渋谷", confidence: "estimated",
+        route: ["降車後 EVで改札階へ", "ハチ公口・新南口方面はEV経由で"],
+        toGate: 65,
+        ...(fac("渋谷") || { source: ["（出典未設定）"], verifiedAt: "—" }),
+      },
+    ],
+  },
 };
 
 export function findJourney(from, to) {

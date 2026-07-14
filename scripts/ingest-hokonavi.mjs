@@ -27,6 +27,8 @@ const DATASETS = [
     title: "歩行空間ネットワークデータ（渋谷区・渋谷駅、千駄ヶ谷駅周辺／新宿区・新宿駅周辺）", verifiedAt: "2025-10", center: [35.6580, 139.7016] },
   { file: "shibuya_shinjuku", station: "新宿", area: "新宿区・新宿駅周辺",
     title: "歩行空間ネットワークデータ（渋谷区・渋谷駅、千駄ヶ谷駅周辺／新宿区・新宿駅周辺）", verifiedAt: "2025-10", center: [35.6896, 139.7006] },
+  { file: "ikebukuro", station: "池袋", area: "豊島区池袋駅周辺",
+    title: "歩行空間ネットワークデータ（池袋駅周辺）", verifiedAt: "2025-10", center: [35.7295, 139.7109] },
 ];
 
 const load = (f) => JSON.parse(readFileSync(join(SRC, f), "utf8")).features;
