@@ -10,8 +10,13 @@ const CAR_NOTE = {
 /* 看板要素：号車位置ストリップ（EV最寄りを強調） */
 export default function CarStrip({ cars, recommendedCar, doorNo, evIndex, conf, side, dir }) {
   const k = CONF[conf];
-  const showCar = conf === "confirmed";
-  const arr = Array.from({ length: cars }, (_, i) => i + 1);
+  // 確信度だけでなく号車データの実在も要求する。
+  // データ未整備の駅で「null号車」と読み上げてしまうのを防ぐ
+  const showCar = conf === "confirmed" && Number.isInteger(recommendedCar);
+  const hasCars = Number.isInteger(cars) && cars > 0;
+  // EV位置が不明なら目印を出さない（0扱いで1号車付近に見えてしまう）
+  const hasEv = hasCars && Number.isFinite(evIndex);
+  const arr = hasCars ? Array.from({ length: cars }, (_, i) => i + 1) : [];
   return (
     <div style={{ margin: "14px 0 4px" }}>
       <p className="sr-only">
@@ -19,6 +24,7 @@ export default function CarStrip({ cars, recommendedCar, doorNo, evIndex, conf, 
           ? `EVに最も近いのは${recommendedCar}号車${doorNo ? `の${doorNo}番ドア付近` : ""}です。ここに乗車してください。`
           : "号車は確定していません。"}
       </p>
+      {hasCars && (
       <div aria-hidden="true">
       <div style={{
         display: "flex", justifyContent: "space-between",
@@ -27,16 +33,18 @@ export default function CarStrip({ cars, recommendedCar, doorNo, evIndex, conf, 
         <span>{side}</span><span>{dir} ⸺</span>
       </div>
 
-      {/* エレベーター位置マーカー */}
-      <div style={{ position: "relative", height: 18 }}>
-        <div style={{
-          position: "absolute", left: `calc(${(evIndex / cars) * 100}% )`,
-          transform: "translateX(-50%)", top: 0,
-          fontSize: 10, color: T.soft, fontWeight: 700, whiteSpace: "nowrap",
-        }}>
-          ⬾ EV
+      {/* エレベーター位置マーカー（位置が分かっている駅だけ） */}
+      {hasEv && (
+        <div style={{ position: "relative", height: 18 }}>
+          <div style={{
+            position: "absolute", left: `calc(${(evIndex / cars) * 100}% )`,
+            transform: "translateX(-50%)", top: 0,
+            fontSize: 10, color: T.soft, fontWeight: 700, whiteSpace: "nowrap",
+          }}>
+            ⬾ EV
+          </div>
         </div>
-      </div>
+      )}
 
       {/* 号車 */}
       <div style={{ display: "flex", gap: 4 }}>
@@ -68,6 +76,7 @@ export default function CarStrip({ cars, recommendedCar, doorNo, evIndex, conf, 
         })}
       </div>
       </div>
+      )}
 
       {!showCar && (
         <div style={{

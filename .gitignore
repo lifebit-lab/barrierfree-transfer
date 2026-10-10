@@ -29,3 +29,6 @@ dist-ssr
 
 # 取り込み元の生データ（容量大・非コミット。正規化後JSONのみコミット）
 data-src/
+
+# wrangler のローカル実行状態（miniflare / ローカルKV）
+.wrangler/

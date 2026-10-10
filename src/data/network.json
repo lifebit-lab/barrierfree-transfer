@@ -1,0 +1,236 @@
+{
+  "_note": "暫定データ。計画 Step 2-2 で ODPT の GTFS-JP から生成した実データに差し替える。駅順は実際どおりだが中間駅を省略しているため所要時間は実際と異なる。この状態で本番公開しないこと。",
+  "lines": {
+    "G": {
+      "name": "東京メトロ銀座線",
+      "color": "#F39700",
+      "operator": "東京メトロ",
+      "cars": 6
+    },
+    "M": {
+      "name": "東京メトロ丸ノ内線",
+      "color": "#E60012",
+      "operator": "東京メトロ",
+      "cars": 6
+    },
+    "E": {
+      "name": "都営大江戸線",
+      "color": "#B6007A",
+      "operator": "東京都交通局",
+      "cars": 8
+    }
+  },
+  "stations": {
+    "渋谷": {
+      "name": "渋谷",
+      "kana": "しぶや",
+      "lines": [
+        "G"
+      ],
+      "lat": 35.658,
+      "lon": 139.7016,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京メトロ バリアフリー設備の設置状況"
+      ],
+      "verifiedAt": "2026-10"
+    },
+    "表参道": {
+      "name": "表参道",
+      "kana": "おもてさんどう",
+      "lines": [
+        "G"
+      ],
+      "lat": 35.6652,
+      "lon": 139.7124,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京メトロ バリアフリー設備の設置状況"
+      ],
+      "verifiedAt": "2026-10"
+    },
+    "青山一丁目": {
+      "name": "青山一丁目",
+      "kana": "あおやまいっちょうめ",
+      "lines": [
+        "G",
+        "E"
+      ],
+      "lat": 35.6726,
+      "lon": 139.7239,
+      "stepFree": true,
+      "confidence": "confirmed",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ（都営大江戸線 青山一丁目駅）"
+      ],
+      "verifiedAt": "2026-10"
+    },
+    "赤坂見附": {
+      "name": "赤坂見附",
+      "kana": "あかさかみつけ",
+      "lines": [
+        "G",
+        "M"
+      ],
+      "lat": 35.6774,
+      "lon": 139.737,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京メトロ バリアフリー設備の設置状況"
+      ],
+      "verifiedAt": "2026-10"
+    },
+    "新橋": {
+      "name": "新橋",
+      "kana": "しんばし",
+      "lines": [
+        "G"
+      ],
+      "lat": 35.6665,
+      "lon": 139.7583,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京メトロ バリアフリー設備の設置状況"
+      ],
+      "verifiedAt": "2026-10"
+    },
+    "銀座": {
+      "name": "銀座",
+      "kana": "ぎんざ",
+      "lines": [
+        "G",
+        "M"
+      ],
+      "lat": 35.6717,
+      "lon": 139.764,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京メトロ バリアフリー設備の設置状況"
+      ],
+      "verifiedAt": "2026-10"
+    },
+    "国会議事堂前": {
+      "name": "国会議事堂前",
+      "kana": "こっかいぎじどうまえ",
+      "lines": [
+        "M"
+      ],
+      "lat": 35.6738,
+      "lon": 139.7452,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京メトロ バリアフリー設備の設置状況"
+      ],
+      "verifiedAt": "2026-10"
+    },
+    "六本木": {
+      "name": "六本木",
+      "kana": "ろっぽんぎ",
+      "lines": [
+        "E"
+      ],
+      "lat": 35.6627,
+      "lon": 139.7314,
+      "stepFree": true,
+      "confidence": "confirmed",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ（都営大江戸線 六本木駅）"
+      ],
+      "verifiedAt": "2026-10"
+    }
+  },
+  "edges": [
+    {
+      "from": "渋谷",
+      "to": "表参道",
+      "lineId": "G",
+      "minutes": 2
+    },
+    {
+      "from": "表参道",
+      "to": "青山一丁目",
+      "lineId": "G",
+      "minutes": 2
+    },
+    {
+      "from": "青山一丁目",
+      "to": "赤坂見附",
+      "lineId": "G",
+      "minutes": 2
+    },
+    {
+      "from": "赤坂見附",
+      "to": "新橋",
+      "lineId": "G",
+      "minutes": 4
+    },
+    {
+      "from": "新橋",
+      "to": "銀座",
+      "lineId": "G",
+      "minutes": 2
+    },
+    {
+      "from": "赤坂見附",
+      "to": "国会議事堂前",
+      "lineId": "M",
+      "minutes": 2
+    },
+    {
+      "from": "国会議事堂前",
+      "to": "銀座",
+      "lineId": "M",
+      "minutes": 4
+    },
+    {
+      "from": "青山一丁目",
+      "to": "六本木",
+      "lineId": "E",
+      "minutes": 2
+    }
+  ],
+  "transfers": [
+    {
+      "station": "青山一丁目",
+      "fromLine": "G",
+      "toLine": "E",
+      "minutes": 5,
+      "stepFree": true,
+      "confidence": "confirmed",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ（都営大江戸線 青山一丁目駅）"
+      ],
+      "verifiedAt": "2026-10"
+    },
+    {
+      "station": "赤坂見附",
+      "fromLine": "G",
+      "toLine": "M",
+      "minutes": 3,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京メトロ のりかえ案内"
+      ],
+      "verifiedAt": "2026-10"
+    },
+    {
+      "station": "銀座",
+      "fromLine": "G",
+      "toLine": "M",
+      "minutes": 4,
+      "stepFree": null,
+      "confidence": "needs_check",
+      "source": [
+        "東京メトロ のりかえ案内（段差なし経路は未確認）"
+      ],
+      "verifiedAt": "2026-10"
+    }
+  ]
+}

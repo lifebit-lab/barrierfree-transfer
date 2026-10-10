@@ -1,21 +1,21 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { ArrowDownUp, MoveRight, Accessibility, Baby, Footprints, Check, CircleHelp, ExternalLink, WifiOff } from "lucide-react";
 import { T } from "./tokens";
-import { STATIONS, findJourney, PROFILES } from "./data/journeys";
+import network from "./data/network.json";
+import { PROFILES } from "./data/profiles";
+import { stationList } from "./lib/stations";
+import { findRoute } from "./lib/route";
+import { toCards, arrivalStepFree } from "./lib/journey";
 import RideCard from "./components/RideCard";
+import StationPicker from "./components/StationPicker";
 
 const PROFILE_ICONS = { wheel: Accessibility, baby: Baby, slow: Footprints };
-
-const selStyle = {
-  width: "100%", fontSize: 16, fontWeight: 800, color: T.ink,
-  padding: "9px 10px", borderRadius: 10, border: `1px solid ${T.line}`,
-  background: T.card, appearance: "none", cursor: "pointer",
-};
 
 export default function App() {
   const [profile, setProfile] = useState("wheel");
   const [from, setFrom] = useState("渋谷");
-  const [to, setTo] = useState("東京");
+  const [to, setTo] = useState("六本木");
+  const [aggs, setAggs] = useState({});
   const [live, setLive] = useState({ state: "loading" });
   const [online, setOnline] = useState(typeof navigator === "undefined" ? true : navigator.onLine);
 
@@ -39,10 +39,29 @@ export default function App() {
     return () => clearTimeout(t);
   }, [online]);
 
+  const stationOptions = useMemo(() => stationList(network), []);
+
   const pNote = PROFILES.find((p) => p.id === profile)?.note;
-  const journey = findJourney(from, to);
+  // 層A（network.json）の上で経路を解き、画面の部品が受け取る形に変換する
+  const route = useMemo(() => findRoute(network, from, to, profile), [from, to, profile]);
+  const cards = useMemo(() => toCards(network, route), [route]);
+  const stepFree = arrivalStepFree(network, route);
+  // 出発駅のEVが未確認なら「EVでホームへ」とは言えない
+  const originStepFree = network.stations[from]?.stepFree ?? null;
   const swap = () => { setFrom(to); setTo(from); };
-  const evWarn = online && live.state === "ready" && journey?.legs.some((l) => l.arriveAt === live.evDownAt);
+  const evWarn = online && live.state === "ready" && cards.some((c) => c.arriveAt === live.evDownAt);
+
+  // 利用者報告の集計を取り、確信度の表示に反映する（オフライン時は層Aのまま）
+  useEffect(() => {
+    if (!online || cards.length === 0) return;
+    const q = cards.map((c) => `target=${encodeURIComponent(c.target)}`).join("&");
+    let alive = true;
+    fetch(`/api/confidence?${q}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && d?.aggs) setAggs(d.aggs); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [cards, online]);
 
   return (
     <div style={{ minHeight: "100vh", background: T.bg, fontFamily: T.font, color: T.ink }}>
@@ -79,12 +98,7 @@ export default function App() {
           padding: 14, marginBottom: 14,
         }}>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 10 }}>
-            <label style={{ flex: 1 }}>
-              <div style={{ fontSize: 11, color: T.soft, fontWeight: 700, marginBottom: 4 }}>出発</div>
-              <select value={from} onChange={(e) => setFrom(e.target.value)} style={selStyle}>
-                {STATIONS.map((s) => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </label>
+            <StationPicker label="出発" stations={stationOptions} value={from} onChange={setFrom} />
             <button onClick={swap} aria-label="出発と到着を入れ替え" style={{
               flexShrink: 0, width: 44, height: 44, borderRadius: 10, cursor: "pointer",
               background: "#FBFCFD", border: `1px solid ${T.line}`, color: T.soft,
@@ -92,12 +106,7 @@ export default function App() {
             }}>
               <ArrowDownUp size={18} aria-hidden="true" style={{ transform: "rotate(90deg)" }} />
             </button>
-            <label style={{ flex: 1 }}>
-              <div style={{ fontSize: 11, color: T.soft, fontWeight: 700, marginBottom: 4 }}>到着</div>
-              <select value={to} onChange={(e) => setTo(e.target.value)} style={selStyle}>
-                {STATIONS.map((s) => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </label>
+            <StationPicker label="到着" stations={stationOptions} value={to} onChange={setTo} />
           </div>
           {/* プロフィールチップ */}
           <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
@@ -168,28 +177,45 @@ export default function App() {
           )}
         </div>
 
-        {/* 行程タイムライン（未収録ペアは⚪フォールバック：設計図 §4） */}
-        {journey ? (
+        {/* 行程タイムライン */}
+        {route.ok ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, color: T.soft, fontSize: 12.5, fontWeight: 700, paddingLeft: 2 }}>
-              <Footprints size={15} /> {journey.from}駅 入場 → EVでホームへ
+              <Footprints size={15} aria-hidden="true" />
+              {route.from}駅 入場{originStepFree === true
+                ? " → EVでホームへ"
+                : " → ホームまでの段差なし経路は未確認"}
+              <span style={{ marginLeft: "auto", fontWeight: 800 }}>
+                計{route.totalMinutes}分・乗換{route.transferCount}回
+              </span>
             </div>
-            {journey.legs.map((leg, i) => (
-              <React.Fragment key={i}>
-                <RideCard leg={leg} live={online && live.state === "ready" ? live : null} profileNote={pNote} routeKey={`${from}→${to}`} />
-                {i < journey.legs.length - 1 && (
+            {cards.map((card, i) => (
+              <React.Fragment key={card.target + i}>
+                <RideCard leg={card} live={online && live.state === "ready" ? live : null}
+                  profileNote={pNote} routeKey={`${from}→${to}`} aggs={aggs} />
+                {card.transferAt && (
                   <div style={{ display: "flex", alignItems: "center", gap: 8, color: T.soft, fontSize: 12.5, fontWeight: 700, paddingLeft: 2 }}>
-                    <MoveRight size={15} /> {leg.arriveAt}駅で乗換
+                    <MoveRight size={15} /> {card.transferAt}駅で乗換
                   </div>
                 )}
               </React.Fragment>
             ))}
             <div style={{
-              background: "#F1F5F4", border: `1px solid ${T.line}`, borderRadius: 14,
+              background: stepFree === true ? "#F1F5F4" : T.check + "0E",
+              border: `1px solid ${stepFree === true ? T.line : T.check + "40"}`, borderRadius: 14,
               padding: "12px 14px", fontSize: 13, fontWeight: 700, color: T.ink,
               display: "flex", alignItems: "center", gap: 8,
             }}>
-              <Check size={16} color={T.confirmed} strokeWidth={3} /> {journey.to}駅 到着・段差なし経路
+              {/* 段差なしを名乗れるのは、経路上すべての乗換と到着駅が確認できたときだけ */}
+              {stepFree === true ? (
+                <><Check size={16} color={T.confirmed} strokeWidth={3} aria-hidden="true" />
+                  {route.to}駅 到着・段差なし経路</>
+              ) : (
+                <><CircleHelp size={16} color={T.check} strokeWidth={3} aria-hidden="true" />
+                  {route.to}駅 到着・{stepFree === false
+                    ? "段差なしでの移動は確認できていません"
+                    : "段差なし経路は未確認です"}</>
+              )}
             </div>
           </div>
         ) : (
@@ -197,14 +223,18 @@ export default function App() {
             background: T.card, border: `1px solid ${T.line}`, borderRadius: 16, padding: 18,
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, color: T.soft, fontWeight: 800, fontSize: 14 }}>
-              <CircleHelp size={18} aria-hidden="true" /> {from === to ? "同じ駅が選ばれています" : "この区間はまだ収録できていません"}
+              <CircleHelp size={18} aria-hidden="true" /> {
+                route.reason === "same" ? "同じ駅が選ばれています"
+                  : route.reason === "unknown_station" ? "この駅はまだ収録できていません"
+                    : "この区間をつなぐ経路が見つかりませんでした"
+              }
             </div>
             <div style={{ fontSize: 13, color: T.ink, marginTop: 9, lineHeight: 1.6 }}>
-              {from === to
+              {route.reason === "same"
                 ? "出発と到着に別の駅を選んでください。"
-                : <>正確な号車・EV位置が確認できていないため、<b>このアプリでは案内しません</b>。下記の公式経路検索をご利用ください。利用者の確認報告でこの区間も育てていきます。</>}
+                : <>収録済みの路線だけでは、この区間をつなぐ経路を確認できませんでした。<b>不確かな案内はしません</b>。下記の公式経路検索をご利用ください。</>}
             </div>
-            {from !== to && (
+            {route.reason !== "same" && (
               <a href="https://www.ecomo-rakuraku.jp/ja" target="_blank" rel="noreferrer" style={{
                 display: "inline-flex", alignItems: "center", gap: 6, marginTop: 12,
                 fontSize: 13, fontWeight: 700, color: T.estimated, textDecoration: "none",
