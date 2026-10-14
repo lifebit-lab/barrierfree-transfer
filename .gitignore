@@ -28,7 +28,12 @@ dist-ssr
 .claude/.cache/
 
 # 取り込み元の生データ（容量大・非コミット。正規化後JSONのみコミット）
-data-src/
+# ディレクトリ指定だとGitが中に降りず例外が効かないため data-src/* とする
+data-src/*
+
+# 例外：大江戸線12駅の構内データは2027-03-12に公開終了し再取得できないため保全する
+# （5.8MB → Git内部のzlib圧縮で約1.0MB）
+!data-src/hokonavi-oedo/
 
 # wrangler のローカル実行状態（miniflare / ローカルKV）
 .wrangler/
