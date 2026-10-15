@@ -8,9 +8,11 @@ import Badge from "./Badge";
 import CarStrip from "./CarStrip";
 
 const rbtn = (c) => ({
-  display: "inline-flex", alignItems: "center", gap: 4, cursor: "pointer",
-  fontSize: 12, fontWeight: 700, color: c, background: "transparent",
-  border: `1px solid ${c}55`, borderRadius: 999, padding: "4px 10px",
+  display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 4,
+  cursor: "pointer", fontSize: 12, fontWeight: 700, color: c, background: "transparent",
+  border: `1px solid ${c}55`, borderRadius: 999, padding: "4px 14px",
+  // 運動機能に制約のある利用者が主な対象なので44pxを下回らせない
+  minHeight: 44,
 });
 
 /* 報告済みの対象をセッション内で覚える。
@@ -198,7 +200,7 @@ export default function RideCard({ leg, outages, profileNote, routeKey, aggs }) 
         aria-label={`出典と降車後の導線を${open ? "閉じる" : "開く"}（${leg.verifiedAt}確認・出典${leg.source?.length ?? 0}件）`} style={{
         marginTop: 12, display: "flex", alignItems: "center", gap: 6, width: "100%",
         background: "transparent", border: "none", cursor: "pointer",
-        fontSize: 11.5, color: T.soft, padding: "4px 0", minHeight: 36,
+        fontSize: 11.5, color: T.soft, padding: "4px 0", minHeight: 44,
       }}>
         <span aria-hidden="true">{leg.verifiedAt} 確認 ・ 出典 {leg.source?.length ?? 0}件</span>
         <ChevronDown size={14} aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }} />

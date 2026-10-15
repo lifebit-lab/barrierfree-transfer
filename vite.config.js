@@ -12,7 +12,7 @@ export default defineConfig({
       manifest: {
         name: 'バリアフリー乗換',
         short_name: 'BF乗換',
-        description: 'EV最寄り号車とバリアフリー経路を、電波が弱くても素早く表示',
+        description: '都営地下鉄の段差なし経路と当日のエレベーター運休を、電波が弱くても素早く表示',
         lang: 'ja',
         theme_color: '#0E8C7F',
         background_color: '#F5F7F9',

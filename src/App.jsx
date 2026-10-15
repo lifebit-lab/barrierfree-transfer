@@ -292,7 +292,7 @@ export default function App() {
                 display: "inline-flex", alignItems: "center", gap: 6, marginTop: 12,
                 fontSize: 13, fontWeight: 700, color: T.estimated, textDecoration: "none",
                 background: T.estimated + "10", border: `1px solid ${T.estimated}33`,
-                borderRadius: 999, padding: "8px 14px",
+                borderRadius: 999, padding: "8px 14px", minHeight: 44,
               }}>
                 らくらくおでかけネットで調べる <ExternalLink size={14} />
               </a>
