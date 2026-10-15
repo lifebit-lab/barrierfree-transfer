@@ -64,3 +64,53 @@ describe("駅の選び直し", () => {
       .toEqual([before[1], before[0]]);
   });
 });
+
+/* 収録範囲と出典の表示。CC BY はクレジット表示が義務であり、
+   「デモ」と称し続けることも実データに対して不正確になる。 */
+describe("収録範囲と出典の表示", () => {
+  it("デモ用サンプルデータの表示を出さない", () => {
+    // 層A・層C・報告ループすべてが実データになったため
+    expect(render(<App />).container.textContent).not.toContain("デモ用サンプルデータ");
+  });
+
+  it("収録範囲を駅数つきで示す", () => {
+    const t = render(<App />).container.textContent;
+    expect(t).toContain("収録：都営地下鉄4路線");
+    expect(t).toContain("99駅");
+  });
+
+  it("号車案内が無いことを明示する", () => {
+    // 編成の向きが公開データに無く断定できないため出していない
+    expect(render(<App />).container.textContent).toContain("号車案内は未収録");
+  });
+
+  it("使った出典をすべて表示する", () => {
+    const t = render(<App />).container.textContent;
+    for (const s of ["公共交通オープンデータセンター", "駅基本情報",
+                     "バリアフリー設備一覧", "歩行空間ネットワークデータ"])
+      expect(t, s).toContain(s);
+  });
+
+  it("ライセンス名を表示する", () => {
+    const t = render(<App />).container.textContent;
+    expect(t).toContain("CC BY 4.0");
+    expect(t).toContain("公共データ利用規約");
+  });
+
+  it("使っていない出典を表示しない", () => {
+    const t = render(<App />).container.textContent;
+    expect(t).not.toContain("らくらくおでかけネット");
+    expect(t).not.toContain("東京メトロ");
+  });
+
+  it("推定であることと確認日の所在を断り書きする", () => {
+    const t = render(<App />).container.textContent;
+    expect(t).toContain("実地確認ではありません");
+  });
+
+  it("出典にリンクを張る（出所を辿れるように）", () => {
+    const links = [...render(<App />).container.querySelectorAll("footer a[href]")];
+    expect(links.length).toBeGreaterThanOrEqual(4);
+    for (const a of links) expect(a.getAttribute("rel")).toContain("noreferrer");
+  });
+});

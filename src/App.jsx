@@ -6,6 +6,7 @@ import { PROFILES } from "./data/profiles";
 import { stationList } from "./lib/stations";
 import { findRoute } from "./lib/route";
 import { toCards, arrivalStepFree } from "./lib/journey";
+import { outagesForStations, hasDisruption } from "./lib/live";
 import RideCard from "./components/RideCard";
 import StationPicker from "./components/StationPicker";
 
@@ -28,15 +29,18 @@ export default function App() {
     return () => { window.removeEventListener("online", up); window.removeEventListener("offline", down); };
   }, []);
 
-  // 層C：層A（即時描画）の上に非同期でライブ情報をパッチする想定のシミュレーション
-  // オフライン時は取得しない（層Aは保存済みデータでそのまま動く）
+  /* 層C：層A（即時描画）の上に非同期でライブ情報をパッチする。
+     オフライン時は取得しない（層Aは保存済みデータでそのまま動く）。
+     失敗しても層Aの表示は維持し、取れなかったことを明示する。 */
   useEffect(() => {
     if (!online) return;
     setLive({ state: "loading" });
-    const t = setTimeout(() => {
-      setLive({ state: "ready", trains: "平常運転", evDownAt: "東京" });
-    }, 850);
-    return () => clearTimeout(t);
+    let alive = true;
+    fetch("/api/live")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((d) => { if (alive) setLive({ state: "ready", ...d }); })
+      .catch(() => { if (alive) setLive({ state: "error" }); });
+    return () => { alive = false; };
   }, [online]);
 
   const stationOptions = useMemo(() => stationList(network), []);
@@ -49,7 +53,22 @@ export default function App() {
   // 出発駅のEVが未確認なら「EVでホームへ」とは言えない
   const originStepFree = network.stations[from]?.stepFree ?? null;
   const swap = () => { setFrom(to); setTo(from); };
-  const evWarn = online && live.state === "ready" && cards.some((c) => c.arriveAt === live.evDownAt);
+
+  const liveReady = online && live.state === "ready";
+  // 経路に関係する駅のEV停止だけを見る
+  const routeOutages = useMemo(
+    () => (liveReady ? outagesForStations(live.evOutages, cards.map((c) => c.arriveAt).concat(from)) : []),
+    [liveReady, live.evOutages, cards, from],
+  );
+  // 経路に関わる路線の運行情報
+  const routeLineIds = useMemo(
+    () => new Set(cards.map((c) => c.lineId).filter(Boolean)),
+    [cards],
+  );
+  const routeTrains = liveReady
+    ? (live.trains ?? []).filter((t) => routeLineIds.size === 0 || routeLineIds.has(t.lineId))
+    : [];
+  const disrupted = hasDisruption(routeTrains);
 
   // 利用者報告の集計を取り、確信度の表示に反映する（オフライン時は層Aのまま）
   useEffect(() => {
@@ -83,12 +102,23 @@ export default function App() {
           <h1 style={{ margin: 0, fontSize: 21, fontWeight: 800, letterSpacing: "-.01em" }}>
             バリアフリー乗換
           </h1>
-          <div style={{
-            display: "inline-block", marginTop: 7, fontSize: 11, fontWeight: 700,
-            color: T.check, background: T.check + "12", border: `1px solid ${T.check}33`,
-            borderRadius: 999, padding: "3px 9px",
-          }}>
-            デモ用サンプルデータ（号車等は実データ未確認）
+          {/* 収録範囲と、できないことを最初に示す。
+              号車案内は編成の向きが公開データに無く断定できないため出していない。 */}
+          <div style={{ marginTop: 7, display: "flex", flexWrap: "wrap", gap: 6 }}>
+            <span style={{
+              fontSize: 11, fontWeight: 700,
+              color: T.confirmed, background: T.confirmed + "12",
+              border: `1px solid ${T.confirmed}33`, borderRadius: 999, padding: "3px 9px",
+            }}>
+              収録：都営地下鉄4路線・{Object.keys(network.stations).length}駅
+            </span>
+            <span style={{
+              fontSize: 11, fontWeight: 700,
+              color: T.soft, background: T.unknown + "12",
+              border: `1px solid ${T.unknown}33`, borderRadius: 999, padding: "3px 9px",
+            }}>
+              号車案内は未収録
+            </span>
           </div>
         </div>
 
@@ -153,26 +183,48 @@ export default function App() {
             }}>
               <span style={{ width: 7, height: 7, borderRadius: 99, background: T.check }} />
               最新の運行・EV情報を取得できませんでした（当日要確認）
-              <a href="https://www.tokyometro.jp/safety/barrierfree/index.html" target="_blank" rel="noreferrer" style={{
+              <a href="https://www.kotsu.metro.tokyo.jp/subway/" target="_blank" rel="noreferrer" style={{
                 marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 4,
                 color: T.estimated, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap",
               }}>
-                本日朝の案内 <ExternalLink size={13} />
+                都営交通で確認 <ExternalLink size={13} />
               </a>
             </div>
           ) : (
             <div style={{
-              display: "flex", alignItems: "center", gap: 8,
-              background: T.card, border: `1px solid ${T.line}`, borderRadius: 12,
-              padding: "10px 12px", fontSize: 13, fontWeight: 600,
+              display: "flex", alignItems: "flex-start", gap: 8,
+              background: T.card, border: `1px solid ${disrupted ? T.alert + "40" : T.line}`,
+              borderRadius: 12, padding: "10px 12px", fontSize: 13, fontWeight: 600,
             }}>
-              <span style={{ width: 7, height: 7, borderRadius: 99, background: T.confirmed }} />
-              運行：{live.trains}
-              {evWarn && (
-                <span style={{ color: T.alert, marginLeft: "auto", fontWeight: 700, fontSize: 12.5 }}>
-                  {live.evDownAt}駅 EV一部運休
-                </span>
-              )}
+              <span style={{
+                width: 7, height: 7, borderRadius: 99, marginTop: 5, flexShrink: 0,
+                background: disrupted ? T.alert : T.confirmed,
+              }} />
+              <div style={{ flex: 1, lineHeight: 1.5 }}>
+                {routeTrains.length === 0 ? (
+                  "この経路の運行情報は取得できていません"
+                ) : disrupted ? (
+                  // 乱れている路線だけを出す（平常の路線を並べても判断に使えない）
+                  routeTrains.filter((t) => t.text).map((t) => (
+                    <div key={t.lineId} style={{ color: T.alert }}>
+                      {network.lines[t.lineId]?.name ?? t.lineId}：{t.text}
+                    </div>
+                  ))
+                ) : (
+                  <>運行：平常（経路上の{routeTrains.length}路線）</>
+                )}
+                {routeOutages.length > 0 && (
+                  <div style={{ color: T.alert, fontWeight: 700, marginTop: 4 }}>
+                    本日エレベーター点検：
+                    {[...new Set(routeOutages.map((o) => o.station))].join("、")}
+                  </div>
+                )}
+                {live.partial && (
+                  <div style={{ color: T.check, fontWeight: 600, marginTop: 4, fontSize: 12 }}>
+                    一部の情報を取得できませんでした（{(live.missing ?? []).join("、")}）
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -191,7 +243,8 @@ export default function App() {
             </div>
             {cards.map((card, i) => (
               <React.Fragment key={card.target + i}>
-                <RideCard leg={card} live={online && live.state === "ready" ? live : null}
+                <RideCard leg={card}
+                  outages={routeOutages.filter((o) => o.station === card.arriveAt)}
                   profileNote={pNote} routeKey={`${from}→${to}`} aggs={aggs} />
                 {card.transferAt && (
                   <div style={{ display: "flex", alignItems: "center", gap: 8, color: T.soft, fontSize: 12.5, fontWeight: 700, paddingLeft: 2 }}>
@@ -247,12 +300,29 @@ export default function App() {
           </div>
         )}
 
-        {/* 出典フッター */}
-        <div style={{ marginTop: 22, fontSize: 11, color: T.soft, lineHeight: 1.7 }}>
-          出典：らくらくおでかけネット ／ 東京メトロ・都営 バリアフリー情報 ／
-          国土交通省 ほこナビDP 歩行空間ネットワークデータ（公共データ利用規約 第1.0版）。
-          当日のEV運休は各社「本日朝」案内で要確認。
-        </div>
+        {/* 出典。CC BY はクレジット表示が義務。
+            ハードコードせず network.json が持つ帰属情報から出す。 */}
+        <footer style={{ marginTop: 24, fontSize: 11, color: T.soft, lineHeight: 1.7 }}>
+          <div style={{ fontWeight: 700, marginBottom: 5, color: T.ink }}>出典</div>
+          <ul style={{ margin: 0, paddingLeft: 16 }}>
+            {network._generated.attribution.map((a) => (
+              <li key={a.name} style={{ marginBottom: 3 }}>
+                {a.url ? (
+                  <a href={a.url} target="_blank" rel="noreferrer"
+                    style={{ color: T.estimated, textDecoration: "none" }}>{a.name}</a>
+                ) : a.name}
+                （{a.license}）— {a.used}
+              </li>
+            ))}
+            {liveReady && (live.attribution ?? []).map((a) => (
+              <li key={a} style={{ marginBottom: 3 }}>{a}</li>
+            ))}
+          </ul>
+          <div style={{ marginTop: 9 }}>
+            段差なし情報は事業者の公表内容にもとづく推定で、実地確認ではありません。
+            確認日は各区間に表示しています。当日の状況は駅の案内や連絡先でご確認ください。
+          </div>
+        </footer>
       </div>
     </div>
   );

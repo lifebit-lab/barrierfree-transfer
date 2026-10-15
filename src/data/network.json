@@ -1,11 +1,33 @@
 {
   "_note": "scripts/build-network.mjs が生成。手で編集しないこと。",
   "_generated": {
-    "at": "2026-10-15T00:29:00.234Z",
-    "timetableFetchedAt": "2026-10-15T00:27:53.937Z",
+    "at": "2026-10-15T15:04:51.687Z",
+    "timetableFetchedAt": "2026-10-15T15:04:48.819Z",
     "attribution": [
-      "公共交通オープンデータセンター／東京都交通局（CC BY 4.0）",
-      "東京都交通局 都営地下鉄駅基本情報（CC BY）"
+      {
+        "name": "公共交通オープンデータセンター／東京都交通局",
+        "license": "CC BY 4.0",
+        "used": "路線・駅・駅間所要時間",
+        "url": "https://www.odpt.org/"
+      },
+      {
+        "name": "東京都交通局 都営地下鉄駅基本情報",
+        "license": "CC BY",
+        "used": "駅の読み",
+        "url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000018d0000000053"
+      },
+      {
+        "name": "東京都交通局 地下鉄関連情報 バリアフリー設備一覧",
+        "license": "CC BY",
+        "used": "段差なし判定・ホーム形式・駅の連絡先",
+        "url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000018d0000000059"
+      },
+      {
+        "name": "国土交通省 歩行空間ネットワークデータ（都営大江戸線 各駅）",
+        "license": "公共データ利用規約（第1.0版）",
+        "used": "乗換の段差なし経路の実測",
+        "url": "https://ckan.hokonavi.go.jp/"
+      }
     ],
     "coverage": "都営地下鉄4路線（浅草線・三田線・新宿線・大江戸線）"
   },

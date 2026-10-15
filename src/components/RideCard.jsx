@@ -3,6 +3,7 @@ import { Check, X, ChevronDown, CircleAlert } from "lucide-react";
 import { T, CONF } from "../tokens";
 import { effectiveConfidence } from "../lib/confidence";
 import { transferWarning } from "../lib/journey";
+import { classifyOutages, outageHours } from "../lib/live";
 import Badge from "./Badge";
 import CarStrip from "./CarStrip";
 
@@ -72,13 +73,13 @@ function ReportRow({ target }) {
   );
 }
 
-export default function RideCard({ leg, live, profileNote, routeKey, aggs }) {
+export default function RideCard({ leg, outages, profileNote, routeKey, aggs }) {
   const [open, setOpen] = useState(false);
   const target = leg.target ?? `${routeKey}:${leg.line}@${leg.arriveAt}`;
   // 利用者の報告を反映した確信度。画面はこちらだけを見る
   const eff = effectiveConfidence(leg.confidence, aggs?.[target]);
   const k = CONF[eff.confidence];
-  const evDown = live?.evDownAt === leg.arriveAt;
+  const outageKind = classifyOutages(outages);
   const warn = transferWarning(leg);
   return (
     <div style={{
@@ -141,22 +142,46 @@ export default function RideCard({ leg, live, profileNote, routeKey, aggs }) {
         );
       })()}
 
-      {/* 層C：EV運休のフォールバック */}
-      {evDown && (
-        <div role="alert" style={{
-          marginTop: 12, background: T.alert + "0E", border: `1px solid ${T.alert}40`,
-          borderRadius: 10, padding: "10px 12px",
-        }}>
-          <div style={{ display: "flex", gap: 7, alignItems: "center", color: T.alert, fontWeight: 800, fontSize: 13 }}>
-            <CircleAlert size={15} aria-hidden="true" />本日このEVが運休中
+      {/* 層C：本日のEV点検。設置場所と時間帯は東京都交通局の公開データそのもの */}
+      {outageKind !== "none" && (() => {
+        const broken = outageKind === "route-broken";
+        const c = broken ? T.alert : T.check;
+        const hours = outageHours(outages);
+        return (
+          <div role="alert" style={{
+            marginTop: 12, background: c + "0E", border: `1px solid ${c}40`,
+            borderRadius: 10, padding: "10px 12px",
+          }}>
+            <div style={{ display: "flex", gap: 7, alignItems: "center", color: c, fontWeight: 800, fontSize: 13 }}>
+              <CircleAlert size={15} aria-hidden="true" />
+              {broken
+                ? `本日 ${leg.arriveAt}駅は地上〜ホームのエレベーターが点検で停止します`
+                : `本日 ${leg.arriveAt}駅のエレベーターが点検で停止します`}
+            </div>
+            <ul style={{ margin: "7px 0 0", paddingLeft: 18, fontSize: 12.5, color: T.ink, lineHeight: 1.65 }}>
+              {outages.map((o, i) => (
+                <li key={o.evId ?? i}>
+                  {o.place}
+                  {o.floors ? `（${o.floors}）` : ""}
+                  {o.from && o.to ? ` ${o.from}〜${o.to}` : ""}
+                  {o.stepFreeRoute ? "・段差なし経路のEV" : ""}
+                </li>
+              ))}
+            </ul>
+            <ol style={{ margin: "8px 0 0", paddingLeft: 18, fontSize: 12.5, color: T.ink, lineHeight: 1.65 }}>
+              {broken && <li>この時間帯は段差なしでの乗降が難しくなります。時間をずらすか経路の変更を検討してください</li>}
+              {!broken && <li>他のエレベーターが使えるか駅係員にご確認ください</li>}
+              {leg.tel && <li>事前に駅へ相談できます：{leg.tel}</li>}
+              <li>改札で「{leg.arriveAt}でエレベーター介助」と申し出る（スロープ対応）</li>
+            </ol>
+            {hours && (
+              <div style={{ fontSize: 11.5, color: T.soft, marginTop: 7 }}>
+                点検時間帯 {hours}・出典：東京都交通局 エレベーター点検・工事日程データ
+              </div>
+            )}
           </div>
-          <ol style={{ margin: "7px 0 0", paddingLeft: 18, fontSize: 12.5, color: T.ink, lineHeight: 1.65 }}>
-            <li>1つ隣のEVへ迂回（+3分）</li>
-            <li>EVが使えなければ、車椅子対応エスカレーターの可否を駅係員に確認</li>
-            <li>改札で「{leg.arriveAt}でEV介助」と申し出（スロープ対応）</li>
-          </ol>
-        </div>
-      )}
+        );
+      })()}
 
       {/* プロフィール別の注記 */}
       {profileNote && (

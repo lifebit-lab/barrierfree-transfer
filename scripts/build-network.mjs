@@ -400,9 +400,20 @@ const net = {
   _generated: {
     at: new Date().toISOString(),
     timetableFetchedAt: srcManifest.fetchedAt,
+    /* 実際に使った全ての出典。CC BY はクレジット表示が義務なので、
+       使っているのに書かない／使っていないのに書くのはどちらも誤り。
+       画面に出すのはこの配列（ハードコードするとデータとズレる）。 */
     attribution: [
-      "公共交通オープンデータセンター／東京都交通局（CC BY 4.0）",
-      "東京都交通局 都営地下鉄駅基本情報（CC BY）",
+      { name: "公共交通オープンデータセンター／東京都交通局", license: "CC BY 4.0",
+        used: "路線・駅・駅間所要時間", url: "https://www.odpt.org/" },
+      { name: "東京都交通局 都営地下鉄駅基本情報", license: "CC BY",
+        used: "駅の読み", url: "https://catalog.data.metro.tokyo.lg.jp/dataset/t000018d0000000053" },
+      { name: "東京都交通局 地下鉄関連情報 バリアフリー設備一覧", license: "CC BY",
+        used: "段差なし判定・ホーム形式・駅の連絡先",
+        url: "https://catalog.data.metro.tokyo.lg.jp/dataset/t000018d0000000059" },
+      { name: "国土交通省 歩行空間ネットワークデータ（都営大江戸線 各駅）",
+        license: "公共データ利用規約（第1.0版）",
+        used: "乗換の段差なし経路の実測", url: "https://ckan.hokonavi.go.jp/" },
     ],
     coverage: "都営地下鉄4路線（浅草線・三田線・新宿線・大江戸線）",
   },

@@ -51,6 +51,7 @@ export function toCards(net, route, platformEv = {}) {
 
     cards.push({
       kind: "ride",
+      lineId: leg.lineId,
       line: lineName,
       color: line.color ?? "#8A94A3",
       cars,
@@ -72,6 +73,8 @@ export function toCards(net, route, platformEv = {}) {
       source: basis.source?.length ? basis.source : ["（出典未設定）"],
       verifiedAt: basis.verifiedAt ?? "—",
       stepFree: basis.stepFree ?? null,
+      // 駅員対応を事前に相談できるよう、降車駅の連絡先を持ち回る
+      tel: station.tel ?? null,
 
       transferAt: after ? after.station : null,
       // 駅名が違う乗換では、乗車する駅まで徒歩移動が必要

@@ -222,3 +222,70 @@ describe("乗換の段差なし警告", () => {
     expect(container.querySelector('[role="alert"]')).not.toBeNull();
   });
 });
+
+/* 本日のEV点検。旧実装は「1つ隣のEVへ迂回（+3分）」と出していたが、
+   隣にEVがある根拠もなく+3分の根拠もない作り話だった。
+   公開データにある設置場所・時間帯だけを示すこと。 */
+describe("本日のエレベーター点検", () => {
+  const ev = (place, o = {}) => ({
+    station: "新橋", lineId: "A", evId: `ev-${place}`, floors: o.floors ?? "B1F～B2F",
+    place, date: "2026/10/15", from: "10:00", to: "16:00",
+    stepFreeRoute: o.stepFreeRoute ?? true,
+  });
+  const withOutages = (outages, legOverrides = {}) =>
+    render(
+      <RideCard leg={{ ...leg, arriveAt: "新橋", tel: "03-0000-0000", ...legOverrides }}
+        routeKey={ROUTE_KEY} outages={outages} />,
+    ).container;
+
+  it("点検が無ければ何も出さない", () => {
+    expect(withOutages([]).textContent).not.toContain("点検");
+  });
+
+  it("地上〜改札と改札〜ホームの両方が止まれば強く警告する", () => {
+    const t = withOutages([ev("A1地上出入口～改札口"), ev("改札口～ホーム")]).textContent;
+    expect(t).toContain("地上〜ホームのエレベーターが点検で停止");
+    expect(t).toContain("段差なしでの乗降が難しくなります");
+  });
+
+  it("片方だけなら別経路の確認を促す", () => {
+    const t = withOutages([ev("改札口～ホーム")]).textContent;
+    expect(t).toContain("エレベーターが点検で停止");
+    expect(t).not.toContain("地上〜ホームのエレベーターが点検で停止");
+    expect(t).toContain("他のエレベーターが使えるか");
+  });
+
+  it("設置場所・階層・時間帯を公開データのまま示す", () => {
+    const t = withOutages([ev("改札口～ホーム", { floors: "B1F～B2F" })]).textContent;
+    expect(t).toContain("改札口～ホーム");
+    expect(t).toContain("B1F～B2F");
+    expect(t).toContain("10:00〜16:00");
+    expect(t).toContain("段差なし経路のEV");
+  });
+
+  it("出典を示す", () => {
+    expect(withOutages([ev("改札口～ホーム")]).textContent)
+      .toContain("東京都交通局 エレベーター点検・工事日程データ");
+  });
+
+  it("駅の連絡先があれば事前相談を案内する", () => {
+    expect(withOutages([ev("改札口～ホーム")]).textContent).toContain("03-0000-0000");
+  });
+
+  it("連絡先が無ければ電話の案内を出さない", () => {
+    const t = withOutages([ev("改札口～ホーム")], { tel: null }).textContent;
+    expect(t).not.toContain("事前に駅へ相談できます");
+  });
+
+  it("根拠のない迂回案内を出さない", () => {
+    const t = withOutages([ev("改札口～ホーム")]).textContent;
+    expect(t).not.toContain("1つ隣のEV");
+    expect(t).not.toContain("+3分");
+  });
+
+  it("role=alert で読み上げられる", () => {
+    const c = withOutages([ev("改札口～ホーム")]);
+    expect([...c.querySelectorAll('[role="alert"]')].some((e) => e.textContent.includes("点検")))
+      .toBe(true);
+  });
+});

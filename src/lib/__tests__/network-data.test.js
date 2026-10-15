@@ -287,8 +287,38 @@ describe("配信サイズ", () => {
 
 describe("出典の記録", () => {
   it("帰属表示に必要な情報を持つ（CC BYの要件）", () => {
-    expect(net._generated.attribution.join()).toContain("公共交通オープンデータセンター");
-    expect(net._generated.attribution.join()).toContain("東京都交通局");
+    const attr = net._generated.attribution;
+    expect(Array.isArray(attr)).toBe(true);
+    for (const a of attr) {
+      expect(a.name, JSON.stringify(a)).toBeTruthy();
+      expect(a.license, a.name).toBeTruthy();
+      expect(a.used, a.name).toBeTruthy(); // 何に使ったかを書く
+    }
+  });
+
+  it("実際に使った出典が漏れなく載っている", () => {
+    /* CC BY はクレジット表示が義務。使っているのに書かないのは違反、
+       使っていないのに書くのは誤った帰属。どちらも防ぐ。 */
+    const names = net._generated.attribution.map((a) => a.name).join("\n");
+    expect(names).toContain("公共交通オープンデータセンター"); // 路線・駅・所要時間
+    expect(names).toContain("駅基本情報");                     // 読み
+    expect(names).toContain("バリアフリー設備一覧");            // 段差なし判定
+    expect(names).toContain("歩行空間ネットワークデータ");       // 乗換の実測
+  });
+
+  it("使っていない出典を載せていない", () => {
+    const names = net._generated.attribution.map((a) => a.name).join("\n");
+    // 収録範囲の変更で使わなくなったもの
+    expect(names).not.toContain("らくらくおでかけネット");
+    expect(names).not.toContain("東京メトロ");
+  });
+
+  it("ライセンス名が実際のものと一致する", () => {
+    const byName = Object.fromEntries(net._generated.attribution.map((a) => [a.name, a.license]));
+    const odpt = Object.keys(byName).find((k) => k.includes("公共交通オープンデータセンター"));
+    expect(byName[odpt]).toBe("CC BY 4.0");
+    const mlit = Object.keys(byName).find((k) => k.includes("歩行空間ネットワーク"));
+    expect(byName[mlit]).toContain("公共データ利用規約");
   });
 
   it("いつ時点のダイヤから生成したか分かる", () => {
