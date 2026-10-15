@@ -35,6 +35,24 @@ const transferCost = (t, w) =>
   w.transferPenalty +
   (t.stepFree === false ? w.stairPenalty : w.riskPenalty * riskOf(t));
 
+/* 隣接リストとノード一覧は (ネットワーク, プロフィール) ごとに同じものになる。
+   毎回組み直すと駅数に比例して無駄が出るため記憶する。
+   ネットワークは差し替えられるので WeakMap で持ち、古いものは回収させる。 */
+const graphCache = new WeakMap();
+
+function graphFor(net, profile) {
+  let byProfile = graphCache.get(net);
+  if (!byProfile) graphCache.set(net, (byProfile = new Map()));
+  let g = byProfile.get(profile);
+  if (!g) {
+    const nodes = [];
+    for (const [sid, s] of Object.entries(net.stations))
+      for (const lid of s.lines) nodes.push(key(sid, lid));
+    byProfile.set(profile, (g = { adj: buildAdjacency(net, PROFILE_WEIGHTS[profile]), nodes }));
+  }
+  return g;
+}
+
 function buildAdjacency(net, w) {
   const adj = new Map();
   const add = (a, b, cost, meta) => {
@@ -48,8 +66,11 @@ function buildAdjacency(net, w) {
   }
   for (const t of net.transfers) {
     const cost = transferCost(t, w);
-    add(key(t.station, t.fromLine), key(t.station, t.toLine), cost, { kind: "transfer", transfer: t });
-    add(key(t.station, t.toLine), key(t.station, t.fromLine), cost, { kind: "transfer", transfer: t });
+    // 駅名が違う乗換もあるため、駅ではなく (駅,路線) の組どうしを結ぶ
+    const a = key(t.fromStation, t.fromLine);
+    const b = key(t.toStation, t.toLine);
+    add(a, b, cost, { kind: "transfer", transfer: t });
+    add(b, a, cost, { kind: "transfer", transfer: t });
   }
   return adj;
 }
@@ -91,8 +112,14 @@ function toLegs(path) {
   for (const { edge, from, to } of path) {
     if (edge.kind === "transfer") {
       const t = edge.transfer;
+      // 経路の向きに合わせて降車側・乗車側を決める
+      const forward = from.station === t.fromStation && from.lineId === t.fromLine;
       legs.push({
-        kind: "transfer", station: t.station, fromLine: t.fromLine, toLine: t.toLine,
+        kind: "transfer",
+        station: forward ? t.fromStation : t.toStation,       // 降車する駅
+        toStation: forward ? t.toStation : t.fromStation,     // 乗車する駅（違えば徒歩移動）
+        fromLine: forward ? t.fromLine : t.toLine,
+        toLine: forward ? t.toLine : t.fromLine,
         minutes: t.minutes, stepFree: t.stepFree, confidence: t.confidence,
         source: t.source, verifiedAt: t.verifiedAt,
       });
@@ -140,11 +167,7 @@ export function findRoute(net, from, to, profileId = "wheel") {
 
   // 未知のプロフィールは車椅子にフォールバックし、実際に使った側を結果に返す
   const profile = PROFILE_WEIGHTS[profileId] ? profileId : "wheel";
-  const adj = buildAdjacency(net, PROFILE_WEIGHTS[profile]);
-
-  const nodes = [];
-  for (const [sid, s] of Object.entries(net.stations))
-    for (const lid of s.lines) nodes.push(key(sid, lid));
+  const { adj, nodes } = graphFor(net, profile);
 
   const sources = net.stations[from].lines.map((l) => key(from, l));
   const targets = new Set(net.stations[to].lines.map((l) => key(to, l)));

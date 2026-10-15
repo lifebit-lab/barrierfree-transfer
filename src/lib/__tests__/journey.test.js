@@ -134,13 +134,13 @@ describe("到着まで段差なしか", () => {
 
   it("段差ありの乗換が混じれば false", () => {
     const n = structuredClone(net);
-    n.transfers.find((t) => t.station === "青山一丁目").stepFree = false;
+    n.transfers.find((t) => t.fromStation === "青山一丁目").stepFree = false;
     expect(arrivalStepFree(n, findRoute(n, "渋谷", "六本木"))).toBe(false);
   });
 
   it("乗換の段差が不明なら true と言い切らない", () => {
     const n = structuredClone(net);
-    n.transfers.find((t) => t.station === "青山一丁目").stepFree = null;
+    n.transfers.find((t) => t.fromStation === "青山一丁目").stepFree = null;
     expect(arrivalStepFree(n, findRoute(n, "渋谷", "六本木"))).not.toBe(true);
   });
 

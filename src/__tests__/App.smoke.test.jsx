@@ -32,7 +32,7 @@ describe("画面の起動", () => {
 
   it("初期の経路が表示される", () => {
     const { container } = render(<App />);
-    expect(container.textContent).toContain("渋谷駅 入場");
+    expect(container.textContent).toContain("新橋駅 入場");
   });
 });
 
@@ -40,17 +40,18 @@ describe("駅の選び直し", () => {
   it("検索して駅を変えると経路が変わる", () => {
     const { container } = render(<App />);
     const to = screen.getByLabelText("到着");
-    fireEvent.change(to, { target: { value: "銀座" } });
+    fireEvent.change(to, { target: { value: "大門" } });
     fireEvent.keyDown(to, { key: "Enter" });
-    expect(container.textContent).toContain("銀座駅 到着");
+    expect(container.textContent).toContain("大門駅 到着");
   });
 
   it("読みで候補が絞れる（候補には読みも添える）", () => {
     render(<App />);
-    fireEvent.change(screen.getByLabelText("出発"), { target: { value: "あ" } });
+    fireEvent.change(screen.getByLabelText("出発"), { target: { value: "とちょう" } });
     const texts = within(screen.getByRole("listbox")).getAllByRole("option").map((o) => o.textContent);
-    expect(texts.join()).toContain("青山一丁目");
-    expect(texts.join()).toContain("赤坂見附");
+    // ローマ字からは復元できない長音を含む読みで引けること
+    expect(texts.join()).toContain("都庁前");
+    expect(texts.join()).toContain("とちょうまえ");
   });
 
   it("入れ替えボタンで出発と到着が入れ替わる", () => {

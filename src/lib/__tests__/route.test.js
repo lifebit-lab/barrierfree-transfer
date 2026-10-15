@@ -139,7 +139,7 @@ describe("プロフィール別の重み", () => {
 
 describe("段差リスクの扱い", () => {
   const stairsOnly = derive(tradeoff, (n) => {
-    n.transfers = n.transfers.filter((t) => t.station === "近接乗換");
+    n.transfers = n.transfers.filter((t) => t.fromStation === "近接乗換");
     n.transfers[0].stepFree = false;
     n.transfers[0].confidence = "confirmed";
   });
@@ -163,7 +163,7 @@ describe("段差リスクの扱い", () => {
 
   it("段差なしでも確信度が低い乗換には警告が付く", () => {
     const weak = derive(tradeoff, (n) => {
-      const t = n.transfers.find((x) => x.station === "近接乗換");
+      const t = n.transfers.find((x) => x.fromStation === "近接乗換");
       t.stepFree = true;
       t.confidence = "needs_check";
     });
@@ -219,5 +219,46 @@ describe("リスク算定", () => {
 
   it("未知の確信度は高リスク側に倒す", () => {
     expect(riskOf({ stepFree: true, confidence: "でたらめ" })).toBe(0.8);
+  });
+});
+
+describe("駅名が違う乗換", () => {
+  /* 都営の 東日本橋〈浅草線〉↔ 馬喰横山〈新宿線〉のように、
+     通路で繋がっているが駅名が異なる乗換がある。
+     「乗換は同一駅名の中で起きる」と仮定すると経路が切れる。 */
+  const crossNamed = () => {
+    const n = structuredClone(sample);
+    // 新橋〈銀座線〉と 国会議事堂前〈丸ノ内線〉を別名の乗換として繋ぐ
+    n.transfers = [{
+      fromStation: "新橋", fromLine: "G", toStation: "国会議事堂前", toLine: "M",
+      minutes: 7, stepFree: true, confidence: "confirmed",
+      source: ["検証用"], verifiedAt: "2026-10",
+    }];
+    return n;
+  };
+
+  it("駅名が違っても経路が繋がる", () => {
+    const r = findRoute(crossNamed(), "渋谷", "赤坂見附");
+    expect(r.ok).toBe(true);
+  });
+
+  it("降車する駅と乗車する駅を区別して返す", () => {
+    const r = findRoute(crossNamed(), "渋谷", "国会議事堂前");
+    const t = r.legs.find((l) => l.kind === "transfer");
+    expect(t.station).toBe("新橋");        // ここで降りる
+    expect(t.toStation).toBe("国会議事堂前"); // ここから乗る
+  });
+
+  it("逆向きでも降車駅と乗車駅が入れ替わる", () => {
+    const r = findRoute(crossNamed(), "国会議事堂前", "渋谷");
+    const t = r.legs.find((l) => l.kind === "transfer");
+    expect(t.station).toBe("国会議事堂前");
+    expect(t.toStation).toBe("新橋");
+  });
+
+  it("同一駅名の乗換では降車駅と乗車駅が一致する", () => {
+    const r = findRoute(sample, "渋谷", "六本木");
+    const t = r.legs.find((l) => l.kind === "transfer");
+    expect(t.station).toBe(t.toStation);
   });
 });

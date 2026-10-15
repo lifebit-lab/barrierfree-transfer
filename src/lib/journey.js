@@ -74,6 +74,8 @@ export function toCards(net, route, platformEv = {}) {
       stepFree: basis.stepFree ?? null,
 
       transferAt: after ? after.station : null,
+      // 駅名が違う乗換では、乗車する駅まで徒歩移動が必要
+      transferTo: after && after.toStation !== after.station ? after.toStation : null,
       target: cardTarget(route.from, route.to, lineName, leg.alightAt),
     });
   }

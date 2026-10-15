@@ -13,7 +13,7 @@ const PROFILE_ICONS = { wheel: Accessibility, baby: Baby, slow: Footprints };
 
 export default function App() {
   const [profile, setProfile] = useState("wheel");
-  const [from, setFrom] = useState("渋谷");
+  const [from, setFrom] = useState("新橋");
   const [to, setTo] = useState("六本木");
   const [aggs, setAggs] = useState({});
   const [live, setLive] = useState({ state: "loading" });

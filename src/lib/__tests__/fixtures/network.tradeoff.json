@@ -1,44 +1,142 @@
 {
   "_note": "プロフィール別の重みを検証するための合成フィクスチャ。実在の駅ではない。出発→到着に『近くて段差不明』『遠くて段差なし確認済』の二択を作っている。",
   "lines": {
-    "A": { "name": "検証主線", "color": "#333333", "operator": "検証用", "cars": 6 },
-    "B": { "name": "検証近接線", "color": "#666666", "operator": "検証用", "cars": 6 },
-    "C": { "name": "検証遠方線", "color": "#999999", "operator": "検証用", "cars": 6 }
+    "A": {
+      "name": "検証主線",
+      "color": "#333333",
+      "operator": "検証用",
+      "cars": 6
+    },
+    "B": {
+      "name": "検証近接線",
+      "color": "#666666",
+      "operator": "検証用",
+      "cars": 6
+    },
+    "C": {
+      "name": "検証遠方線",
+      "color": "#999999",
+      "operator": "検証用",
+      "cars": 6
+    }
   },
   "stations": {
     "出発": {
-      "name": "出発", "kana": "しゅっぱつ", "lines": ["A"], "lat": 35.68, "lon": 139.76,
-      "stepFree": true, "confidence": "confirmed", "source": ["検証用"], "verifiedAt": "2026-10"
+      "name": "出発",
+      "kana": "しゅっぱつ",
+      "lines": [
+        "A"
+      ],
+      "lat": 35.68,
+      "lon": 139.76,
+      "stepFree": true,
+      "confidence": "confirmed",
+      "source": [
+        "検証用"
+      ],
+      "verifiedAt": "2026-10"
     },
     "近接乗換": {
-      "name": "近接乗換", "kana": "きんせつのりかえ", "lines": ["A", "B"], "lat": 35.681, "lon": 139.762,
-      "stepFree": true, "confidence": "confirmed", "source": ["検証用"], "verifiedAt": "2026-10"
+      "name": "近接乗換",
+      "kana": "きんせつのりかえ",
+      "lines": [
+        "A",
+        "B"
+      ],
+      "lat": 35.681,
+      "lon": 139.762,
+      "stepFree": true,
+      "confidence": "confirmed",
+      "source": [
+        "検証用"
+      ],
+      "verifiedAt": "2026-10"
     },
     "遠方乗換": {
-      "name": "遠方乗換", "kana": "えんぽうのりかえ", "lines": ["A", "C"], "lat": 35.69, "lon": 139.78,
-      "stepFree": true, "confidence": "confirmed", "source": ["検証用"], "verifiedAt": "2026-10"
+      "name": "遠方乗換",
+      "kana": "えんぽうのりかえ",
+      "lines": [
+        "A",
+        "C"
+      ],
+      "lat": 35.69,
+      "lon": 139.78,
+      "stepFree": true,
+      "confidence": "confirmed",
+      "source": [
+        "検証用"
+      ],
+      "verifiedAt": "2026-10"
     },
     "到着": {
-      "name": "到着", "kana": "とうちゃく", "lines": ["B", "C"], "lat": 35.685, "lon": 139.77,
-      "stepFree": true, "confidence": "confirmed", "source": ["検証用"], "verifiedAt": "2026-10"
+      "name": "到着",
+      "kana": "とうちゃく",
+      "lines": [
+        "B",
+        "C"
+      ],
+      "lat": 35.685,
+      "lon": 139.77,
+      "stepFree": true,
+      "confidence": "confirmed",
+      "source": [
+        "検証用"
+      ],
+      "verifiedAt": "2026-10"
     }
   },
   "edges": [
-    { "from": "出発", "to": "近接乗換", "lineId": "A", "minutes": 2 },
-    { "from": "近接乗換", "to": "遠方乗換", "lineId": "A", "minutes": 18 },
-    { "from": "近接乗換", "to": "到着", "lineId": "B", "minutes": 2 },
-    { "from": "遠方乗換", "to": "到着", "lineId": "C", "minutes": 2 }
+    {
+      "from": "出発",
+      "to": "近接乗換",
+      "lineId": "A",
+      "minutes": 2
+    },
+    {
+      "from": "近接乗換",
+      "to": "遠方乗換",
+      "lineId": "A",
+      "minutes": 18
+    },
+    {
+      "from": "近接乗換",
+      "to": "到着",
+      "lineId": "B",
+      "minutes": 2
+    },
+    {
+      "from": "遠方乗換",
+      "to": "到着",
+      "lineId": "C",
+      "minutes": 2
+    }
   ],
   "transfers": [
     {
-      "station": "近接乗換", "fromLine": "A", "toLine": "B", "minutes": 3,
-      "stepFree": null, "confidence": "needs_check",
-      "source": ["検証用（段差なし経路は未確認）"], "verifiedAt": "2026-10"
+      "fromStation": "近接乗換",
+      "toStation": "近接乗換",
+      "fromLine": "A",
+      "toLine": "B",
+      "minutes": 3,
+      "stepFree": null,
+      "confidence": "needs_check",
+      "source": [
+        "検証用（段差なし経路は未確認）"
+      ],
+      "verifiedAt": "2026-10"
     },
     {
-      "station": "遠方乗換", "fromLine": "A", "toLine": "C", "minutes": 3,
-      "stepFree": true, "confidence": "confirmed",
-      "source": ["検証用（段差なし確認済）"], "verifiedAt": "2026-10"
+      "fromStation": "遠方乗換",
+      "toStation": "遠方乗換",
+      "fromLine": "A",
+      "toLine": "C",
+      "minutes": 3,
+      "stepFree": true,
+      "confidence": "confirmed",
+      "source": [
+        "検証用（段差なし確認済）"
+      ],
+      "verifiedAt": "2026-10"
     }
   ]
 }

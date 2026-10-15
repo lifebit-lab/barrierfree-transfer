@@ -19,10 +19,11 @@
 
 実装の前に取得が必要なもの。0-1 は承認待ちがあるので最初に着手し、0-2・0-3 は並行して進められる。
 
-### Step 0-1: ODPT開発者登録とトークン設定
-- やること: [developer.odpt.org](https://developer.odpt.org/) で登録 →（最大2営業日の承認待ち）→ `barrierfree-transfer` 用のアクセストークンを新規発行 → Cloudflare Pages の環境変数 `ODPT_TOKEN` に設定
-- 担当: 利用者本人（トークンは私に共有不要）
-- 完了確認: Cloudflare Pages のダッシュボードに `ODPT_TOKEN` が存在すること
+### Step 0-1: ODPT開発者登録 → ~~不要になった~~（2026-10-14）
+ODPT事務局への照会で、開発者登録には自宅または会社の住所と電話番号が必須と判明。
+一方 CC BY 4.0 のデータは `api-public.odpt.org` から**登録なしで取得できる**ことを検証済み。
+都営地下鉄は全19データセットが CC BY 4.0 のため、**このステップは不要**。
+東京メトロを追加する場合のみ登録が必要になる（PRD D-5）。
 
 ### Step 0-2: 国交省 屋内地図オープンデータの取得
 - やること: [G空間情報センター](https://www.geospatial.jp/ckan/dataset/mlit-indoor-tokyo-r2) に登録・ログインし、東京駅周辺・新宿駅周辺のShapefile（Zip）をダウンロード
@@ -64,10 +65,10 @@
 
 ## フェーズ2: 層Aデータ生成（ODPTトークン必要）
 
-### Step 2-1: ODPT GTFS-JP の取得スクリプト
-- やること: 東京メトロ・東京都交通局（都営地下鉄）のGTFS-JPを取得して `data-src/gtfs/` に保存するスクリプト。トークンは環境変数から読む
-- 使うファイル: `scripts/fetch-odpt.mjs`
-- 完了確認: `node scripts/fetch-odpt.mjs` でGTFSのZipが取得でき、`stops.txt` に23区の駅が含まれること
+### Step 2-1: 都営のODPTデータ取得スクリプト（鍵不要）
+- やること: `api-public.odpt.org` から都営の路線系統情報・駅情報・列車時刻表・運行情報を取得して `data-src/odpt-toei/` に保存。アクセストークンは使わない。取得日とライセンスをマニフェストに記録する
+- 使うファイル: `scripts/fetch-odpt-toei.mjs`
+- 完了確認: 浅草線20駅・三田線27駅・新宿線21駅・大江戸線39駅が揃うこと
 
 ### Step 2-2: GTFS → network.json の生成
 - やること: `stops` / `routes` / `trips` / `stop_times` から駅・路線・隣接エッジ・駅間所要時間（代表値＝中央値）を生成。23区内に絞り込む
