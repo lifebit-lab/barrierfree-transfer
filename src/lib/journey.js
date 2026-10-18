@@ -1,3 +1,5 @@
+import { CONFIDENCE_ORDER } from "./confidence";
+
 /* 経路探索の出力を画面の部品が受け取る形に変換する。
 
    RideCard は「乗車1回＋降車駅のEV情報」を1枚で見せる作りなので、
@@ -6,9 +8,17 @@
    号車・ドア・EV位置は platform-ev.json（計画フェーズ3）がある駅だけに入る。
    無い駅では null のまま渡し、断定させない。 */
 
+/** 確信度は弱い方を採る。EV位置が分かっても段差なしが未確認なら強く名乗れない */
+function weaker(a, b) {
+  const i = CONFIDENCE_ORDER.indexOf(a), j = CONFIDENCE_ORDER.indexOf(b);
+  if (i < 0) return b ?? "unknown";
+  if (j < 0) return a;
+  return i >= j ? a : b;
+}
+
 /** EV位置の説明文。データが無いことを濁さずに書く */
 function evPlaceText(ev, station, name) {
-  if (ev?.place) return ev.place;
+  if (ev?.text) return ev.text;
   if (station?.stepFree === true)
     return `${name}駅はEVのみで移動できる経路が確認されています。ホーム上のEV位置は未収録・要確認`;
   if (station?.stepFree === false)
@@ -68,8 +78,11 @@ export function toCards(net, route, platformEv = {}) {
       side: ev?.side ?? "",
 
       evPlace: evPlaceText(ev, station, leg.alightAt),
-      // 号車データがあればその確信度、無ければ段差なし情報の確信度
-      confidence: ev?.confidence ?? basis.confidence ?? "unknown",
+      evZone: ev?.zone ?? null,
+      evCenterOffsetM: ev?.centerOffsetM ?? null,
+      platformLengthM: ev?.platformLengthM ?? null,
+      // EV位置と段差なし情報の両方を踏まえ、弱い方で名乗る
+      confidence: ev ? weaker(ev.confidence, basis.confidence) : (basis.confidence ?? "unknown"),
       source: basis.source?.length ? basis.source : ["（出典未設定）"],
       verifiedAt: basis.verifiedAt ?? "—",
       stepFree: basis.stepFree ?? null,

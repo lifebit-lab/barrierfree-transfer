@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { ArrowDownUp, MoveRight, Accessibility, Baby, Footprints, Check, CircleHelp, ExternalLink, WifiOff } from "lucide-react";
 import { T } from "./tokens";
 import network from "./data/network.json";
+import platformEv from "./data/platform-ev.json";
 import { PROFILES } from "./data/profiles";
 import { stationList } from "./lib/stations";
 import { findRoute } from "./lib/route";
@@ -48,7 +49,7 @@ export default function App() {
   const pNote = PROFILES.find((p) => p.id === profile)?.note;
   // 層A（network.json）の上で経路を解き、画面の部品が受け取る形に変換する
   const route = useMemo(() => findRoute(network, from, to, profile), [from, to, profile]);
-  const cards = useMemo(() => toCards(network, route), [route]);
+  const cards = useMemo(() => toCards(network, route, platformEv.stations), [route]);
   const stepFree = arrivalStepFree(network, route);
   // 出発駅のEVが未確認なら「EVでホームへ」とは言えない
   const originStepFree = network.stations[from]?.stepFree ?? null;

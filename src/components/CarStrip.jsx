@@ -8,7 +8,7 @@ const CAR_NOTE = {
 };
 
 /* 看板要素：号車位置ストリップ（EV最寄りを強調） */
-export default function CarStrip({ cars, recommendedCar, doorNo, evIndex, conf, side, dir }) {
+export default function CarStrip({ cars, recommendedCar, doorNo, evIndex, conf, side, dir, evZone, evCenterOffsetM }) {
   const k = CONF[conf];
   // 確信度だけでなく号車データの実在も要求する。
   // データ未整備の駅で「null号車」と読み上げてしまうのを防ぐ
@@ -19,10 +19,15 @@ export default function CarStrip({ cars, recommendedCar, doorNo, evIndex, conf, 
   const arr = hasCars ? Array.from({ length: cars }, (_, i) => i + 1) : [];
   return (
     <div style={{ margin: "14px 0 4px" }}>
+      {/* 帯の目印は見えない利用者に伝わらないため、位置を言葉でも伝える */}
       <p className="sr-only">
         進行方向{side}、{dir}。{showCar
           ? `EVに最も近いのは${recommendedCar}号車${doorNo ? `の${doorNo}番ドア付近` : ""}です。ここに乗車してください。`
           : "号車は確定していません。"}
+        {evZone === "center" && `エレベーターはホームのほぼ中央、中央から約${evCenterOffsetM}メートルの位置にあります。`}
+        {evZone === "mid" && `エレベーターはホーム中央から約${evCenterOffsetM}メートル離れた位置にあります。`}
+        {evZone === "end" && `エレベーターはホームの端寄り、中央から約${evCenterOffsetM}メートルの位置にあります。`}
+        {evZone === "outside" && "エレベーターはホームの外にあり、ホーム端まで歩く必要があります。"}
       </p>
       {hasCars && (
       <div aria-hidden="true">

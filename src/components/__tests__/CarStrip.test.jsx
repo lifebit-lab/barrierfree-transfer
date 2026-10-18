@@ -75,3 +75,41 @@ describe("読み上げ", () => {
     expect(show()).toContain("新橋方面");
   });
 });
+
+/* 帯の上の目印は見えない利用者に伝わらない。
+   エレベーターの位置を言葉でも読み上げること。 */
+describe("エレベーター位置の読み上げ", () => {
+  it("ホーム中央付近なら中央からの距離を読み上げる", () => {
+    const t = show({ evZone: "center", evCenterOffsetM: 10, evIndex: 4 });
+    expect(t).toContain("ホームのほぼ中央");
+    expect(t).toContain("10メートル");
+  });
+
+  it("中央から外れていれば距離を読み上げる", () => {
+    expect(show({ evZone: "mid", evCenterOffsetM: 30, evIndex: 2 }))
+      .toContain("中央から約30メートル");
+  });
+
+  it("端寄りなら端寄りと読み上げる", () => {
+    expect(show({ evZone: "end", evCenterOffsetM: 69, evIndex: 7.9 }))
+      .toContain("端寄り");
+  });
+
+  it("ホーム外なら歩く必要があることを読み上げる", () => {
+    const t = show({ evZone: "outside", evCenterOffsetM: 120, evIndex: null });
+    expect(t).toContain("ホームの外");
+    expect(t).toContain("歩く必要");
+  });
+
+  it("位置が未収録なら余計なことを言わない", () => {
+    const t = show({ evZone: null, evCenterOffsetM: null });
+    expect(t).toContain("号車は確定していません");
+    expect(t).not.toContain("メートル");
+  });
+
+  it("位置が分かっても号車は断定しない", () => {
+    const t = show({ evZone: "center", evCenterOffsetM: 10, evIndex: 4 });
+    expect(t).toContain("号車は確定していません");
+    expect(t).not.toContain("号車に乗");
+  });
+});
