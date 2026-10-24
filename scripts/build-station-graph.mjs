@@ -57,17 +57,17 @@ g.schemaVersion = SCHEMA_VERSION;
 g.sources.push(
   { id: "odpt-toei", title: "都営地下鉄 路線系統情報・駅情報", publisher: "公共交通オープンデータセンター／東京都交通局",
     url: "https://ckan.odpt.org/dataset?organization=toei", publishedAt: null, effectiveDate: null,
-    checkedAt: "2026-10-24", reuseStatus: "permission_confirmed" },
+    checkedAt: "2026-10-24", reuseStatus: "permission_confirmed", license: "CC BY 4.0" },
   { id: "tokyo-toei-stations", title: "都営地下鉄駅基本情報", publisher: OPERATOR,
     url: "https://catalog.data.metro.tokyo.lg.jp/dataset/t000018d0000000053", publishedAt: null, effectiveDate: "2015-10-01",
-    checkedAt: "2026-10-24", reuseStatus: "permission_confirmed" },
+    checkedAt: "2026-10-24", reuseStatus: "permission_confirmed", license: "CC BY" },
   ...Object.entries(BF_DATES).map(([l, d]) => ({
     id: `tokyo-toei-barrierfree-${l}`, title: `地下鉄関連情報 バリアフリー設備一覧（${LINE_NAMES[l]}）`, publisher: OPERATOR,
     url: "https://catalog.data.metro.tokyo.lg.jp/dataset?q=バリアフリー情報", publishedAt: d, effectiveDate: d,
-    checkedAt: "2026-10-24", reuseStatus: "permission_confirmed" })),
+    checkedAt: "2026-10-24", reuseStatus: "permission_confirmed", license: "CC BY" })),
   { id: "tokyo-toei-ev-inspection", title: `都営地下鉄各駅エレベーター点検・工事日程データ（${evMonths.map((f) => f.slice(0, 7)).join("・")}分）`,
     publisher: OPERATOR, url: "https://www.opendata.metro.tokyo.lg.jp/kotsu/130001_bureau-of-transportation.csv",
-    publishedAt: latestMonth, effectiveDate: latestMonth, checkedAt: "2026-10-24", reuseStatus: "permission_confirmed" },
+    publishedAt: latestMonth, effectiveDate: latestMonth, checkedAt: "2026-10-24", reuseStatus: "permission_confirmed", license: "CC BY" },
 );
 const EV_SRC = ["tokyo-toei-ev-inspection"];
 
@@ -97,6 +97,7 @@ const platformId = (name, l) => `toei:${name}:${l}:platform`;
 for (const [name, s] of Object.entries(net.stations)) {
   g.stations.push({
     id: stationId(name), name, nameKana: s.kana, operator: OPERATOR, lineIds: s.lines.map(lineId),
+    codes: s.codes, tel: s.tel ?? null,
     stepFreeStatus: stationStepFree(s), stepFreeNote: s.stepFreeNote ?? null,
     sourceIds: ["odpt-toei", "tokyo-toei-stations", ...bfSources(s)],
   });
@@ -165,6 +166,7 @@ for (const ev of [...evs.values()].sort((a, b) => a.evId.localeCompare(b.evId)))
   const evNode = `toei:${stationName}:${l}:ev:${ev.evId}`;
   nodes.set(evNode, {
     id: evNode, stationId: stationId(stationName), kind: "elevator", name: `エレベーター（${texts.join("〜")}）`,
+    externalId: ev.evId,
     level: ev.floors, confidence: "official_documented", sourceIds: EV_SRC,
   });
   // エレベーターの各停止階で乗り降りする区間。EV自体は段差なしなので confirmed

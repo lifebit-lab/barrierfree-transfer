@@ -87,6 +87,7 @@ export function validateStationGraph(g) {
     if (!optional(s.publishedAt, (v) => DAY_OR_MONTH.test(v))) push(`${at}: publishedAt の形式が不正（${s.publishedAt}）`);
     if (!optional(s.effectiveDate, (v) => DAY_OR_MONTH.test(v))) push(`${at}: effectiveDate の形式が不正（${s.effectiveDate}）`);
     if (!optional(s.url, (v) => /^https?:\/\//.test(v))) push(`${at}: url が http(s) でない`);
+    if (!optional(s.license, isStr)) push(`${at}: license が文字列でない`);
   }
 
   /* すべてのレコードに出典を必須にする。確度は出典の種類と矛盾させない：
@@ -126,6 +127,8 @@ export function validateStationGraph(g) {
     if (!isStr(s.operator)) push(`${at}: operator がない`);
     if (!Array.isArray(s.lineIds) || s.lineIds.length === 0) push(`${at}: lineIds が空`);
     else for (const id of s.lineIds) if (!lines.has(id)) push(`${at}: 未定義の路線を参照（${id}）`);
+    if (!optional(s.codes, (v) => Array.isArray(v) && v.every(isStr))) push(`${at}: codes が文字列の配列でない`);
+    if (!optional(s.tel, isStr)) push(`${at}: tel が文字列でない`);
     if (s.stepFreeStatus != null) {
       if (!STEP_FREE_STATUSES.includes(s.stepFreeStatus)) push(`${at}: stepFreeStatus が不正（${s.stepFreeStatus}）`);
       // 段差なしでない駅は、なぜそうなのかを必ず書かせる
@@ -155,6 +158,7 @@ export function validateStationGraph(g) {
     if (!stations.has(n.stationId)) push(`${at}: 未定義の駅を参照（${n.stationId}）`);
     if (!NODE_KINDS.includes(n.kind)) push(`${at}: kind が不正（${n.kind}）`);
     if (!isStr(n.name)) push(`${at}: name がない`);
+    if (!optional(n.externalId, isStr)) push(`${at}: externalId が文字列でない`);
     if (n.kind === "platform") {
       const p = platforms.get(n.platformId);
       if (!p) push(`${at}: ホームのノードが未定義のホームを参照（${n.platformId}）`);

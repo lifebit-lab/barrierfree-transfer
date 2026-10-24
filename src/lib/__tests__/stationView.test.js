@@ -1,0 +1,90 @@
+import { describe, it, expect } from "vitest";
+import {
+  routeSteps, exitsOfStation, outagesFor, stationLines, sourcesOf, fmtDate, fmtTime, exitCode, elevatorsOfStation,
+} from "../stationView";
+import sample from "./fixtures/station-graph.sample.json";
+import graph from "../../data/station-graph.json";
+
+const route = (g, id) => g.exitRoutes.find((r) => r.id === id);
+
+describe("routeSteps", () => {
+  it("エレベーターは場所ではなく、場所の間の移動として並べる", () => {
+    const steps = routeSteps(sample, route(sample, "A-r1"));
+    expect(steps.map((s) => (s.place ? `場所:${s.place.id}` : `移動:${s.via.id}`))).toEqual([
+      "場所:A-plat", "移動:A-ev1", "場所:A-gate", "移動:A-ev2", "場所:A-exit1",
+    ]);
+  });
+
+  it("双方向の区間を逆向きにたどっても順番が崩れない", () => {
+    const g = structuredClone(sample);
+    Object.assign(g.segments.find((s) => s.id === "A-s2"), { fromNodeId: "A-gate", toNodeId: "A-ev1" });
+    expect(routeSteps(g, route(g, "A-r1")).at(-1).place.id).toBe("A-exit1");
+  });
+});
+
+describe("exitsOfStation", () => {
+  it("出口ごとにまとめ、ホームからの経路を先に並べる", () => {
+    const g = structuredClone(sample);
+    g.exitRoutes.push({ ...route(g, "A-r1"), id: "A-r1g", fromNodeId: "A-gate", segmentIds: ["A-s3", "A-s4"] });
+    const e = exitsOfStation(g, "A").find((x) => x.exit.id === "A-exit1");
+    expect(e.routes.map((r) => r.from.kind)).toEqual(["platform", "gate"]);
+  });
+
+  it("経路の無い駅では空", () => {
+    expect(exitsOfStation(sample, "存在しない駅")).toEqual([]);
+  });
+});
+
+describe("outagesFor", () => {
+  const evs = [{ externalId: "E-1" }, { externalId: null }];
+
+  it("事業者のEV IDが一致する停止だけを返す", () => {
+    expect(outagesFor(evs, [{ evId: "E-1" }, { evId: "E-2" }, { evId: null }])).toEqual([{ evId: "E-1" }]);
+  });
+
+  it("停止情報が無ければ空（空は稼働を意味しない。判断は画面側で断る）", () => {
+    expect(outagesFor(evs, undefined)).toEqual([]);
+  });
+});
+
+describe("本番データでの組み立て", () => {
+  it("2路線の駅で路線ごとの駅ナンバリングを対応させる", () => {
+    const daimon = graph.stations.find((s) => s.name === "大門");
+    const codes = stationLines(graph, daimon).map((l) => `${l.letter}:${l.code}`);
+    expect(codes.sort()).toEqual(["A:A-09", "E:E-20"]);
+  });
+
+  it("EVには事業者のEV IDがあり、停止情報と突き合わせられる", () => {
+    const evs = elevatorsOfStation(graph, "toei:馬込");
+    expect(evs.length).toBeGreaterThan(0);
+    for (const n of evs) expect(n.externalId).toMatch(/^A-02_\d+$/);
+  });
+
+  it("出典を重複なく返す", () => {
+    const r = graph.exitRoutes[0];
+    expect(sourcesOf(graph, r, r).map((s) => s.id)).toEqual(["tokyo-toei-ev-inspection"]);
+  });
+});
+
+describe("表示用の整形", () => {
+  it.each([
+    ["A3出入口", "A3", null],
+    ["6番出入口(シビックセンター)", "6", "シビックセンター"],
+    ["A1出入口(マインズタワー口)", "A1", "マインズタワー口"],
+    ["出入口(大島口)", "大島口", null],
+    ["河田口出入口", "河田口", null],
+  ])("出口名 %s → 札 %s", (name, code, rest) => {
+    expect(exitCode(name)).toEqual({ code, rest });
+  });
+
+  it("日付", () => {
+    expect(fmtDate("2024-01-21")).toBe("2024年1月21日");
+    expect(fmtDate("2026-10")).toBe("2026年10月");
+    expect(fmtDate(null)).toBeNull();
+  });
+
+  it("時刻は日本時間", () => {
+    expect(fmtTime("2026-10-25T01:05:00Z")).toBe("10:05");
+    expect(fmtTime("壊れた値")).toBeNull();
+  });
+});

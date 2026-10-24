@@ -41,6 +41,7 @@ export const COORDINATE_SYSTEMS = ["schematic", "geographic"];
    @property {string|null} effectiveDate 資料の基準日。YYYY-MM-DD か YYYY-MM
    @property {string} checkedAt          利用条件と内容を確認した日。YYYY-MM-DD
    @property {ReuseStatus} reuseStatus
+   @property {string|null} [license] ライセンス名（CC BY など）。画面の出典表示に使う
 
    @typedef {object} Line
    @property {string} id
@@ -55,6 +56,8 @@ export const COORDINATE_SYSTEMS = ["schematic", "geographic"];
    @property {string} nameKana
    @property {string} operator
    @property {string[]} lineIds
+   @property {string[]} [codes]  駅ナンバリング（例「A-02」）
+   @property {string|null} [tel] 駅の電話番号。経路が未登録のときの問い合わせ先
    @property {"confirmed"|"not_step_free"|"conditional"|"unknown"} [stepFreeStatus]
      駅単位で地上からホームまで段差なく行けるか（都営の「1ルート確保」）。経路の詳細が未登録でも出せる
    @property {string|null} [stepFreeNote] conditional・not_step_free のとき必須。理由
@@ -81,6 +84,7 @@ export const COORDINATE_SYSTEMS = ["schematic", "geographic"];
    @property {string} name           出口なら出口番号を含める（例「B3出入口」）
    @property {string|null} [platformId] kind が platform のときだけ必須
    @property {string|null} [level]   階（例「B2」）
+   @property {string|null} [externalId] 事業者のデータでの設備ID（停止情報との突き合わせに使う）
    @property {Coordinates|null} [coordinates] 根拠がなければ持たせない
    @property {Confidence} confidence
    @property {string[]} sourceIds

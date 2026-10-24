@@ -14,3 +14,21 @@ export const CONF = {
   needs_check: { c: T.check,     dot: "🟡", label: "要確認" },
   unknown:     { c: T.unknown,   dot: "⚪", label: "情報なし" },
 };
+
+/* 駅構内案内の画面（DESIGN.md）。駅のサインの作法に合わせる */
+export const S = {
+  bg: "#F3F4F1", surface: "#FFFFFF", rule: "#DADDD6",
+  ink: "#16243B", soft: "#55606F",
+  exit: "#FFCE00", // 出口の札。出口以外に使わない
+  alert: "#C0392B",
+  font: T.font,
+};
+
+/* 確度5段階の帯の色。色は帯にだけ使い、状態名と説明文を必ず並べる */
+export const CONF5_COLOR = {
+  independently_verified: "#0E8C7F",
+  official_documented: "#3E6FB0",
+  estimated: "#8A6A1E",
+  needs_verification: "#C0392B",
+  unknown: "#7C8696",
+};

@@ -10,12 +10,12 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'バリアフリー乗換',
-        short_name: 'BF乗換',
-        description: '都営地下鉄の段差なし経路と当日のエレベーター運休を、電波が弱くても素早く表示',
+        name: '駅のバリアフリー案内',
+        short_name: '駅BF案内',
+        description: '乗る位置から、地上の出口まで。駅のエレベーターと出口をひと続きで案内します',
         lang: 'ja',
         theme_color: '#0E8C7F',
-        background_color: '#F5F7F9',
+        background_color: '#F3F4F1',
         display: 'standalone',
         start_url: '/',
         icons: [

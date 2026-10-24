@@ -1,7 +1,8 @@
 /** @vitest-environment jsdom */
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, cleanup, fireEvent, screen, within } from "@testing-library/react";
-import App from "../App";
+// 駅間の乗換は補助画面に移した（指示書4.2）。中身の期待はそのまま
+import App from "../screens/TransferScreen";
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -15,7 +16,7 @@ beforeEach(() => {
 describe("画面の起動", () => {
   it("落ちずに描画できる", () => {
     const { container } = render(<App />);
-    expect(container.textContent).toContain("バリアフリー乗換");
+    expect(container.textContent).toContain("乗換を調べる（都営内のみ）");
   });
 
   it("出発と到着の入力が両方ある", () => {

@@ -9,7 +9,8 @@
    "publishedAt": null,
    "effectiveDate": null,
    "checkedAt": "2026-10-24",
-   "reuseStatus": "permission_confirmed"
+   "reuseStatus": "permission_confirmed",
+   "license": "CC BY 4.0"
   },
   {
    "id": "tokyo-toei-stations",
@@ -19,7 +20,8 @@
    "publishedAt": null,
    "effectiveDate": "2015-10-01",
    "checkedAt": "2026-10-24",
-   "reuseStatus": "permission_confirmed"
+   "reuseStatus": "permission_confirmed",
+   "license": "CC BY"
   },
   {
    "id": "tokyo-toei-barrierfree-A",
@@ -29,7 +31,8 @@
    "publishedAt": "2023-12-13",
    "effectiveDate": "2023-12-13",
    "checkedAt": "2026-10-24",
-   "reuseStatus": "permission_confirmed"
+   "reuseStatus": "permission_confirmed",
+   "license": "CC BY"
   },
   {
    "id": "tokyo-toei-barrierfree-I",
@@ -39,7 +42,8 @@
    "publishedAt": "2024-01-21",
    "effectiveDate": "2024-01-21",
    "checkedAt": "2026-10-24",
-   "reuseStatus": "permission_confirmed"
+   "reuseStatus": "permission_confirmed",
+   "license": "CC BY"
   },
   {
    "id": "tokyo-toei-barrierfree-S",
@@ -49,7 +53,8 @@
    "publishedAt": "2024-01-21",
    "effectiveDate": "2024-01-21",
    "checkedAt": "2026-10-24",
-   "reuseStatus": "permission_confirmed"
+   "reuseStatus": "permission_confirmed",
+   "license": "CC BY"
   },
   {
    "id": "tokyo-toei-barrierfree-E",
@@ -59,7 +64,8 @@
    "publishedAt": "2024-01-21",
    "effectiveDate": "2024-01-21",
    "checkedAt": "2026-10-24",
-   "reuseStatus": "permission_confirmed"
+   "reuseStatus": "permission_confirmed",
+   "license": "CC BY"
   },
   {
    "id": "tokyo-toei-ev-inspection",
@@ -69,7 +75,8 @@
    "publishedAt": "2026-10",
    "effectiveDate": "2026-10",
    "checkedAt": "2026-10-24",
-   "reuseStatus": "permission_confirmed"
+   "reuseStatus": "permission_confirmed",
+   "license": "CC BY"
   }
  ],
  "lines": [
@@ -119,6 +126,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-13"
+   ],
+   "tel": "03-3815-3923",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -135,6 +146,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-27"
+   ],
+   "tel": "03-3938-4688",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -151,6 +166,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-19"
+   ],
+   "tel": "03-3623-5440",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -168,6 +187,11 @@
     "toei:A",
     "toei:E"
    ],
+   "codes": [
+    "A-17",
+    "E-11"
+   ],
+   "tel": "03-3866-8770",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -185,6 +209,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-16"
+   ],
+   "tel": "03-3866-8765",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -201,6 +229,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-18"
+   ],
+   "tel": "03-3844-4689",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -218,6 +250,11 @@
     "toei:A",
     "toei:E"
    ],
+   "codes": [
+    "A-09",
+    "E-20"
+   ],
+   "tel": "03-3433-5671",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -235,6 +272,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-05"
+   ],
+   "tel": "03-3447-2981",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -251,6 +292,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-11"
+   ],
+   "tel": "03-3542-2072",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -267,6 +312,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-15"
+   ],
+   "tel": "03-3661-6225",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -283,6 +332,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-02"
+   ],
+   "tel": "03-3773-4210",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -300,6 +353,11 @@
     "toei:A",
     "toei:I"
    ],
+   "codes": [
+    "A-08",
+    "I-04"
+   ],
+   "tel": "03-3452-1770",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -317,6 +375,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-03"
+   ],
+   "tel": "03-3786-4634",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -333,6 +395,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-13"
+   ],
+   "tel": "03-3272-2409",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -349,6 +415,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-14"
+   ],
+   "tel": "03-3662-5095",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -365,6 +435,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-01"
+   ],
+   "tel": "03-3775-9611",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -381,6 +455,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-20"
+   ],
+   "tel": "03-3622-5872",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -397,6 +475,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-07"
+   ],
+   "tel": "03-3447-1769",
    "stepFreeStatus": "conditional",
    "stepFreeNote": "改札〜ホーム階にエレベーターの記載がない／改札〜ホーム階は階段昇降機で代替（駅員の操作が必要。ベビーカーや大型電動車椅子では利用できない場合がある）／1ルート確保の記載：○（※階段昇降機を含む）",
    "sourceIds": [
@@ -413,6 +495,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-10"
+   ],
+   "tel": "03-3571-1693",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -429,6 +515,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-06"
+   ],
+   "tel": "03-3447-2983",
    "stepFreeStatus": "conditional",
    "stepFreeNote": "改札〜ホーム階にエレベーターの記載がない／改札〜ホーム階は階段昇降機で代替（駅員の操作が必要。ベビーカーや大型電動車椅子では利用できない場合がある）／1ルート確保の記載：○（※階段昇降機を含む）",
    "sourceIds": [
@@ -445,6 +535,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-12"
+   ],
+   "tel": "03-3535-7606",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -461,6 +555,10 @@
    "lineIds": [
     "toei:A"
    ],
+   "codes": [
+    "A-04"
+   ],
+   "tel": "03-3786-4635",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -477,6 +575,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-23"
+   ],
+   "tel": "03-3968-4417",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -493,6 +595,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-08"
+   ],
+   "tel": "03-3211-1901",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -509,6 +615,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-18"
+   ],
+   "tel": "03-3962-9348",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": "1ルート確保の記載：目黒方面 A-1出口2タイプ、西高島平方面 A-2出口3タイプ",
    "sourceIds": [
@@ -525,6 +635,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-19"
+   ],
+   "tel": "03-3962-9349",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -542,6 +656,11 @@
     "toei:I",
     "toei:S"
    ],
+   "codes": [
+    "I-10",
+    "S-06"
+   ],
+   "tel": "03-3291-2755",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -560,6 +679,11 @@
     "toei:I",
     "toei:E"
    ],
+   "codes": [
+    "I-12",
+    "E-07"
+   ],
+   "tel": "03-3815-3919",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -577,6 +701,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-01"
+   ],
+   "tel": "03-3493-5774",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -593,6 +721,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-20"
+   ],
+   "tel": "03-3968-4419",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -609,6 +741,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-16"
+   ],
+   "tel": "03-3917-0218",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -625,6 +761,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-24"
+   ],
+   "tel": "03-3931-3600",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -641,6 +781,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-06"
+   ],
+   "tel": "03-3431-4521",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -657,6 +801,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-09"
+   ],
+   "tel": "03-3211-1962",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -673,6 +821,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-14"
+   ],
+   "tel": "03-3945-2532",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -689,6 +841,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-05"
+   ],
+   "tel": "03-3431-4524",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -705,6 +861,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-21"
+   ],
+   "tel": "03-3968-4413",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -721,6 +881,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-22"
+   ],
+   "tel": "03-3968-4415",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -737,6 +901,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-17"
+   ],
+   "tel": "03-3962-9347",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -753,6 +921,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-26"
+   ],
+   "tel": "03-3938-4681",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -769,6 +941,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-03"
+   ],
+   "tel": "03-3449-4805",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -785,6 +961,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-02"
+   ],
+   "tel": "03-5420-1513",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -801,6 +981,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-15"
+   ],
+   "tel": "03-3917-0217",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -817,6 +1001,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-11"
+   ],
+   "tel": "03-3815-7068",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -833,6 +1021,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-25"
+   ],
+   "tel": "03-3931-3491",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -849,6 +1041,10 @@
    "lineIds": [
     "toei:I"
    ],
+   "codes": [
+    "I-07"
+   ],
+   "tel": "03-3591-6550",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -865,6 +1061,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-21"
+   ],
+   "tel": "03-3589-1656",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -881,6 +1081,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-24"
+   ],
+   "tel": "03-3478-6763",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -897,6 +1101,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-22"
+   ],
+   "tel": "03-3589-2170",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -913,6 +1121,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-31"
+   ],
+   "tel": "03-3361-9085",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -929,6 +1141,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-02"
+   ],
+   "tel": "03-3202-0572",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -945,6 +1161,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-38"
+   ],
+   "tel": "03-3976-6967",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -961,6 +1181,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-08"
+   ],
+   "tel": "03-3812-6921",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -977,6 +1201,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-06"
+   ],
+   "tel": "03-5689-4264",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -993,6 +1221,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-17"
+   ],
+   "tel": "03-3536-7441",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1009,6 +1241,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-14"
+   ],
+   "tel": "03-5620-9854",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1025,6 +1261,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-25"
+   ],
+   "tel": "03-3746-0254",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1041,6 +1281,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-15"
+   ],
+   "tel": "03-5620-2997",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1058,6 +1302,11 @@
     "toei:E",
     "toei:S"
    ],
+   "codes": [
+    "E-13",
+    "S-11"
+   ],
+   "tel": "03-3632-2404",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1075,6 +1324,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-32"
+   ],
+   "tel": "03-5330-2751",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1091,6 +1344,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-30"
+   ],
+   "tel": "03-3368-3129",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1107,6 +1364,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-37"
+   ],
+   "tel": "03-3999-1431",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1123,6 +1384,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-35"
+   ],
+   "tel": "03-5999-8711",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1139,6 +1404,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-29"
+   ],
+   "tel": "03-3377-9152",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1155,6 +1424,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-33"
+   ],
+   "tel": "03-5982-3715",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1171,6 +1444,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-23"
+   ],
+   "tel": "03-3470-3318",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1187,6 +1464,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-12"
+   ],
+   "tel": "03-3624-4070",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1203,6 +1484,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-34"
+   ],
+   "tel": "03-3992-9536",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1219,6 +1504,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-10"
+   ],
+   "tel": "03-3836-2218",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1235,6 +1524,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-01"
+   ],
+   "tel": "03-5389-2254",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1252,6 +1545,11 @@
     "toei:E",
     "toei:S"
    ],
+   "codes": [
+    "E-27",
+    "S-01"
+   ],
+   "tel": "03-3299-7210",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1269,6 +1567,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-19"
+   ],
+   "tel": "03-3573-1017",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1285,6 +1587,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-28"
+   ],
+   "tel": "03-5322-0255",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1301,6 +1607,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-36"
+   ],
+   "tel": "03-3993-1329",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1317,6 +1627,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-18"
+   ],
+   "tel": "03-5565-8528",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1333,6 +1647,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-16"
+   ],
+   "tel": "03-3532-0348",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1349,6 +1667,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-09"
+   ],
+   "tel": "03-3834-6485",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1365,6 +1687,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-05"
+   ],
+   "tel": "03-5228-5318",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1381,6 +1707,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-04"
+   ],
+   "tel": "03-3207-1730",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1397,6 +1727,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-03"
+   ],
+   "tel": "03-3350-0441",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1413,6 +1747,10 @@
    "lineIds": [
     "toei:E"
    ],
+   "codes": [
+    "E-26"
+   ],
+   "tel": "03-5350-4773",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1429,6 +1767,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-03"
+   ],
+   "tel": "03-3358-0401",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1445,6 +1787,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-09"
+   ],
+   "tel": "03-3661-4561",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1461,6 +1807,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-17"
+   ],
+   "tel": "03-3689-6121",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1477,6 +1827,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-10"
+   ],
+   "tel": "03-3667-8351",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1493,6 +1847,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-16"
+   ],
+   "tel": "03-3636-6951",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1509,6 +1867,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-05"
+   ],
+   "tel": "03-3234-7621",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1525,6 +1887,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-04"
+   ],
+   "tel": "03-3234-6251",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1541,6 +1907,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-18"
+   ],
+   "tel": "03-3656-3840",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1557,6 +1927,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-08"
+   ],
+   "tel": "03-3255-8591",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1573,6 +1947,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-12"
+   ],
+   "tel": "03-3634-5291",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1589,6 +1967,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-13"
+   ],
+   "tel": "03-3634-5261",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1605,6 +1987,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-19"
+   ],
+   "tel": "03-3698-3351",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1621,6 +2007,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-21"
+   ],
+   "tel": "047-324-5000",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1637,6 +2027,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-14"
+   ],
+   "tel": "03-3636-6751",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1653,6 +2047,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-07"
+   ],
+   "tel": "03-3251-3801",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1669,6 +2067,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-15"
+   ],
+   "tel": "03-3636-6851",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1685,6 +2087,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-02"
+   ],
+   "tel": "03-3341-2931",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -1701,6 +2107,10 @@
    "lineIds": [
     "toei:S"
    ],
+   "codes": [
+    "S-20"
+   ],
+   "tel": "03-3698-2620",
    "stepFreeStatus": "confirmed",
    "stepFreeNote": null,
    "sourceIds": [
@@ -3210,6 +3620,7 @@
    "stationId": "toei:馬込",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "A-02_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3243,6 +3654,7 @@
    "stationId": "toei:馬込",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "A-02_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3266,6 +3678,7 @@
    "stationId": "toei:中延",
    "kind": "elevator",
    "name": "エレベーター（A4地上出入口〜改札口）",
+   "externalId": "A-03_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3299,6 +3712,7 @@
    "stationId": "toei:中延",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "A-03_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3322,6 +3736,7 @@
    "stationId": "toei:戸越",
    "kind": "elevator",
    "name": "エレベーター（A2地上出入口〜改札口）",
+   "externalId": "A-04_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3355,6 +3770,7 @@
    "stationId": "toei:戸越",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "A-04_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3378,6 +3794,7 @@
    "stationId": "toei:泉岳寺",
    "kind": "elevator",
    "name": "エレベーター（A2地上出入口〜改札口）",
+   "externalId": "A-07_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3411,6 +3828,7 @@
    "stationId": "toei:三田",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "A-08_01",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3445,6 +3863,7 @@
    "stationId": "toei:大門",
    "kind": "elevator",
    "name": "エレベーター（1番線改札口〜連絡通路）",
+   "externalId": "A-09_01",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3478,6 +3897,7 @@
    "stationId": "toei:大門",
    "kind": "elevator",
    "name": "エレベーター（2番線改札口〜連絡通路）",
+   "externalId": "A-09_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3500,6 +3920,7 @@
    "stationId": "toei:大門",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口〜1番線改札口(浅草線)）",
+   "externalId": "A-09_03",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3533,6 +3954,7 @@
    "stationId": "toei:東銀座",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口〜2番線改札口）",
+   "externalId": "A-11_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3566,6 +3988,7 @@
    "stationId": "toei:宝町",
    "kind": "elevator",
    "name": "エレベーター（A8地上出入口〜1番線改札口）",
+   "externalId": "A-12_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3599,6 +4022,7 @@
    "stationId": "toei:宝町",
    "kind": "elevator",
    "name": "エレベーター（A7地上出入口〜2番線改札口）",
+   "externalId": "A-12_02",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3632,6 +4056,7 @@
    "stationId": "toei:日本橋",
    "kind": "elevator",
    "name": "エレベーター（1番線改札口〜連絡通路）",
+   "externalId": "A-13_01",
    "level": "B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3665,6 +4090,7 @@
    "stationId": "toei:人形町",
    "kind": "elevator",
    "name": "エレベーター（A6地上出入口〜改札口）",
+   "externalId": "A-14_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3698,6 +4124,7 @@
    "stationId": "toei:人形町",
    "kind": "elevator",
    "name": "エレベーター（明治座・人形町交差点(西側)改札口〜ホーム(西馬込方)）",
+   "externalId": "A-14_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3732,6 +4159,7 @@
    "stationId": "toei:人形町",
    "kind": "elevator",
    "name": "エレベーター（明治座・人形町交差点(東側)改札口〜ホーム(押上方)）",
+   "externalId": "A-14_03",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3766,6 +4194,7 @@
    "stationId": "toei:東日本橋",
    "kind": "elevator",
    "name": "エレベーター（B1地上出入口〜1番線改札口）",
+   "externalId": "A-15_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3799,6 +4228,7 @@
    "stationId": "toei:浅草橋",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口〜改札口）",
+   "externalId": "A-16_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3832,6 +4262,7 @@
    "stationId": "toei:浅草橋",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "A-16_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3855,6 +4286,7 @@
    "stationId": "toei:蔵前",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口〜1番線改札口）",
+   "externalId": "A-17_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3888,6 +4320,7 @@
    "stationId": "toei:蔵前",
    "kind": "elevator",
    "name": "エレベーター（A0地上出入口〜2番線改札口）",
+   "externalId": "A-17_02",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3921,6 +4354,7 @@
    "stationId": "toei:本所吾妻橋",
    "kind": "elevator",
    "name": "エレベーター（A0地上出入口〜1番線改札口）",
+   "externalId": "A-19_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3954,6 +4388,7 @@
    "stationId": "toei:本所吾妻橋",
    "kind": "elevator",
    "name": "エレベーター（A5地上出入口〜2番線改札口）",
+   "externalId": "A-19_02",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -3987,6 +4422,7 @@
    "stationId": "toei:新宿西口",
    "kind": "elevator",
    "name": "エレベーター（新宿駅連絡通路〜連絡ホール）",
+   "externalId": "E-01_03",
    "level": "B1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4020,6 +4456,7 @@
    "stationId": "toei:東新宿",
    "kind": "elevator",
    "name": "エレベーター（A2地上出入口〜改札口）",
+   "externalId": "E-02_01",
    "level": "1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4053,6 +4490,7 @@
    "stationId": "toei:東新宿",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-02_02",
    "level": "B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4076,6 +4514,7 @@
    "stationId": "toei:若松河田",
    "kind": "elevator",
    "name": "エレベーター（河田口地上出入口〜改札口）",
+   "externalId": "E-03_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4109,6 +4548,7 @@
    "stationId": "toei:若松河田",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-03_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4132,6 +4572,7 @@
    "stationId": "toei:牛込柳町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-04_01",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4166,6 +4607,7 @@
    "stationId": "toei:牛込柳町",
    "kind": "elevator",
    "name": "エレベーター（南東口地上出入口〜改札口）",
+   "externalId": "E-04_02",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4188,6 +4630,7 @@
    "stationId": "toei:牛込神楽坂",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口〜乗換通路）",
+   "externalId": "E-05_01",
    "level": "1F~BM1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4221,6 +4664,7 @@
    "stationId": "toei:牛込神楽坂",
    "kind": "elevator",
    "name": "エレベーター（乗換通路〜改札口）",
+   "externalId": "E-05_02",
    "level": "BM1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4243,6 +4687,7 @@
    "stationId": "toei:牛込神楽坂",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-05_03",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4266,6 +4711,7 @@
    "stationId": "toei:飯田橋",
    "kind": "elevator",
    "name": "エレベーター（C2地上出入口〜改札口）",
+   "externalId": "E-06_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4299,6 +4745,7 @@
    "stationId": "toei:飯田橋",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-06_02",
    "level": "B1F~B6F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4322,6 +4769,7 @@
    "stationId": "toei:春日",
    "kind": "elevator",
    "name": "エレベーター（6番地上出入口(シビックセンター)〜南北線改札口〜改札口）",
+   "externalId": "E-07_01",
    "level": "1F~B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4366,6 +4814,7 @@
    "stationId": "toei:春日",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-07_02",
    "level": "B2F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4389,6 +4838,7 @@
    "stationId": "toei:本郷三丁目",
    "kind": "elevator",
    "name": "エレベーター（5番地上出入口〜乗換通路）",
+   "externalId": "E-08_01",
    "level": "1F~BM1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4422,6 +4872,7 @@
    "stationId": "toei:本郷三丁目",
    "kind": "elevator",
    "name": "エレベーター（乗換通路〜改札口）",
+   "externalId": "E-08_02",
    "level": "BM1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4444,6 +4895,7 @@
    "stationId": "toei:本郷三丁目",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-08_03",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4467,6 +4919,7 @@
    "stationId": "toei:上野御徒町",
    "kind": "elevator",
    "name": "エレベーター（A6地上出入口〜改札口）",
+   "externalId": "E-09_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4500,6 +4953,7 @@
    "stationId": "toei:上野御徒町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-09_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4523,6 +4977,7 @@
    "stationId": "toei:新御徒町",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "E-10_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4556,6 +5011,7 @@
    "stationId": "toei:新御徒町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-10_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4579,6 +5035,7 @@
    "stationId": "toei:新御徒町",
    "kind": "elevator",
    "name": "エレベーター（ホーム〜つくばエクスプレス改札口）",
+   "externalId": "E-10_03",
    "level": "B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4601,6 +5058,7 @@
    "stationId": "toei:蔵前",
    "kind": "elevator",
    "name": "エレベーター（A5地上出入口〜改札口）",
+   "externalId": "E-11_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4634,6 +5092,7 @@
    "stationId": "toei:蔵前",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-11_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4657,6 +5116,7 @@
    "stationId": "toei:清澄白河",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "E-14_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4690,6 +5150,7 @@
    "stationId": "toei:清澄白河",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1・2番線(両国・春日方面)ホーム）",
+   "externalId": "E-14_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4713,6 +5174,7 @@
    "stationId": "toei:清澄白河",
    "kind": "elevator",
    "name": "エレベーター（改札口〜3・4番線(大門・光が丘方面)ホーム）",
+   "externalId": "E-14_03",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4736,6 +5198,7 @@
    "stationId": "toei:門前仲町",
    "kind": "elevator",
    "name": "エレベーター（6番地上出入口〜改札口）",
+   "externalId": "E-15_01",
    "level": "1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4769,6 +5232,7 @@
    "stationId": "toei:門前仲町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-15_02",
    "level": "B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4792,6 +5256,7 @@
    "stationId": "toei:勝どき",
    "kind": "elevator",
    "name": "エレベーター（A4b地上出入口〜改札口）",
+   "externalId": "E-17_01",
    "level": "1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4825,6 +5290,7 @@
    "stationId": "toei:勝どき",
    "kind": "elevator",
    "name": "エレベーター（改札口〜両国方面ホーム）",
+   "externalId": "E-17_02",
    "level": "B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4848,6 +5314,7 @@
    "stationId": "toei:勝どき",
    "kind": "elevator",
    "name": "エレベーター（改札口〜大門方面ホーム）",
+   "externalId": "E-17_03",
    "level": "B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4871,6 +5338,7 @@
    "stationId": "toei:汐留",
    "kind": "elevator",
    "name": "エレベーター（新橋駅方地下通路〜改札口）",
+   "externalId": "E-19_01",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4904,6 +5372,7 @@
    "stationId": "toei:汐留",
    "kind": "elevator",
    "name": "エレベーター（ゆりかもめ汐留駅方地下通路〜改札口）",
+   "externalId": "E-19_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4926,6 +5395,7 @@
    "stationId": "toei:汐留",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-19_03",
    "level": "B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4949,6 +5419,7 @@
    "stationId": "toei:大門",
    "kind": "elevator",
    "name": "エレベーター（B4地上出入口〜連絡通路・改札口）",
+   "externalId": "E-20_01",
    "level": "1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -4982,6 +5453,7 @@
    "stationId": "toei:大門",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-20_02",
    "level": "B3F~B5F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5016,6 +5488,7 @@
    "stationId": "toei:麻布十番",
    "kind": "elevator",
    "name": "エレベーター（5,6番連絡通路〜改札口）",
+   "externalId": "E-22_01",
    "level": "B1F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5049,6 +5522,7 @@
    "stationId": "toei:麻布十番",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-22_02",
    "level": "B4F~B6F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5072,6 +5546,7 @@
    "stationId": "toei:青山一丁目",
    "kind": "elevator",
    "name": "エレベーター（大江戸線改札階〜銀座線改札階）",
+   "externalId": "E-24_04",
    "level": "B1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5105,6 +5580,7 @@
    "stationId": "toei:青山一丁目",
    "kind": "elevator",
    "name": "エレベーター（改札口〜連絡通路(新宿方面)）",
+   "externalId": "E-24_05",
    "level": "B1F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5138,6 +5614,7 @@
    "stationId": "toei:国立競技場",
    "kind": "elevator",
    "name": "エレベーター（A2地上出入口〜改札口）",
+   "externalId": "E-25_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5171,6 +5648,7 @@
    "stationId": "toei:国立競技場",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-25_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5194,6 +5672,7 @@
    "stationId": "toei:新宿",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口(マインズタワー口)〜改札口）",
+   "externalId": "E-27_01",
    "level": "1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5227,6 +5706,7 @@
    "stationId": "toei:西新宿五丁目",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口〜改札口）",
+   "externalId": "E-29_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5260,6 +5740,7 @@
    "stationId": "toei:西新宿五丁目",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-29_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5283,6 +5764,7 @@
    "stationId": "toei:中野坂上",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口〜改札口）",
+   "externalId": "E-30_01",
    "level": "1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5316,6 +5798,7 @@
    "stationId": "toei:中野坂上",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-30_02",
    "level": "B2F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5339,6 +5822,7 @@
    "stationId": "toei:東中野",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口〜改札口）",
+   "externalId": "E-31_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5372,6 +5856,7 @@
    "stationId": "toei:東中野",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-31_02",
    "level": "B1F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5395,6 +5880,7 @@
    "stationId": "toei:中井",
    "kind": "elevator",
    "name": "エレベーター（A2地上出入口〜改札口）",
+   "externalId": "E-32_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5428,6 +5914,7 @@
    "stationId": "toei:中井",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-32_02",
    "level": "B1F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5451,6 +5938,7 @@
    "stationId": "toei:豊島園",
    "kind": "elevator",
    "name": "エレベーター（A2地上出入口〜改札口）",
+   "externalId": "E-36_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5484,6 +5972,7 @@
    "stationId": "toei:豊島園",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-36_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5507,6 +5996,7 @@
    "stationId": "toei:練馬春日町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-37_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5541,6 +6031,7 @@
    "stationId": "toei:光が丘",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "E-38_01",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5575,6 +6066,7 @@
    "stationId": "toei:芝公園",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "I-05_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5608,6 +6100,7 @@
    "stationId": "toei:芝公園",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1番線ホーム）",
+   "externalId": "I-05_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5631,6 +6124,7 @@
    "stationId": "toei:芝公園",
    "kind": "elevator",
    "name": "エレベーター（改札口〜2番線ホーム）",
+   "externalId": "I-05_03",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5654,6 +6148,7 @@
    "stationId": "toei:御成門",
    "kind": "elevator",
    "name": "エレベーター（A6地上出入口〜改札口）",
+   "externalId": "I-06_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5687,6 +6182,7 @@
    "stationId": "toei:御成門",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "I-06_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5710,6 +6206,7 @@
    "stationId": "toei:内幸町",
    "kind": "elevator",
    "name": "エレベーター（A8地上出入口〜改札口）",
+   "externalId": "I-07_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5743,6 +6240,7 @@
    "stationId": "toei:内幸町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "I-07_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5766,6 +6264,7 @@
    "stationId": "toei:日比谷",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "I-08_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5800,6 +6299,7 @@
    "stationId": "toei:大手町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "I-09_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5834,6 +6334,7 @@
    "stationId": "toei:神保町",
    "kind": "elevator",
    "name": "エレベーター（A9地上出入口〜一ツ橋方面改札口）",
+   "externalId": "I-10_02",
    "level": "1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5867,6 +6368,7 @@
    "stationId": "toei:春日",
    "kind": "elevator",
    "name": "エレベーター（A7地上出入口〜改札口）",
+   "externalId": "I-12_01",
    "level": "1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5900,6 +6402,7 @@
    "stationId": "toei:春日",
    "kind": "elevator",
    "name": "エレベーター（1番線ホーム〜連絡通路）",
+   "externalId": "I-12_03",
    "level": "B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5934,6 +6437,7 @@
    "stationId": "toei:春日",
    "kind": "elevator",
    "name": "エレベーター（2番線ホーム〜連絡通路）",
+   "externalId": "I-12_04",
    "level": "B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5957,6 +6461,7 @@
    "stationId": "toei:白山",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "I-13_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -5990,6 +6495,7 @@
    "stationId": "toei:白山",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1番線ホーム）",
+   "externalId": "I-13_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6013,6 +6519,7 @@
    "stationId": "toei:白山",
    "kind": "elevator",
    "name": "エレベーター（改札口〜2番線ホーム）",
+   "externalId": "I-13_03",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6036,6 +6543,7 @@
    "stationId": "toei:千石",
    "kind": "elevator",
    "name": "エレベーター（A5地上出入口〜改札口）",
+   "externalId": "I-14_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6069,6 +6577,7 @@
    "stationId": "toei:千石",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "I-14_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6092,6 +6601,7 @@
    "stationId": "toei:西巣鴨",
    "kind": "elevator",
    "name": "エレベーター（A4地上出入口〜改札口）",
+   "externalId": "I-16_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6125,6 +6635,7 @@
    "stationId": "toei:西巣鴨",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "I-16_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6148,6 +6659,7 @@
    "stationId": "toei:新板橋",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "I-17_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6181,6 +6693,7 @@
    "stationId": "toei:新板橋",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "I-17_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6204,6 +6717,7 @@
    "stationId": "toei:板橋区役所前",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口〜1番線改札口）",
+   "externalId": "I-18_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6237,6 +6751,7 @@
    "stationId": "toei:板橋区役所前",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "I-18_02",
    "level": "1F~BM1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6270,6 +6785,7 @@
    "stationId": "toei:板橋区役所前",
    "kind": "elevator",
    "name": "エレベーター（改札口〜2番線ホーム）",
+   "externalId": "I-18_03",
    "level": "BM1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6293,6 +6809,7 @@
    "stationId": "toei:板橋本町",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口(大和町南口)〜2番線改札口）",
+   "externalId": "I-19_01",
    "level": "1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6326,6 +6843,7 @@
    "stationId": "toei:板橋本町",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口(本町南口)〜1番線改札口）",
+   "externalId": "I-19_02",
    "level": "1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6359,6 +6877,7 @@
    "stationId": "toei:本蓮沼",
    "kind": "elevator",
    "name": "エレベーター（A2地上出入口〜1番線改札口）",
+   "externalId": "I-20_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6392,6 +6911,7 @@
    "stationId": "toei:本蓮沼",
    "kind": "elevator",
    "name": "エレベーター（A4地上出入口〜2番線改札口）",
+   "externalId": "I-20_02",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6425,6 +6945,7 @@
    "stationId": "toei:志村坂上",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "I-21_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6458,6 +6979,7 @@
    "stationId": "toei:志村坂上",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1番線ホーム）",
+   "externalId": "I-21_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6481,6 +7003,7 @@
    "stationId": "toei:志村坂上",
    "kind": "elevator",
    "name": "エレベーター（改札口〜2番線ホーム）",
+   "externalId": "I-21_03",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6504,6 +7027,7 @@
    "stationId": "toei:志村三丁目",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1番線ホーム）",
+   "externalId": "I-22_01",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6538,6 +7062,7 @@
    "stationId": "toei:志村三丁目",
    "kind": "elevator",
    "name": "エレベーター（改札口〜2番線ホーム）",
+   "externalId": "I-22_02",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6561,6 +7086,7 @@
    "stationId": "toei:蓮根",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "I-23_01",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6595,6 +7121,7 @@
    "stationId": "toei:西台",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1番線ホーム）",
+   "externalId": "I-24_01",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6629,6 +7156,7 @@
    "stationId": "toei:西台",
    "kind": "elevator",
    "name": "エレベーター（改札口〜2番線ホーム）",
+   "externalId": "I-24_02",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6652,6 +7180,7 @@
    "stationId": "toei:高島平",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1・2番線ホーム）",
+   "externalId": "I-25_01",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6686,6 +7215,7 @@
    "stationId": "toei:高島平",
    "kind": "elevator",
    "name": "エレベーター（改札口〜3・4番線ホーム）",
+   "externalId": "I-25_02",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6709,6 +7239,7 @@
    "stationId": "toei:新高島平",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1番線ホーム）",
+   "externalId": "I-26_01",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6743,6 +7274,7 @@
    "stationId": "toei:新高島平",
    "kind": "elevator",
    "name": "エレベーター（改札口〜2番線ホーム）",
+   "externalId": "I-26_02",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6766,6 +7298,7 @@
    "stationId": "toei:西高島平",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1番線ホーム）",
+   "externalId": "I-27_01",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6800,6 +7333,7 @@
    "stationId": "toei:西高島平",
    "kind": "elevator",
    "name": "エレベーター（改札口〜2番線ホーム）",
+   "externalId": "I-27_02",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6823,6 +7357,7 @@
    "stationId": "toei:新宿三丁目",
    "kind": "elevator",
    "name": "エレベーター（C6地上出入口〜改札口）",
+   "externalId": "S-02_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6856,6 +7391,7 @@
    "stationId": "toei:新宿三丁目",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "S-02_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6879,6 +7415,7 @@
    "stationId": "toei:曙橋",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "S-03_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6912,6 +7449,7 @@
    "stationId": "toei:曙橋",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1番線ホーム）",
+   "externalId": "S-03_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6935,6 +7473,7 @@
    "stationId": "toei:曙橋",
    "kind": "elevator",
    "name": "エレベーター（改札口〜2番線ホーム）",
+   "externalId": "S-03_03",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6958,6 +7497,7 @@
    "stationId": "toei:市ヶ谷",
    "kind": "elevator",
    "name": "エレベーター（A1地上出入口〜改札口）",
+   "externalId": "S-04_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -6991,6 +7531,7 @@
    "stationId": "toei:市ヶ谷",
    "kind": "elevator",
    "name": "エレベーター（改札口〜2番線ホーム）",
+   "externalId": "S-04_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7014,6 +7555,7 @@
    "stationId": "toei:市ヶ谷",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1番線ホーム）",
+   "externalId": "S-04_03",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7037,6 +7579,7 @@
    "stationId": "toei:九段下",
    "kind": "elevator",
    "name": "エレベーター（コンコース〜6番線ホーム(神保町方)）",
+   "externalId": "S-05_01",
    "level": "B3F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7071,6 +7614,7 @@
    "stationId": "toei:九段下",
    "kind": "elevator",
    "name": "エレベーター（コンコース〜5番線ホーム(神保町方)）",
+   "externalId": "S-05_02",
    "level": "B3F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7094,6 +7638,7 @@
    "stationId": "toei:九段下",
    "kind": "elevator",
    "name": "エレベーター（改札口〜5番線ホーム(市ヶ谷方)）",
+   "externalId": "S-05_03",
    "level": "B2F~B3F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7128,6 +7673,7 @@
    "stationId": "toei:九段下",
    "kind": "elevator",
    "name": "エレベーター（改札口〜6番線ホーム(市ヶ谷方)）",
+   "externalId": "S-05_04",
    "level": "B2F~B3F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7151,6 +7697,7 @@
    "stationId": "toei:小川町",
    "kind": "elevator",
    "name": "エレベーター（A6地上出入口〜改札口）",
+   "externalId": "S-07_01",
    "level": "1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7184,6 +7731,7 @@
    "stationId": "toei:小川町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "S-07_02",
    "level": "B2F~B4F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7207,6 +7755,7 @@
    "stationId": "toei:小川町",
    "kind": "elevator",
    "name": "エレベーター（コンコース〜コンコース）",
+   "externalId": "S-07_03",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7229,6 +7778,7 @@
    "stationId": "toei:岩本町",
    "kind": "elevator",
    "name": "エレベーター（A6地上出入口〜改札口）",
+   "externalId": "S-08_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7262,6 +7812,7 @@
    "stationId": "toei:岩本町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1・2番線ホーム）",
+   "externalId": "S-08_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7285,6 +7836,7 @@
    "stationId": "toei:岩本町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜3・4番線ホーム）",
+   "externalId": "S-08_03",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7308,6 +7860,7 @@
    "stationId": "toei:馬喰横山",
    "kind": "elevator",
    "name": "エレベーター（A4地上出入口〜浅草線連絡通路）",
+   "externalId": "S-09_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7341,6 +7894,7 @@
    "stationId": "toei:馬喰横山",
    "kind": "elevator",
    "name": "エレベーター（改札口〜連絡ホール〜1番線ホーム）",
+   "externalId": "S-09_02",
    "level": "B1F~B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7386,6 +7940,7 @@
    "stationId": "toei:馬喰横山",
    "kind": "elevator",
    "name": "エレベーター（連絡ホール〜2番線ホーム）",
+   "externalId": "S-09_03",
    "level": "B2F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7409,6 +7964,7 @@
    "stationId": "toei:浜町",
    "kind": "elevator",
    "name": "エレベーター（A2地上出入口〜改札口）",
+   "externalId": "S-10_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7442,6 +7998,7 @@
    "stationId": "toei:浜町",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "S-10_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7465,6 +8022,7 @@
    "stationId": "toei:森下",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "S-11_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7498,6 +8056,7 @@
    "stationId": "toei:森下",
    "kind": "elevator",
    "name": "エレベーター（新大橋方面改札口〜新宿線ホーム）",
+   "externalId": "S-11_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7532,6 +8091,7 @@
    "stationId": "toei:菊川",
    "kind": "elevator",
    "name": "エレベーター（A3地上出入口〜改札口）",
+   "externalId": "S-12_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7565,6 +8125,7 @@
    "stationId": "toei:菊川",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "S-12_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7588,6 +8149,7 @@
    "stationId": "toei:西大島",
    "kind": "elevator",
    "name": "エレベーター（A4地上出入口〜改札口）",
+   "externalId": "S-14_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7621,6 +8183,7 @@
    "stationId": "toei:西大島",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "S-14_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7644,6 +8207,7 @@
    "stationId": "toei:大島",
    "kind": "elevator",
    "name": "エレベーター（A4地上出入口〜改札口）",
+   "externalId": "S-15_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7677,6 +8241,7 @@
    "stationId": "toei:大島",
    "kind": "elevator",
    "name": "エレベーター（改札口〜1・2番線ホーム）",
+   "externalId": "S-15_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7700,6 +8265,7 @@
    "stationId": "toei:大島",
    "kind": "elevator",
    "name": "エレベーター（改札口〜3・4番線ホーム）",
+   "externalId": "S-15_03",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7723,6 +8289,7 @@
    "stationId": "toei:東大島",
    "kind": "elevator",
    "name": "エレベーター（地上出入口(大島口)〜改札口）",
+   "externalId": "S-16_01",
    "level": "1F~2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7756,6 +8323,7 @@
    "stationId": "toei:東大島",
    "kind": "elevator",
    "name": "エレベーター（改札口(大島口)〜1番線ホーム）",
+   "externalId": "S-16_02",
    "level": "2F~3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7790,6 +8358,7 @@
    "stationId": "toei:東大島",
    "kind": "elevator",
    "name": "エレベーター（改札口(大島口)〜2番線ホーム）",
+   "externalId": "S-16_03",
    "level": "2F~3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7813,6 +8382,7 @@
    "stationId": "toei:東大島",
    "kind": "elevator",
    "name": "エレベーター（改札口(小松川口)〜1番線ホーム）",
+   "externalId": "S-16_04",
    "level": "1F~3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7835,6 +8405,7 @@
    "stationId": "toei:東大島",
    "kind": "elevator",
    "name": "エレベーター（改札口(小松川口)〜2番線ホーム）",
+   "externalId": "S-16_05",
    "level": "1F~3F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7846,6 +8417,7 @@
    "stationId": "toei:一之江",
    "kind": "elevator",
    "name": "エレベーター（A2地上出入口〜改札口）",
+   "externalId": "S-18_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7879,6 +8451,7 @@
    "stationId": "toei:一之江",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "S-18_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7902,6 +8475,7 @@
    "stationId": "toei:一之江",
    "kind": "elevator",
    "name": "エレベーター（A0地上出入口〜改札口）",
+   "externalId": "S-18_03",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7924,6 +8498,7 @@
    "stationId": "toei:篠崎",
    "kind": "elevator",
    "name": "エレベーター（地上出入口(南口)〜改札口）",
+   "externalId": "S-20_01",
    "level": "1F~B1F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7957,6 +8532,7 @@
    "stationId": "toei:篠崎",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "S-20_02",
    "level": "B1F~B2F",
    "confidence": "official_documented",
    "sourceIds": [
@@ -7980,6 +8556,7 @@
    "stationId": "toei:本八幡",
    "kind": "elevator",
    "name": "エレベーター（改札口〜ホーム）",
+   "externalId": "S-21_02",
    "level": "B1F~B3F",
    "confidence": "official_documented",
    "sourceIds": [

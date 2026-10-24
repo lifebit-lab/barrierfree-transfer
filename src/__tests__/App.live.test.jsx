@@ -1,7 +1,8 @@
 /** @vitest-environment jsdom */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, cleanup, waitFor } from "@testing-library/react";
-import App from "../App";
+// 駅間の乗換は補助画面に移した（指示書4.2）。中身の期待はそのまま
+import App from "../screens/TransferScreen";
 
 afterEach(cleanup);
 
