@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    { "id": "src-open", "title": "検証用オープンデータ", "publisher": "検証局", "url": "https://example.com/open", "publishedAt": "2026-01", "effectiveDate": "2026-01-01", "checkedAt": "2026-10-24", "reuseStatus": "permission_confirmed" },
+    { "id": "src-field", "title": "検証用現地調査", "publisher": "開発者", "url": null, "publishedAt": null, "effectiveDate": null, "checkedAt": "2026-10-20", "reuseStatus": "independently_collected" },
+    { "id": "src-pending", "title": "検証用許諾待ち資料", "publisher": "検証鉄道", "url": "https://example.com/pending", "publishedAt": "2026-08", "effectiveDate": "2026-06-01", "checkedAt": "2026-10-24", "reuseStatus": "permission_pending" }
+  ],
+  "lines": [
+    { "id": "L1", "name": "検証線", "operator": "検証局", "color": "#3E6FB0", "sourceIds": ["src-open"] },
+    { "id": "L2", "name": "許諾待ち線", "operator": "検証鉄道", "color": "#C77A14", "sourceIds": ["src-pending"] }
+  ],
+  "stations": [
+    { "id": "A", "name": "検証駅", "nameKana": "けんしょうえき", "operator": "検証局", "lineIds": ["L1"], "sourceIds": ["src-open"] },
+    { "id": "B", "name": "許諾待ち駅", "nameKana": "きょだくまちえき", "operator": "検証鉄道", "lineIds": ["L2"], "sourceIds": ["src-open"] }
+  ],
+  "platforms": [
+    { "id": "A-P1", "stationId": "A", "lineId": "L1", "directions": ["北方面", "南方面"], "track": "1・2", "sourceIds": ["src-open"] },
+    { "id": "B-P1", "stationId": "B", "lineId": "L2", "directions": ["東方面"], "sourceIds": ["src-pending"] }
+  ],
+  "nodes": [
+    { "id": "A-plat", "stationId": "A", "kind": "platform", "name": "ホーム", "platformId": "A-P1", "level": "B2", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-ev1", "stationId": "A", "kind": "elevator", "name": "ホーム〜改札のエレベーター", "level": "B2", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-gate", "stationId": "A", "kind": "gate", "name": "中央改札", "level": "B1", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-ev2", "stationId": "A", "kind": "elevator", "name": "改札〜地上のエレベーター", "level": "B1", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-exit1", "stationId": "A", "kind": "exit", "name": "1出入口", "level": "1F", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-lift", "stationId": "A", "kind": "stair_lift", "name": "階段昇降機", "level": "B1", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-exit2", "stationId": "A", "kind": "exit", "name": "2出入口", "level": "1F", "confidence": "estimated", "sourceIds": ["src-open"] },
+    { "id": "A-ev3", "stationId": "A", "kind": "elevator", "name": "許諾待ちのエレベーター", "level": "B1", "confidence": "official_documented", "sourceIds": ["src-pending"] },
+    { "id": "A-exit3", "stationId": "A", "kind": "exit", "name": "3出入口", "level": "1F", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "B-plat", "stationId": "B", "kind": "platform", "name": "ホーム", "platformId": "B-P1", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "B-exit", "stationId": "B", "kind": "exit", "name": "A1出入口", "confidence": "official_documented", "sourceIds": ["src-open"] }
+  ],
+  "segments": [
+    { "id": "A-s1", "stationId": "A", "fromNodeId": "A-plat", "toNodeId": "A-ev1", "bidirectional": true, "mode": "walk", "stepFreeStatus": "confirmed", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-s2", "stationId": "A", "fromNodeId": "A-ev1", "toNodeId": "A-gate", "bidirectional": true, "mode": "elevator", "stepFreeStatus": "confirmed", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-s3", "stationId": "A", "fromNodeId": "A-gate", "toNodeId": "A-ev2", "bidirectional": true, "mode": "walk", "stepFreeStatus": "confirmed", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-s4", "stationId": "A", "fromNodeId": "A-ev2", "toNodeId": "A-exit1", "bidirectional": true, "mode": "elevator", "stepFreeStatus": "confirmed", "operatingHours": "6:00〜23:00", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-s5", "stationId": "A", "fromNodeId": "A-gate", "toNodeId": "A-lift", "bidirectional": true, "mode": "walk", "stepFreeStatus": "unknown", "confidence": "unknown", "sourceIds": ["src-open"] },
+    { "id": "A-s6", "stationId": "A", "fromNodeId": "A-lift", "toNodeId": "A-exit2", "bidirectional": true, "mode": "stair_lift", "stepFreeStatus": "conditional", "conditions": "駅係員の対応が必要", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-s7", "stationId": "A", "fromNodeId": "A-gate", "toNodeId": "A-ev3", "bidirectional": true, "mode": "walk", "stepFreeStatus": "confirmed", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-s8", "stationId": "A", "fromNodeId": "A-ev3", "toNodeId": "A-exit3", "bidirectional": true, "mode": "elevator", "stepFreeStatus": "confirmed", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "B-s1", "stationId": "B", "fromNodeId": "B-plat", "toNodeId": "B-exit", "bidirectional": true, "mode": "elevator", "stepFreeStatus": "confirmed", "confidence": "official_documented", "sourceIds": ["src-open"] }
+  ],
+  "boardingPositions": [
+    { "id": "A-b1", "platformId": "A-P1", "direction": "北方面", "targetNodeId": "A-ev1", "carNumberFromFront": 3, "positionHint": null, "directionAssumption": { "carOneEnd": "北方面" }, "formationAssumption": { "cars": 6 }, "confidence": "independently_verified", "verifiedAt": "2026-10-20", "sourceIds": ["src-field"] },
+    { "id": "A-b2", "platformId": "A-P1", "direction": "南方面", "targetNodeId": "A-ev1", "carNumberFromFront": null, "positionHint": "北寄り", "directionAssumption": null, "formationAssumption": null, "confidence": "official_documented", "sourceIds": ["src-open"] }
+  ],
+  "exitRoutes": [
+    { "id": "A-r1", "stationId": "A", "fromNodeId": "A-plat", "exitNodeId": "A-exit1", "segmentIds": ["A-s1", "A-s2", "A-s3", "A-s4"], "routeStatus": "confirmed", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-r2", "stationId": "A", "fromNodeId": "A-plat", "exitNodeId": "A-exit2", "segmentIds": ["A-s1", "A-s2", "A-s5", "A-s6"], "routeStatus": "partially_confirmed", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "A-r3", "stationId": "A", "fromNodeId": "A-gate", "exitNodeId": "A-exit3", "segmentIds": ["A-s7", "A-s8"], "routeStatus": "confirmed", "confidence": "official_documented", "sourceIds": ["src-open"] },
+    { "id": "B-r1", "stationId": "B", "fromNodeId": "B-plat", "exitNodeId": "B-exit", "segmentIds": ["B-s1"], "routeStatus": "confirmed", "confidence": "official_documented", "sourceIds": ["src-open"] }
+  ],
+  "equipmentStatuses": [
+    { "id": "A-e1", "nodeId": "A-ev2", "status": "scheduled_maintenance", "startsAt": "2026-10-28T10:00:00+09:00", "endsAt": "2026-10-28T16:00:00+09:00", "fetchedAt": "2026-10-24T09:00:00+09:00", "sourceIds": ["src-open"] }
+  ]
+}
