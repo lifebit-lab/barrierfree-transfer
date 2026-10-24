@@ -16,6 +16,8 @@ JavaScript のため型は JSDoc で書き、守らせたい規則は実行時�
 | `src/data/station-graph.json` | 許諾済み（`permission_confirmed`）と独自調査（`independently_collected`）の出典だけに依存するデータ | 入れる |
 | `src/data/station-graph.pending.json` | 許諾待ち（`permission_pending`）の出典に依存するデータ | **入れない**（開発ビルドだけが読む） |
 
+`station-graph.json` は `node scripts/build-station-graph.mjs` で生成する（都営の作り方は下の「9. 都営データの作り方」）。
+
 ブラウザで間引くと、許諾待ちのデータが JS に同梱されて配布されてしまう。そのため**ファイルを分け、本番ビルドでは許諾待ちのファイルを読み込まない**。読み込み部分は Phase 4 で作る。
 
 `npm run validate:data`（`npm run build` の前にも必ず実行される）が次を検査する。
@@ -49,8 +51,8 @@ EquipmentStatus：設備ノードまたは区間の、停止・点検の状態
 |---|---|---|
 | SourceRecord | `title` `publisher` `url` `publishedAt` `effectiveDate` `checkedAt` `reuseStatus` | 基準日（`effectiveDate`）と確認日（`checkedAt`）を分けて持つ |
 | Line | `name` `operator` `color` | |
-| Station | `name` `nameKana` `operator` `lineIds` | 同じ名前の駅は `operator` と路線で区別する |
-| Platform | `stationId` `lineId` `directions` `track` | 方面（例「浅草方面」）ごとの乗り場 |
+| Station | `name` `nameKana` `operator` `lineIds` `stepFreeStatus` `stepFreeNote` | 同じ名前の駅は `operator` と路線で区別する。`stepFreeStatus` は駅単位の段差なし（都営の「1ルート確保」）で、経路の詳細が未登録でも出せる |
+| Platform | `stationId` `lineId` `directions` `track` `layout` | 方面（例「浅草方面」）ごとの乗り場。`layout` はホーム形式 |
 | StationNode | `stationId` `kind` `name` `platformId` `level` `coordinates` `confidence` | `kind`：street／entrance／elevator／gate／platform／exit／stair_lift／ramp／other |
 | AccessibleSegment | `fromNodeId` `toNodeId` `bidirectional` `mode` `stepFreeStatus` `operatingHours` `conditions` `confidence` `verifiedAt` | `mode`（移動手段）と `stepFreeStatus`（段差）を分けて持つ |
 | BoardingPosition | `platformId` `direction` `targetNodeId` `carNumberFromFront` `positionHint` `directionAssumption` `formationAssumption` `confidence` | 号車は前提がそろうときだけ。そろわなければ `positionHint` |
@@ -144,3 +146,31 @@ EquipmentStatus：設備ノードまたは区間の、停止・点検の状態
 | `src/lib/__tests__/model-confidence.test.js` | 確度の表示文、旧4段階からの読み替え |
 
 フィクスチャ（`src/lib/__tests__/fixtures/station-graph.sample.json`）は架空の「検証駅」で、実在の事業者のデータは含まない。
+
+## 9. 都営データの作り方（`scripts/build-station-graph.mjs`）
+
+入力はすべて CC BY のオープンデータ。
+
+| 入力 | 使い道 |
+|---|---|
+| `src/data/network.json`（ODPT・駅基本情報・バリアフリー設備一覧から生成済み） | 駅・路線・ホーム・駅単位の段差なし。方面は隣の駅から作る（例「馬込方面」。環状部でも一意に決まる） |
+| `data-src/toei-ev-inspection/YYYY-MM.csv`（東京都のEV点検・工事日程） | EVの「設置場所」（例「A3地上出入口～改札口」）から、出口・改札・ホーム・EVのノードと区間を作る |
+
+**EV点検CSVは全EVの台帳ではない**（その月に点検があるEVだけが載る）。毎月 `data-src/toei-ev-inspection/YYYY-MM.csv` として保存して生成をやり直すと、全月の記載が合わさって出口とEVの対応が増えていく。同じEVが複数の月にあれば新しい月を使う。
+
+```
+curl -sfL https://www.opendata.metro.tokyo.lg.jp/kotsu/130001_bureau-of-transportation.csv \
+  -o data-src/toei-ev-inspection/$(date +%Y-%m).csv
+node scripts/build-station-graph.mjs
+npm run validate:data
+```
+
+| 作るもの | 確度 | 理由 |
+|---|---|---|
+| 改札 → 出口 | 公式資料に記載 | 1基のEVの「設置場所」に両端が書かれている |
+| ホーム → 出口 | **推定情報** | 複数のEVを「改札口」など同じ名前の場所でつないでいる。同じ場所かどうかは資料に無い |
+| ホーム → 出口を作る駅 | — | **1路線・島式の駅だけ**。相対式ではEVがどちらのホームに着くか分からない |
+| 号車 | 作らない | オープンデータに根拠が無い |
+| 点検予定 | 同梱しない | 古くなる。当日分は `/api/live` から取る |
+
+出入口は駅で共有し、改札・ホーム・通路は路線ごとに分ける（大門の浅草線と大江戸線の「改札口」は別の場所）。2路線以上の駅では、名前に路線名を付けて区別する（例「改札口（大江戸線）」）。分類できない書式は無理に解釈せず other（通路など）にする。

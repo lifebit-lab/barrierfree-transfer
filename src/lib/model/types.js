@@ -55,6 +55,9 @@ export const COORDINATE_SYSTEMS = ["schematic", "geographic"];
    @property {string} nameKana
    @property {string} operator
    @property {string[]} lineIds
+   @property {"confirmed"|"not_step_free"|"conditional"|"unknown"} [stepFreeStatus]
+     駅単位で地上からホームまで段差なく行けるか（都営の「1ルート確保」）。経路の詳細が未登録でも出せる
+   @property {string|null} [stepFreeNote] conditional・not_step_free のとき必須。理由
    @property {string[]} sourceIds
 
    @typedef {object} Platform
@@ -63,6 +66,7 @@ export const COORDINATE_SYSTEMS = ["schematic", "geographic"];
    @property {string} lineId
    @property {string[]} directions  このホームから出る列車の方面（例「浅草方面」）
    @property {string|null} [track]   番線
+   @property {string|null} [layout]  ホーム形式（島式・相対式など）
    @property {string[]} sourceIds
 
    @typedef {object} Coordinates

@@ -126,6 +126,12 @@ export function validateStationGraph(g) {
     if (!isStr(s.operator)) push(`${at}: operator がない`);
     if (!Array.isArray(s.lineIds) || s.lineIds.length === 0) push(`${at}: lineIds が空`);
     else for (const id of s.lineIds) if (!lines.has(id)) push(`${at}: 未定義の路線を参照（${id}）`);
+    if (s.stepFreeStatus != null) {
+      if (!STEP_FREE_STATUSES.includes(s.stepFreeStatus)) push(`${at}: stepFreeStatus が不正（${s.stepFreeStatus}）`);
+      // 段差なしでない駅は、なぜそうなのかを必ず書かせる
+      else if (["conditional", "not_step_free"].includes(s.stepFreeStatus) && !isStr(s.stepFreeNote))
+        push(`${at}: stepFreeStatus が ${s.stepFreeStatus} なら stepFreeNote で理由を示す`);
+    }
     checkCommon(s, at, { conf: false });
   }
 

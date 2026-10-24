@@ -72,6 +72,14 @@ describe("ID と参照", () => {
     expectError((g) => { byId(g, "segments", "A-s1").toNodeId = "B-exit"; }, "別の駅のノードを参照");
   });
 
+  it("駅の段差なしの状態の不正値を検出する", () => {
+    expectError((g) => { byId(g, "stations", "A").stepFreeStatus = "yes"; }, "stepFreeStatus が不正");
+  });
+
+  it("段差なしでない駅に理由が無いことを検出する", () => {
+    expectError((g) => { byId(g, "stations", "A").stepFreeStatus = "conditional"; }, "stepFreeNote で理由を示す");
+  });
+
   it("ホームのノードに platformId が無いことを検出する", () => {
     expectError((g) => { byId(g, "nodes", "A-plat").platformId = null; }, "未定義のホームを参照");
   });

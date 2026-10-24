@@ -35,5 +35,9 @@ data-src/*
 # （5.8MB → Git内部のzlib圧縮で約1.0MB）
 !data-src/hokonavi-oedo/
 
+# 例外：都営のEV点検CSVは配布元が毎月上書きし、当月に点検があるEVしか載らない。
+# 月ごとに残して蓄積しないと出口とEVの対応が揃わない（1か月約31KB）
+!data-src/toei-ev-inspection/
+
 # wrangler のローカル実行状態（miniflare / ローカルKV）
 .wrangler/
