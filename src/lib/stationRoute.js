@@ -1,0 +1,72 @@
+import { indexGraph } from "./stationView.js";
+import { deriveRouteStatus } from "./model/validate.js";
+
+/* 駅構内の経路探索（指示書9.1・9.2）。駅と駅の間の探索（route.js）とは分ける（指示書9.4）。
+
+   設備ノードを頂点、通行できる区間を辺とする。次の区間は通らない：
+     - 段差がある区間（not_step_free）。ただし「ゆっくり歩行」はエスカレーターを使える
+     - プロフィールが使えない特殊設備（ベビーカーで階段昇降機など）
+     - 当日止まる設備（blockedNodeIds）
+   全員に同じ「利用可」を当てない（指示書1.3）。 */
+
+/* プロフィールごとに、使える区間の条件 */
+const PROFILE_RULES = {
+  // 車椅子：階段昇降機・車いす対応エスカレーターは駅係員の対応つきで使える（conditional）
+  wheel: (s) => s.stepFreeStatus !== "not_step_free",
+  // ベビーカー：階段昇降機・車いす対応エスカレーターは使えない場合がある
+  baby: (s) => s.stepFreeStatus !== "not_step_free" && !["stair_lift", "wheelchair_escalator"].includes(s.mode),
+  // ゆっくり歩行：エスカレーターは使える。階段は避ける
+  slow: (s) => s.mode !== "stairs" && (s.stepFreeStatus !== "not_step_free" || s.mode === "escalator"),
+};
+
+/**
+ * 起点から、たどれる出口までの経路をすべて返す（出口ごとに区間数の最も少ないもの）。
+ * @param {object} g 駅構内グラフ
+ * @param {string} fromNodeId ホームか改札のノード
+ * @param {{profile?: "wheel"|"baby"|"slow", blockedNodeIds?: Iterable<string>}} [opts]
+ * @returns {{exitNodeId: string, segmentIds: string[], routeStatus: string, conditions: string[]}[]}
+ */
+export function findExitRoutes(g, fromNodeId, { profile = "wheel", blockedNodeIds = [] } = {}) {
+  const { node, segment } = indexGraph(g);
+  const start = node.get(fromNodeId);
+  if (!start) return [];
+  const blocked = new Set(blockedNodeIds);
+  const usable = PROFILE_RULES[profile] ?? PROFILE_RULES.wheel;
+
+  const adj = new Map();
+  for (const s of g.segments) {
+    if (s.stationId !== start.stationId || !usable(s)) continue;
+    const add = (a, b) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push([b, s.id]); };
+    add(s.fromNodeId, s.toNodeId);
+    if (s.bidirectional) add(s.toNodeId, s.fromNodeId);
+  }
+
+  // 幅優先で区間数の少ない経路を取る。出口は通り抜けない（地上に出たら終わり）
+  const prev = new Map([[fromNodeId, null]]);
+  const queue = [fromNodeId];
+  while (queue.length) {
+    const cur = queue.shift();
+    if (cur !== fromNodeId && node.get(cur).kind === "exit") continue;
+    for (const [next, segId] of adj.get(cur) ?? []) {
+      if (prev.has(next) || blocked.has(next)) continue;
+      prev.set(next, { from: cur, segId });
+      queue.push(next);
+    }
+  }
+
+  const out = [];
+  for (const [id, p] of prev) {
+    if (!p || node.get(id).kind !== "exit") continue;
+    const segmentIds = [];
+    for (let k = id; prev.get(k); k = prev.get(k).from) segmentIds.unshift(prev.get(k).segId);
+    const segs = segmentIds.map((sid) => segment.get(sid));
+    out.push({
+      exitNodeId: id,
+      segmentIds,
+      routeStatus: deriveRouteStatus(segs),
+      // 特殊設備は種別と利用条件を必ず添える
+      conditions: segs.filter((s) => s.stepFreeStatus === "conditional").map((s) => s.conditions),
+    });
+  }
+  return out;
+}

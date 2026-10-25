@@ -3,7 +3,11 @@ import { S } from "../tokens";
 import { ExitSign, ConfidenceTag } from "../components/Signs";
 import Pictogram from "../components/Pictogram";
 import LiveElevators from "../components/LiveElevators";
-import { indexGraph, routeSteps, exitsOfStation, outagesFor, sourcesOf, fmtDate } from "../lib/stationView";
+import ReportForm from "../components/ReportForm";
+import { indexGraph, routeSteps, outagesFor, sourcesOf, fmtDate } from "../lib/stationView";
+import { findExitRoutes } from "../lib/stationRoute";
+import { displayConfidence } from "../lib/model/confidence";
+import { useReportAggs } from "../lib/useReportAggs";
 import { href } from "../lib/hashRoute";
 import Shell, { Back } from "./Shell";
 import { linkStyle, h2Style } from "./styles";
@@ -25,6 +29,8 @@ export default function ExitScreen({ graph, stationId, routeId, live }) {
   const idx = indexGraph(graph);
   const station = idx.station.get(stationId);
   const route = (idx.routesByStation.get(stationId) ?? []).find((r) => r.id === routeId);
+  // フックは早期 return より前に呼ぶ
+  const aggs = useReportAggs(route ? [route.id] : []);
   if (!station || !route) return <NotFound />;
 
   const exit = idx.node.get(route.exitNodeId);
@@ -32,9 +38,16 @@ export default function ExitScreen({ graph, stationId, routeId, live }) {
   const evs = steps.filter((s) => s.via).map((s) => s.via);
   const stopped = live.state === "ready" ? outagesFor(evs, live.evOutages) : [];
   const stoppedIds = new Set(stopped.map((o) => o.evId));
-  // 停止するEVを通らない、同じ出口への別の経路
-  const others = exitsOfStation(graph, stationId).find((e) => e.exit.id === exit.id)?.routes
-    .filter(({ route: r }) => r.id !== route.id && !routeSteps(graph, r).some((s) => s.via && stoppedIds.has(s.via.externalId))) ?? [];
+  /* 止まるEVを避けて、同じ起点から出られる出口を探す。
+     登録済みの経路と同じ区間なら、その経路の画面へつなぐ。探索で見つけただけの経路は推定として出す */
+  const alternatives = stopped.length === 0 ? [] : findExitRoutes(graph, route.fromNodeId, {
+    blockedNodeIds: evs.filter((n) => stoppedIds.has(n.externalId)).map((n) => n.id),
+  }).map((alt) => ({
+    exit: idx.node.get(alt.exitNodeId),
+    stored: (idx.routesByStation.get(stationId) ?? []).find((r) =>
+      r.fromNodeId === route.fromNodeId && r.segmentIds.join() === alt.segmentIds.join()),
+  }));
+  const shown = displayConfidence(route.confidence, aggs[route.id]);
 
   return (
     <Shell>
@@ -47,7 +60,8 @@ export default function ExitScreen({ graph, stationId, routeId, live }) {
         {station.name}駅・{idx.node.get(route.fromNodeId).kind === "platform" ? "ホーム" : idx.node.get(route.fromNodeId).name}から
       </p>
 
-      <ConfidenceTag level={route.confidence} note={ROUTE_NOTE[route.confidence] ?? null} />
+      <ConfidenceTag level={shown.level}
+        note={shown.downgraded ? "この案内には、現地と違うという報告が複数あります。確かめて直すまで要確認とします。" : ROUTE_NOTE[route.confidence] ?? null} />
       {route.routeStatus !== "confirmed" && (
         <p style={{ margin: "8px 0 0", fontSize: 14, fontWeight: 700 }}>
           {route.routeStatus === "partially_confirmed" ? "経路の一部が未確認です。全体を通れるとは限りません。" : "この経路は確認できていません。"}
@@ -57,11 +71,11 @@ export default function ExitScreen({ graph, stationId, routeId, live }) {
       {stopped.length > 0 && (
         <div role="alert" style={{ marginTop: 12, padding: "10px 12px", border: `2px solid ${S.alert}`, borderRadius: 4, fontSize: 14, lineHeight: 1.7 }}>
           <b style={{ color: S.alert }}>この経路のエレベーターが本日、点検で止まります。</b>
-          {others.length > 0 ? (
-            <div>止まらない別の経路：{others.map(({ route: r, from }) => (
-              <a key={r.id} href={href.exit(stationId, r.id)} style={{ color: "#3E6FB0", fontWeight: 700, marginRight: 8 }}>
-                {from.kind === "platform" ? "ホーム" : from.name}から
-              </a>
+          {alternatives.length > 0 ? (
+            <div>止まらないエレベーターで出られる出口：{alternatives.map(({ exit: e, stored }) => (
+              stored
+                ? <a key={e.id} href={href.exit(stationId, stored.id)} style={{ color: "#3E6FB0", fontWeight: 700, marginRight: 8 }}>{e.name}</a>
+                : <span key={e.id} style={{ marginRight: 8 }}>{e.name}（推定）</span>
             ))}</div>
           ) : (
             <div>ほかに段差なく出られる経路は確認できていません。駅係員に確かめてください。</div>
@@ -102,6 +116,10 @@ export default function ExitScreen({ graph, stationId, routeId, live }) {
 
       <h2 style={h2Style}>今日のエレベーター</h2>
       <LiveElevators live={live} elevators={evs} />
+
+      <h2 style={h2Style}>案内が違っていたら</h2>
+      <ReportForm target={route.id}
+        kinds={["wrong_elevator", "wrong_exit", "equipment_stopped", "route_blocked", "outdated", "other"]} />
 
       <h2 style={h2Style}>出典</h2>
       <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.7 }}>

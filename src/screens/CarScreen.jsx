@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import { S } from "../tokens";
 import { ExitSign, ConfidenceTag } from "../components/Signs";
+import ReportForm from "../components/ReportForm";
 import { indexGraph, exitsOfStation } from "../lib/stationView";
 import { href } from "../lib/hashRoute";
 import Shell, { Back } from "./Shell";
@@ -52,6 +53,9 @@ export default function CarScreen({ graph, stationId, platformId }) {
           </section>
         );
       })}
+
+      <h2 style={h2Style}>ホームの案内と違っていたら</h2>
+      <ReportForm target={platformId} kinds={["wrong_car", "wrong_elevator", "other"]} />
 
       <h2 style={h2Style}>このホームから出口へ</h2>
       {fromHere.length === 0 ? (

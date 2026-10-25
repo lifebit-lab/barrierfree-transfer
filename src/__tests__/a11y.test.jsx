@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, cleanup, screen } from "@testing-library/react";
+import { render, cleanup, screen, fireEvent } from "@testing-library/react";
 import TransferScreen from "../screens/TransferScreen";
 import HomeScreen from "../screens/HomeScreen";
 import StationScreen from "../screens/StationScreen";
@@ -120,12 +120,14 @@ describe.each(SCREENS)("%s: タップ領域", (_n, view) => {
     /* 対象は操作部品と、ボタン風にスタイルされたリンク。
        文章中のインラインリンク（出典一覧など）は WCAG 2.5.8 の対象外。 */
     const targets = [
-      ...container.querySelectorAll("button,input"),
+      ...container.querySelectorAll("button,input,textarea"),
       ...[...container.querySelectorAll("a[href]")].filter((a) =>
         /border-radius/.test(a.getAttribute("style") ?? "")),
     ];
     for (const el of targets) {
-      const st = el.getAttribute("style") ?? "";
+      // ラベルで包んだラジオボタンは、ラベル全体が押せる範囲になる。ラベルの高さで見る
+      const wrap = el.type === "radio" ? el.closest("label") : null;
+      const st = (wrap ?? el).getAttribute("style") ?? "";
       const h = /(?:^|;)\s*(?:min-)?height:\s*(\d+(?:\.\d+)?)px/.exec(st);
       if (!h || Number(h[1]) < 44) {
         const name = (el.getAttribute("aria-label") ?? el.textContent.trim()).slice(0, 24);
@@ -142,7 +144,9 @@ describe.each(SCREENS)("%s: タップ領域", (_n, view) => {
   it("詳細を開いた後の操作要素も44px以上", () => {
     // 報告ボタンは詳細の中にあり、開かないと検査をすり抜ける
     const { container } = render(view());
-    for (const b of container.querySelectorAll('[aria-expanded="false"]')) b.click();
+    // fireEvent で押す（素の click() では React の再描画が反映されず、開いた中身を検査できない）
+    for (const b of container.querySelectorAll('button[aria-expanded="false"]')) fireEvent.click(b);
+    expect(container.querySelectorAll('button[aria-expanded="false"]').length).toBe(0);
     expect(tooSmall(container)).toEqual([]);
   });
 });

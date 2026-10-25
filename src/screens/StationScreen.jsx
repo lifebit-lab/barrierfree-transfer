@@ -3,6 +3,9 @@ import { S } from "../tokens";
 import { ExitSign, LineMark, ConfidenceTag } from "../components/Signs";
 import Pictogram from "../components/Pictogram";
 import LiveElevators from "../components/LiveElevators";
+import ReportForm from "../components/ReportForm";
+import { displayConfidence } from "../lib/model/confidence";
+import { useReportAggs } from "../lib/useReportAggs";
 import { indexGraph, stationLines, exitsOfStation, elevatorsOfStation, sourcesOf, fmtDate } from "../lib/stationView";
 import { href } from "../lib/hashRoute";
 import Shell, { Back } from "./Shell";
@@ -20,6 +23,8 @@ const STEP_FREE_TEXT = {
 export default function StationScreen({ graph, stationId, live }) {
   const idx = indexGraph(graph);
   const station = idx.station.get(stationId);
+  // フックは早期 return より前に呼ぶ
+  const aggs = useReportAggs((idx.routesByStation.get(stationId) ?? []).map((r) => r.id));
   if (!station) return <NotFound />;
 
   const lines = stationLines(graph, station);
@@ -75,7 +80,7 @@ export default function StationScreen({ graph, stationId, live }) {
                             {from.kind === "platform" ? "ホーム" : from.name}から
                           </span>
                           <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                            <ConfidenceTag level={route.confidence} compact />
+                            <ConfidenceTag level={displayConfidence(route.confidence, aggs[route.id]).level} compact />
                             <ChevronRight size={18} aria-hidden="true" />
                           </span>
                         </a>
@@ -115,6 +120,11 @@ export default function StationScreen({ graph, stationId, live }) {
       <section aria-labelledby="today">
         <h2 id="today" style={h2Style}>今日のエレベーター</h2>
         <LiveElevators live={live} elevators={elevators} />
+      </section>
+
+      <section aria-labelledby="report">
+        <h2 id="report" style={h2Style}>案内が違っていたら</h2>
+        <ReportForm target={stationId} kinds={["wrong_exit", "wrong_elevator", "equipment_stopped", "outdated", "other"]} />
       </section>
 
       <section aria-labelledby="src">

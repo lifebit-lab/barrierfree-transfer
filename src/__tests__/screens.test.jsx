@@ -7,6 +7,7 @@ import ExitScreen from "../screens/ExitScreen";
 import CarScreen from "../screens/CarScreen";
 import HomeScreen from "../screens/HomeScreen";
 import graph from "../data/station-graph.json";
+import sample from "../lib/__tests__/fixtures/station-graph.sample.json";
 
 afterEach(() => { cleanup(); location.hash = ""; });
 beforeEach(() => {
@@ -185,5 +186,86 @@ describe("画面の切り替え", () => {
     location.hash = "#/transfer";
     render(<App />);
     expect(document.querySelector("h1").textContent).toContain("乗換を調べる（都営内のみ）");
+  });
+});
+
+/* Phase 6：誤情報の報告・停止時の代替経路・報告による確度の格下げ */
+
+describe("誤情報の報告（指示書12.1）", () => {
+  it("種別を選んで送ると、対象・種別だけを送り、受付を伝える", async () => {
+    render(<ExitScreen graph={graph} stationId="toei:馬込" routeId={platformRoute.id} live={ready} />);
+    fireEvent.click(screen.getByRole("button", { name: "案内の誤りを報告する" }));
+    fireEvent.click(screen.getByLabelText("出口の情報が違う"));
+    fireEvent.click(screen.getByRole("button", { name: "送信する" }));
+    await waitFor(() => expect(document.body.textContent).toContain("報告を受け付けました"));
+    const [url, init] = globalThis.fetch.mock.calls.find(([u]) => u === "/api/report");
+    expect(url).toBe("/api/report");
+    expect(JSON.parse(init.body)).toEqual({ target: platformRoute.id, kind: "wrong_exit", note: null });
+  });
+
+  it("種別を選ぶまで送れない", () => {
+    render(<CarScreen graph={graph} stationId="toei:馬込" platformId="toei:馬込:A:platform" />);
+    fireEvent.click(screen.getByRole("button", { name: "案内の誤りを報告する" }));
+    expect(screen.getByRole("button", { name: "送信する" }).disabled).toBe(true);
+  });
+
+  it("氏名・連絡先の入力欄を出さない", () => {
+    const { container } = render(<StationScreen graph={graph} stationId="toei:馬込" live={ready} />);
+    fireEvent.click(screen.getByRole("button", { name: "案内の誤りを報告する" }));
+    const form = container.querySelector("form");
+    expect(form.querySelectorAll('input[type="text"],input[type="email"],input[type="tel"]')).toHaveLength(0);
+    expect(form.textContent).toContain("名前や連絡先は書かないでください");
+  });
+
+  it("号車案内では号車の種別を選べる", () => {
+    render(<CarScreen graph={graph} stationId="toei:馬込" platformId="toei:馬込:A:platform" />);
+    fireEvent.click(screen.getByRole("button", { name: "案内の誤りを報告する" }));
+    expect(screen.getByLabelText("号車位置が違う")).toBeTruthy();
+  });
+
+  it("送れなければ、送れなかったと伝える", async () => {
+    globalThis.fetch = vi.fn(() => Promise.reject(new Error("offline")));
+    render(<StationScreen graph={graph} stationId="toei:馬込" live={ready} />);
+    fireEvent.click(screen.getByRole("button", { name: "案内の誤りを報告する" }));
+    fireEvent.click(screen.getByLabelText("その他"));
+    fireEvent.click(screen.getByRole("button", { name: "送信する" }));
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("送れませんでした"));
+  });
+});
+
+describe("停止時の代替経路（架空の検証駅）", () => {
+  const g = structuredClone(sample);
+  g.nodes.find((n) => n.id === "A-ev2").externalId = "EV-2";
+  const stop = { ...ready, evOutages: [{ evId: "EV-2", from: "10:00", to: "16:00" }] };
+
+  it("止まるEVを避けて出られる出口を示す", () => {
+    render(<ExitScreen graph={g} stationId="A" routeId="A-r1" live={stop} />);
+    const alert = screen.getByRole("alert").textContent;
+    expect(alert).toContain("止まらないエレベーターで出られる出口");
+    expect(alert).toContain("3出入口");
+    expect(alert).not.toContain("1出入口");
+  });
+
+  it("登録済みでない経路は推定と断る", () => {
+    render(<ExitScreen graph={g} stationId="A" routeId="A-r1" live={stop} />);
+    expect(screen.getByRole("alert").textContent).toContain("（推定）");
+  });
+});
+
+describe("報告による確度の格下げ", () => {
+  it("誤りの報告が基準を超えた経路は「要確認」と出し、理由を添える", async () => {
+    globalThis.fetch = vi.fn((u) => Promise.resolve({
+      ok: true,
+      json: async () => (String(u).startsWith("/api/confidence") ? { aggs: { [gateRoute.id]: { ok: 0, ng: 2 } } } : {}),
+    }));
+    render(<ExitScreen graph={graph} stationId="toei:馬込" routeId={gateRoute.id} live={ready} />);
+    await waitFor(() => expect(document.body.textContent).toContain("要確認"));
+    expect(document.body.textContent).toContain("現地と違うという報告が複数あります");
+  });
+
+  it("報告が取れなくても案内はそのまま出す", async () => {
+    globalThis.fetch = vi.fn(() => Promise.reject(new Error("x")));
+    const t = text(<ExitScreen graph={graph} stationId="toei:馬込" routeId={gateRoute.id} live={ready} />);
+    expect(t).toContain("公式資料に記載");
   });
 });

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CONFIDENCE_INFO, LEGACY_CONFIDENCE, toConfidence, weakerConfidence } from "../model/confidence";
+import { CONFIDENCE_INFO, LEGACY_CONFIDENCE, toConfidence, weakerConfidence, displayConfidence } from "../model/confidence";
 import { CONFIDENCE_LEVELS } from "../model/types";
 import { CONF } from "../../tokens";
 
@@ -54,5 +54,26 @@ describe("weakerConfidence", () => {
 
   it("旧値が混ざっても新しい値で返す", () => {
     expect(weakerConfidence("confirmed", "official_documented")).toBe("official_documented");
+  });
+});
+
+describe("displayConfidence（報告の反映）", () => {
+  const ng2 = { ok: 0, ng: 2 };
+
+  it("誤りの報告が基準を超えたら「要確認」に下げる", () => {
+    expect(displayConfidence("official_documented", ng2)).toEqual({ level: "needs_verification", downgraded: true });
+  });
+
+  it("報告が基準未満なら変えない", () => {
+    expect(displayConfidence("official_documented", { ok: 0, ng: 1 })).toEqual({ level: "official_documented", downgraded: false });
+    expect(displayConfidence("official_documented", { ok: 3, ng: 2 }).downgraded).toBe(false);
+  });
+
+  it("肯定の報告がいくつあっても上げない", () => {
+    expect(displayConfidence("estimated", { ok: 100, ng: 0 }).level).toBe("estimated");
+  });
+
+  it("もともと弱い確度はそのまま（下げた扱いにしない）", () => {
+    expect(displayConfidence("unknown", ng2)).toEqual({ level: "unknown", downgraded: false });
   });
 });

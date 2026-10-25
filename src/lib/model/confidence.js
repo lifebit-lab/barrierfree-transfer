@@ -1,4 +1,5 @@
 import { CONFIDENCE_LEVELS } from "./types.js";
+import { shouldDowngrade } from "../confidence.js";
 
 /* 確度5段階の表示（指示書7.1・7.3）。
    色だけで伝えないよう、画面は必ず label と description を出す。
@@ -31,4 +32,16 @@ export function toConfidence(v) {
 export function weakerConfidence(a, b) {
   const i = Math.max(CONFIDENCE_LEVELS.indexOf(toConfidence(a)), CONFIDENCE_LEVELS.indexOf(toConfidence(b)));
   return CONFIDENCE_LEVELS[i];
+}
+
+/**
+ * 利用者の報告を踏まえた表示用の確度。
+ * 誤りの報告が基準を超えたら「要確認」に下げる。報告で上げることは無い（指示書12.1）。
+ * 管理者が確かめてデータを直すまで、複数の報告があっても「確認済み」にはしない。
+ */
+export function displayConfidence(level, agg) {
+  const base = toConfidence(level);
+  if (!shouldDowngrade(agg)) return { level: base, downgraded: false };
+  const weaker = weakerConfidence(base, "needs_verification");
+  return { level: weaker, downgraded: weaker !== base };
 }

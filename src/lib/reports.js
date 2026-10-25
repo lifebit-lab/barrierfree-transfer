@@ -11,6 +11,21 @@
 export const MAX_TARGET_BYTES = 400;
 
 const VERDICTS = new Set(["ok", "ng"]);
+
+/* 誤情報の報告の種別（指示書12.1）。どれも「案内と現地が違った」報告なので否定（ng）として数える。
+   報告で確度を上げることはしない（src/lib/confidence.js）。 */
+export const REPORT_KINDS = {
+  wrong_car: "号車位置が違う",
+  wrong_elevator: "エレベーターの位置が違う",
+  wrong_exit: "出口の情報が違う",
+  equipment_stopped: "設備が止まっている",
+  route_blocked: "経路が通れない",
+  outdated: "情報が古い",
+  other: "その他",
+};
+
+// 自由記述の上限。個人情報を書かせない設計の一部として短く抑える
+export const MAX_NOTE_LENGTH = 200;
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
@@ -32,17 +47,29 @@ export function parseReport(body) {
   if (typeof raw !== "string") return { valid: false, error: "target が文字列でない" };
   const target = truncateBytes(raw.trim());
   if (!target) return { valid: false, error: "target が空" };
+  if (body?.kind != null) {
+    if (!Object.hasOwn(REPORT_KINDS, body.kind)) return { valid: false, error: "kind が不正" };
+    if (body.note != null && typeof body.note !== "string") return { valid: false, error: "note が文字列でない" };
+    const note = (body.note ?? "").trim().slice(0, MAX_NOTE_LENGTH) || null;
+    return { valid: true, target, verdict: "ng", kind: body.kind, note };
+  }
   if (!VERDICTS.has(body?.verdict)) return { valid: false, error: "verdict は ok か ng" };
   return { valid: true, target, verdict: body.verdict };
 }
 
 /** 集計に1件反映した新しい集計を返す（引数は変更しない） */
-export function applyVerdict(agg, verdict, at) {
+export function applyVerdict(agg, verdict, at, kind = null) {
   if (!VERDICTS.has(verdict)) throw new Error(`verdict が不正: ${verdict}`);
   const base = { ...emptyAgg(), ...(agg ?? {}) };
   // 壊れた値が入っていても0に倒して数え直す
-  const n = Number.isInteger(base[verdict]) && base[verdict] >= 0 ? base[verdict] : 0;
-  return { ...base, [verdict]: n + 1, updatedAt: at };
+  const count = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
+  const out = { ...base, [verdict]: count(base[verdict]) + 1, updatedAt: at };
+  // 種別ごとの件数。管理者が何を確かめに行けばよいか分かるように
+  if (kind) {
+    const kinds = base.kinds && typeof base.kinds === "object" ? base.kinds : {};
+    out.kinds = { ...kinds, [kind]: count(kinds[kind]) + 1 };
+  }
+  return out;
 }
 
 export const reportKey = (target, stamp, uuid) => `report:${target}:${stamp}:${uuid}`;

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   parseReport, applyVerdict, emptyAgg, truncateBytes,
-  reportKey, aggKey, MAX_TARGET_BYTES,
+  reportKey, aggKey, MAX_TARGET_BYTES, REPORT_KINDS, MAX_NOTE_LENGTH,
 } from "../reports";
 
 const bytes = (s) => new TextEncoder().encode(s).length;
@@ -123,5 +123,43 @@ describe("集計への反映", () => {
 
   it("不正な verdict では例外を投げる", () => {
     expect(() => applyVerdict(null, "maybe", "t")).toThrow();
+  });
+});
+
+describe("誤情報の報告（7種別・指示書12.1）", () => {
+  it("7種別がそろっている", () => {
+    expect(Object.values(REPORT_KINDS)).toEqual([
+      "号車位置が違う", "エレベーターの位置が違う", "出口の情報が違う",
+      "設備が止まっている", "経路が通れない", "情報が古い", "その他",
+    ]);
+  });
+
+  it.each(Object.keys(REPORT_KINDS))("種別 %s を否定の報告として受け付ける", (kind) => {
+    expect(parseReport({ target: "x", kind })).toEqual({ valid: true, target: "x", verdict: "ng", kind, note: null });
+  });
+
+  it("知らない種別は弾く", () => {
+    expect(parseReport({ target: "x", kind: "toString" }).valid).toBe(false);
+    expect(parseReport({ target: "x", kind: "confirmed" }).valid).toBe(false);
+  });
+
+  it("説明は任意で、長すぎれば切る", () => {
+    expect(parseReport({ target: "x", kind: "other", note: "  " }).note).toBeNull();
+    expect(parseReport({ target: "x", kind: "other", note: "あ".repeat(500) }).note).toHaveLength(MAX_NOTE_LENGTH);
+  });
+
+  it("説明が文字列でなければ弾く", () => {
+    expect(parseReport({ target: "x", kind: "other", note: { a: 1 } }).valid).toBe(false);
+  });
+
+  it("種別ごとに数える（否定の件数にも入る）", () => {
+    let a = applyVerdict(null, "ng", "t1", "wrong_exit");
+    a = applyVerdict(a, "ng", "t2", "wrong_exit");
+    a = applyVerdict(a, "ng", "t3", "outdated");
+    expect(a).toMatchObject({ ng: 3, ok: 0, kinds: { wrong_exit: 2, outdated: 1 } });
+  });
+
+  it("旧形式の報告では種別の集計を作らない", () => {
+    expect(applyVerdict(null, "ng", "t").kinds).toBeUndefined();
   });
 });

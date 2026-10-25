@@ -138,3 +138,24 @@ describe("長い対象名", () => {
       expect(new TextEncoder().encode(k).length).toBeLessThanOrEqual(512);
   });
 });
+
+describe("誤情報の報告（7種別）", () => {
+  it("種別と説明をレコードに残し、種別ごとに集計する", async () => {
+    const { res, json, kv } = await send({ target: "toei:馬込", kind: "wrong_exit", note: "A3が工事中" });
+    expect(res.status).toBe(200);
+    const rec = JSON.parse(kv.store.get(keysWithPrefix(kv, "report:")[0]));
+    expect(rec).toMatchObject({ target: "toei:馬込", verdict: "ng", kind: "wrong_exit", note: "A3が工事中" });
+    expect(json.agg).toMatchObject({ ng: 1, kinds: { wrong_exit: 1 } });
+  });
+
+  it("知らない種別は400", async () => {
+    const { res } = await send({ target: "toei:馬込", kind: "x" });
+    expect(res.status).toBe(400);
+  });
+
+  it("氏名や連絡先の欄は受け取っても保存しない", async () => {
+    const { kv } = await send({ target: "toei:馬込", kind: "other", name: "山田", tel: "090", email: "a@b" });
+    const rec = JSON.parse(kv.store.get(keysWithPrefix(kv, "report:")[0]));
+    expect(Object.keys(rec).sort()).toEqual(["at", "kind", "note", "target", "verdict"]);
+  });
+});
