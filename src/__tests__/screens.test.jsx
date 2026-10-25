@@ -269,3 +269,17 @@ describe("報告による確度の格下げ", () => {
     expect(t).toContain("公式資料に記載");
   });
 });
+
+describe("地上からホームへ（指示書13.2）", () => {
+  it("全区間が双方向なら、入るときは逆にたどれると言う", () => {
+    expect(text(<ExitScreen graph={graph} stationId="toei:馬込" routeId={platformRoute.id} live={ready} />))
+      .toContain("駅に入るときは、A3出入口からこの順路を逆にたどってください");
+  });
+
+  it("一方通行の区間があれば、入るときの経路は未確認と言う", () => {
+    const g = structuredClone(graph);
+    g.segments.find((s) => s.id === platformRoute.segmentIds[0]).bidirectional = false;
+    expect(text(<ExitScreen graph={g} stationId="toei:馬込" routeId={platformRoute.id} live={ready} />))
+      .toContain("駅に入るときの経路は未確認です");
+  });
+});

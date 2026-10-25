@@ -114,6 +114,13 @@ export default function ExitScreen({ graph, stationId, routeId, live }) {
         })}
       </ol>
 
+      {/* 地上からホームへ入るとき（指示書13.2・18）。全区間が双方向に通れるときだけ、逆にたどれると言う */}
+      <p style={{ margin: "12px 0 0", fontSize: 14, lineHeight: 1.7 }}>
+        {route.segmentIds.every((id) => idx.segment.get(id).bidirectional)
+          ? `駅に入るときは、${exit.name}からこの順路を逆にたどってください。`
+          : "この順路は逆向きに通れるか確認できていません。駅に入るときの経路は未確認です。"}
+      </p>
+
       <h2 style={h2Style}>今日のエレベーター</h2>
       <LiveElevators live={live} elevators={evs} />
 
