@@ -98,3 +98,18 @@ describe("本番データ", () => {
     }
   });
 });
+
+describe("終点の種別（検証器と同じく exit・entrance・street）", () => {
+  it.each(["street", "entrance"])("%s のノードも出口として経路の終点になる", (kind) => {
+    const g = structuredClone(sample);
+    g.nodes.find((n) => n.id === "A-exit1").kind = kind;
+    expect(byExit(findExitRoutes(g, "A-plat"))["A-exit1"]?.segmentIds).toEqual(["A-s1", "A-s2", "A-s3", "A-s4"]);
+  });
+
+  it("地上（street）を通り抜けて先へ進まない", () => {
+    const g = structuredClone(sample);
+    g.nodes.find((n) => n.id === "A-exit1").kind = "street";
+    g.segments.push({ ...g.segments.find((s) => s.id === "A-s4"), id: "A-s9", fromNodeId: "A-exit1", toNodeId: "A-exit3" });
+    expect(byExit(findExitRoutes(g, "A-plat"))["A-exit3"].segmentIds).not.toContain("A-s9");
+  });
+});

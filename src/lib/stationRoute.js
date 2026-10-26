@@ -9,6 +9,9 @@ import { deriveRouteStatus } from "./model/validate.js";
      - 当日止まる設備（blockedNodeIds）
    全員に同じ「利用可」を当てない（指示書1.3）。 */
 
+/* 経路の終点にできる種別。検証器（model/validate.js の ROUTE_END_KINDS）と同じにする */
+const END_KINDS = new Set(["exit", "entrance", "street"]);
+
 /* プロフィールごとに、使える区間の条件 */
 const PROFILE_RULES = {
   // 車椅子：階段昇降機・車いす対応エスカレーターは駅係員の対応つきで使える（conditional）
@@ -46,7 +49,7 @@ export function findExitRoutes(g, fromNodeId, { profile = "wheel", blockedNodeId
   const queue = [fromNodeId];
   while (queue.length) {
     const cur = queue.shift();
-    if (cur !== fromNodeId && node.get(cur).kind === "exit") continue;
+    if (cur !== fromNodeId && END_KINDS.has(node.get(cur).kind)) continue;
     for (const [next, segId] of adj.get(cur) ?? []) {
       if (prev.has(next) || blocked.has(next)) continue;
       prev.set(next, { from: cur, segId });
@@ -56,7 +59,7 @@ export function findExitRoutes(g, fromNodeId, { profile = "wheel", blockedNodeId
 
   const out = [];
   for (const [id, p] of prev) {
-    if (!p || node.get(id).kind !== "exit") continue;
+    if (!p || !END_KINDS.has(node.get(id).kind)) continue;
     const segmentIds = [];
     for (let k = id; prev.get(k); k = prev.get(k).from) segmentIds.unshift(prev.get(k).segId);
     const segs = segmentIds.map((sid) => segment.get(sid));

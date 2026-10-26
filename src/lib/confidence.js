@@ -1,5 +1,5 @@
-import { CONF } from "../tokens";
-import { normalizeAgg } from "./reports";
+import { CONF } from "../tokens.js";
+import { normalizeAgg } from "./reports.js";
 
 /* 利用者の報告を表示用の確信度に反映する。
 
