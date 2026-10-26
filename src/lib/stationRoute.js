@@ -26,10 +26,11 @@ const PROFILE_RULES = {
  * 起点から、たどれる出口までの経路をすべて返す（出口ごとに区間数の最も少ないもの）。
  * @param {object} g 駅構内グラフ
  * @param {string} fromNodeId ホームか改札のノード
- * @param {{profile?: "wheel"|"baby"|"slow", blockedNodeIds?: Iterable<string>}} [opts]
+ * @param {{profile?: "wheel"|"baby"|"slow", blockedNodeIds?: Iterable<string>, reverse?: boolean}} [opts]
+ *   reverse：向きを逆にして、出口から起点（ホームなど）へ入る経路を探す（findEntranceRoutes）
  * @returns {{exitNodeId: string, segmentIds: string[], routeStatus: string, conditions: string[]}[]}
  */
-export function findExitRoutes(g, fromNodeId, { profile = "wheel", blockedNodeIds = [] } = {}) {
+export function findExitRoutes(g, fromNodeId, { profile = "wheel", blockedNodeIds = [], reverse = false } = {}) {
   const { node, segment } = indexGraph(g);
   const start = node.get(fromNodeId);
   if (!start) return [];
@@ -40,8 +41,9 @@ export function findExitRoutes(g, fromNodeId, { profile = "wheel", blockedNodeId
   for (const s of g.segments) {
     if (s.stationId !== start.stationId || !usable(s)) continue;
     const add = (a, b) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push([b, s.id]); };
-    add(s.fromNodeId, s.toNodeId);
-    if (s.bidirectional) add(s.toNodeId, s.fromNodeId);
+    // 入る向きでは、区間を通る向きを逆にする。一方通行の区間は、実際に通れる向きだけが残る
+    if (reverse) { add(s.toNodeId, s.fromNodeId); if (s.bidirectional) add(s.fromNodeId, s.toNodeId); }
+    else { add(s.fromNodeId, s.toNodeId); if (s.bidirectional) add(s.toNodeId, s.fromNodeId); }
   }
 
   // 幅優先で区間数の少ない経路を取る。出口は通り抜けない（地上に出たら終わり）
@@ -62,6 +64,8 @@ export function findExitRoutes(g, fromNodeId, { profile = "wheel", blockedNodeId
     if (!p || !END_KINDS.has(node.get(id).kind)) continue;
     const segmentIds = [];
     for (let k = id; prev.get(k); k = prev.get(k).from) segmentIds.unshift(prev.get(k).segId);
+    // 入る経路は起点から出口へたどった順なので、出口から起点へ進む順に直す
+    if (reverse) segmentIds.reverse();
     const segs = segmentIds.map((sid) => segment.get(sid));
     out.push({
       exitNodeId: id,
@@ -73,3 +77,10 @@ export function findExitRoutes(g, fromNodeId, { profile = "wheel", blockedNodeId
   }
   return out;
 }
+
+/**
+ * 地上（出口）から、指定したホームへ入る経路をすべて返す。区間は出口から進む順に並ぶ。
+ * exitNodeId は出口（経路の起点）のノード。
+ */
+export const findEntranceRoutes = (g, platformNodeId, opts = {}) =>
+  findExitRoutes(g, platformNodeId, { ...opts, reverse: true });

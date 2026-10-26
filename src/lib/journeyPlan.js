@@ -1,0 +1,229 @@
+import { indexGraph, stationLines, codeNumber } from "./stationView.js";
+import { findExitRoutes, findEntranceRoutes } from "./stationRoute.js";
+import { weakerConfidence } from "./model/confidence.js";
+import { findRoute } from "./route.js";
+
+/* 出発駅の地上から、到着駅の地上までの行程（指示書：号車案内と出口案内の一体化）。
+
+     出発駅 地上 → 改札 → ホーム ── 乗車（号車）── 到着駅 ホーム → 改札 → 地上
+
+   駅の中は stationRoute.js（駅構内グラフ）、駅と駅の間は次のとおり。
+     都営どうし     … route.js の findRoute（乗換も扱う）
+     同じ路線の駅   … 駅ナンバリングの並び（東京メトロ銀座線など。所要時間は持たない）
+     それ以外       … 案内できない（理由を返す）。乗換のデータが無いものを推測でつなげない
+
+   号車は、到着駅のホームでエレベーターに近い号車に乗れば、降りてすぐエレベーターへ行ける、という考え。
+   出発駅では、その号車の位置にあるエレベーターから入る経路を選ぶ（歩く距離が減る）。 */
+
+/** 駅の、その路線での駅ナンバリング（数字）。無ければ NaN */
+function lineNumber(g, station, lineId) {
+  const l = stationLines(g, station).find((x) => x.id === lineId);
+  return Number(codeNumber(l?.code) ?? NaN);
+}
+
+/** 経路の確度：使った区間のうち最も弱いもの */
+const routeConfidence = (segs) => segs.map((s) => s.confidence).reduce(weakerConfidence);
+
+/**
+ * 乗車区間（駅の並び）を作る。
+ * @returns {{ok:true, legs: object[]}|{ok:false, reason: string}}
+ */
+function rideLegs(g, net, from, to, profile) {
+  const idx = indexGraph(g);
+  const isToei = (s) => s.id.startsWith("toei:");
+  const lineOf = (id) => idx.line.get(id);
+
+  // 都営どうし：既存の経路探索（乗換・所要時間つき）
+  if (isToei(from) && isToei(to)) {
+    const r = findRoute(net, from.name, to.name, profile);
+    if (!r.ok) return { ok: false, reason: r.reason };
+    const legs = r.legs.map((l) => {
+      if (l.kind === "transfer") {
+        return {
+          kind: "transfer", station: l.station, toStation: l.toStation, minutes: l.minutes,
+          fromLineId: `toei:${l.fromLine}`, toLineId: `toei:${l.toLine}`,
+          // 乗換駅の構内移動は、確認できているものだけ段差なしと言う
+          stepFree: l.stepFree, confidence: l.confidence, verifiedAt: l.verifiedAt, source: l.source,
+        };
+      }
+      const line = lineOf(`toei:${l.lineId}`);
+      return {
+        kind: "ride", lineId: line.id, lineName: line.name, color: line.color,
+        boardName: l.boardAt, alightName: l.alightAt, stationNames: l.stations, minutes: l.minutes,
+      };
+    });
+    return { ok: true, legs };
+  }
+
+  // 事業者をまたぐ乗換は、駅どうしのつながりのデータが無いので案内できない
+  const operator = (st) => st.id.split(":")[0];
+  if (operator(from) !== operator(to)) return { ok: false, reason: "cross_operator" };
+
+  // 同じ路線の駅どうし：駅ナンバリングの並び
+  const shared = from.lineIds.filter((id) => to.lineIds.includes(id));
+  if (shared.length) {
+    const lineId = shared[0];
+    const a = lineNumber(g, from, lineId);
+    const b = lineNumber(g, to, lineId);
+    if (Number.isNaN(a) || Number.isNaN(b)) return { ok: false, reason: "no_station_order" };
+    const on = g.stations
+      .filter((s) => s.lineIds.includes(lineId) && !Number.isNaN(lineNumber(g, s, lineId)))
+      .sort((x, y) => lineNumber(g, x, lineId) - lineNumber(g, y, lineId));
+    const between = on.filter((s) => {
+      const n = lineNumber(g, s, lineId);
+      return n >= Math.min(a, b) && n <= Math.max(a, b);
+    });
+    if (b < a) between.reverse();
+    const line = lineOf(lineId);
+    return {
+      ok: true,
+      legs: [{
+        kind: "ride", lineId, lineName: line.name, color: line.color,
+        boardName: from.name, alightName: to.name, stationNames: between.map((s) => s.name),
+        // 駅間の所要時間は資料に無いので持たない
+        minutes: null,
+        // 進む向きの終点（ホームの方面の書き方が終点の駅名のとき用）
+        terminalName: (b < a ? on[0] : on.at(-1)).name,
+      }],
+    };
+  }
+
+  // 同じ事業者でも、路線が違えば乗換が要る。メトロの乗換のデータはまだ無い
+  return { ok: false, reason: "no_shared_line" };
+}
+
+/**
+ * 進む向きに合うホームの方面。書き方は事業者で違う：都営は隣の駅（「馬込方面」）、メトロは終点（「渋谷方面」）。
+ * 乗る側は次の駅と終点、降りる側は終点だけ（降りた先の駅名は、この行程からは分からない）。
+ */
+function directionLabels(leg, side) {
+  const next = side === "board" ? leg.stationNames[1] : null;
+  return [next && `${next}方面`, leg.terminalName && `${leg.terminalName}方面`].filter(Boolean);
+}
+
+/**
+ * その駅・路線のホームのうち、進む向きに合うもの。
+ * 合うものが無ければ（終点で折り返すホームなど）その路線のホームすべて。
+ */
+function platformsFor(g, stationId, lineId, labels) {
+  const all = (indexGraph(g).platformsByStation.get(stationId) ?? []).filter((p) => p.lineId === lineId);
+  const hit = all.filter((p) => p.directions.some((d) => labels.includes(d)));
+  return { platforms: hit.length ? hit : all, matched: hit.length > 0 };
+}
+
+/** ホームの号車情報：エレベーター（または階段昇降機）のノード → 号車 */
+function carsOf(g, platformIds) {
+  const m = new Map();
+  for (const b of g.boardingPositions) {
+    if (platformIds.has(b.platformId) && !m.has(b.targetNodeId)) m.set(b.targetNodeId, b.carNumberFromFront);
+  }
+  return m;
+}
+
+/** 経路の、ホームに接する最初（または最後）の設備の号車。設備を使わず歩く経路では null */
+function carAtPlatform(g, route, cars, platformSide) {
+  const { segment } = indexGraph(g);
+  const ids = route.segmentIds;
+  const seg = segment.get(platformSide === "first" ? ids[0] : ids.at(-1));
+  if (!seg) return null;
+  // 設備ノード（区間の両端のうち、ホームでも改札でも出口でもない側）
+  for (const n of [seg.fromNodeId, seg.toNodeId]) if (cars.has(n)) return cars.get(n);
+  return null;
+}
+
+/**
+ * 地上から地上までの行程を組み立てる。
+ * 到着駅の出口ごとに1つの行程を作り、出発駅は、その号車に近い設備から入る経路を選ぶ。
+ *
+ * @param {object} g 駅構内グラフ（本番データ、開発時は開発用データを合わせたもの）
+ * @param {object} net 駅間の経路探索用ネットワーク（network.json）
+ * @param {string} fromId 出発駅のID
+ * @param {string} toId 到着駅のID
+ * @param {{profile?: string, blockedNodeIds?: Iterable<string>}} [opts]
+ */
+export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNodeIds = [] } = {}) {
+  const idx = indexGraph(g);
+  const from = idx.station.get(fromId);
+  const to = idx.station.get(toId);
+  if (!from || !to) return { ok: false, reason: "unknown_station" };
+  if (fromId === toId) return { ok: false, reason: "same" };
+
+  const ride = rideLegs(g, net, from, to, profile);
+  if (!ride.ok) return ride;
+  const { legs } = ride;
+  const rides = legs.filter((l) => l.kind === "ride");
+  const first = rides[0];
+  const last = rides.at(-1);
+  const base = { profile };
+
+  // 出発駅：乗るホーム
+  const board = platformsFor(g, fromId, first.lineId, directionLabels(first, "board"));
+  if (!board.platforms.length) return { ok: false, reason: "no_platform" };
+  const boardCars = carsOf(g, new Set(board.platforms.map((p) => p.id)));
+
+  // 到着駅：降りるホーム
+  const alight = platformsFor(g, toId, last.lineId, directionLabels(last, "alight"));
+  if (!alight.platforms.length) return { ok: false, reason: "no_platform" };
+  const alightCars = carsOf(g, new Set(alight.platforms.map((p) => p.id)));
+  const platformNodes = (stationId) => (idx.nodesByStation.get(stationId) ?? []).filter((n) => n.kind === "platform");
+  const nodeOfPlatform = (p) => platformNodes(p.stationId).find((n) => n.platformId === p.id);
+  // 探索の起点にしたホーム以外のホームは通らない（線路を越える経路を作らない）
+  const without = (start) => ({ ...base, blockedNodeIds: [...blockedNodeIds, ...platformNodes(start.stationId).filter((n) => n.id !== start.id).map((n) => n.id)] });
+
+  // 到着駅：ホーム → 地上（出口ごと）
+  const arrivals = alight.platforms.flatMap((p) => {
+    const start = nodeOfPlatform(p);
+    return start ? findExitRoutes(g, start.id, without(start)).map((r) => ({ ...r, fromNodeId: start.id })) : [];
+  }).map((r) => ({ ...r, car: carAtPlatform(g, r, alightCars, "first") }));
+
+  // 出発駅：地上 → ホーム（出口ごと）
+  const departures = board.platforms.flatMap((p) => {
+    const goal = nodeOfPlatform(p);
+    return goal ? findEntranceRoutes(g, goal.id, without(goal)).map((r) => ({ ...r, fromNodeId: r.exitNodeId, platformNodeId: goal.id })) : [];
+  }).map((r) => ({ ...r, car: carAtPlatform(g, r, boardCars, "last") }));
+
+  const segOf = (r) => r.segmentIds.map((id) => idx.segment.get(id));
+  const rank = { independently_verified: 0, official_documented: 1, estimated: 2, needs_verification: 3, unknown: 4 };
+
+  /* 到着駅の出口ごとに、出発駅の入り方を選ぶ。
+     号車が分かっているなら同じ号車の設備を優先し、無ければ近い号車、号車が分からなければ区間の少ない経路。 */
+  const itineraries = arrivals.map((arr) => {
+    const score = (dep) => {
+      const known = arr.car != null && dep.car != null;
+      const gap = known ? Math.abs(dep.car - arr.car) : Infinity;
+      return [gap, dep.segmentIds.length, rank[routeConfidence(segOf(dep))] ?? 9];
+    };
+    const dep = [...departures].sort((a, b) => {
+      const [x, y] = [score(a), score(b)];
+      return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+    })[0] ?? null;
+    const sameCar = arr.car != null && dep?.car != null ? dep.car === arr.car : null;
+    const warnings = [];
+    if (!dep) warnings.push({ type: "no_entry" });
+    if (arr.car == null) warnings.push({ type: "no_car" });
+    if (sameCar === false) warnings.push({ type: "walk_on_platform", from: dep.car, to: arr.car });
+    // 乗換：段差なしで乗り換えられるか未確認のもの、と、乗換駅の構内の順路を載せていないこと（乗換があれば常に）
+    for (const l of legs) if (l.kind === "transfer" && l.stepFree !== true) warnings.push({ type: "transfer_unconfirmed", station: l.station });
+    if (legs.length > 1) warnings.push({ type: "transfer_route_not_detailed" });
+    const parts = [dep, arr].filter(Boolean);
+    return {
+      id: `${dep?.fromNodeId ?? "none"}|${arr.exitNodeId}`,
+      departure: dep, arrival: arr,
+      boardCar: arr.car, sameCar,
+      conditions: parts.flatMap((r) => r.conditions),
+      confidence: parts.flatMap(segOf).map((s) => s.confidence).reduce(weakerConfidence),
+      // 出発側が無い、または乗換の構内移動が未確認なら、全体を確認済みと言わない
+      status: !dep || legs.length > 1 ? "partially_confirmed"
+        : [dep, arr].every((r) => r.routeStatus === "confirmed") ? "confirmed" : "partially_confirmed",
+      warnings,
+    };
+  }).sort((a, b) =>
+    (b.sameCar === true) - (a.sameCar === true) ||
+    (b.boardCar != null) - (a.boardCar != null) ||
+    (a.departure?.segmentIds.length ?? 99) + a.arrival.segmentIds.length - ((b.departure?.segmentIds.length ?? 99) + b.arrival.segmentIds.length));
+
+  return {
+    ok: true, from, to, profile, legs, itineraries,
+    boardPlatformMatched: board.matched, alightPlatformMatched: alight.matched,
+  };
+}

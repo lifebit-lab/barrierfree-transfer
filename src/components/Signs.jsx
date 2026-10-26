@@ -1,6 +1,6 @@
 import { S, CONF5_COLOR } from "../tokens";
 import { CONFIDENCE_INFO } from "../lib/model/confidence";
-import { exitCode } from "../lib/stationView";
+import { exitCode, codeNumber } from "../lib/stationView";
 
 /* 駅のサインの作法に合わせた表示部品（DESIGN.md）。 */
 
@@ -24,7 +24,7 @@ export function ExitSign({ name, large = false }) {
 
 /** 路線色の丸と駅ナンバリング（駅の番号表示と同じ並び） */
 export function LineMark({ line }) {
-  const [, num] = (line.code ?? "").split("-");
+  const num = codeNumber(line.code);
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
       <span aria-hidden="true" style={{

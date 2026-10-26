@@ -166,8 +166,9 @@ const nodeById = new Map(g.nodes.map((x) => [x.id, x]));
 for (const [sid, ns] of nodesOf) {
   const platforms = ns.filter((n) => n.kind === "platform").map((n) => n.id);
   for (const start of ns.filter((n) => n.kind === "platform" || n.kind === "gate")) {
+    // 改札から出る経路はホームを、ホームから出る経路は反対側のホームを通らない（線路を越えない）
     const routes = findExitRoutes(g, start.id, {
-      profile: "baby", blockedNodeIds: start.kind === "gate" ? platforms : [],
+      profile: "baby", blockedNodeIds: platforms.filter((id) => id !== start.id),
     });
     for (const r of routes) {
       const used = r.segmentIds.map((id) => segById.get(id));

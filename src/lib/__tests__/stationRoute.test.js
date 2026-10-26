@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { findExitRoutes } from "../stationRoute";
+import { findExitRoutes, findEntranceRoutes } from "../stationRoute";
 import sample from "./fixtures/station-graph.sample.json";
 import graph from "../../data/station-graph.json";
 
@@ -111,5 +111,38 @@ describe("終点の種別（検証器と同じく exit・entrance・street）", 
     g.nodes.find((n) => n.id === "A-exit1").kind = "street";
     g.segments.push({ ...g.segments.find((s) => s.id === "A-s4"), id: "A-s9", fromNodeId: "A-exit1", toNodeId: "A-exit3" });
     expect(byExit(findExitRoutes(g, "A-plat"))["A-exit3"].segmentIds).not.toContain("A-s9");
+  });
+});
+
+describe("地上からホームへ入る経路（findEntranceRoutes）", () => {
+  it("出口からホームまで、進む順に区間を並べる", () => {
+    const r = byExit(findEntranceRoutes(sample, "A-plat"));
+    expect(r["A-exit1"].segmentIds).toEqual(["A-s4", "A-s3", "A-s2", "A-s1"]);
+  });
+
+  it("経路の起点は出口のノード（routeSteps でそのまま順路にできる）", () => {
+    const [r] = findEntranceRoutes(sample, "A-plat");
+    expect(r.exitNodeId).toBeTruthy();
+    expect(r.exitNodeId.startsWith("A-exit")).toBe(true);
+  });
+
+  it("一方通行の区間は、出る向きにだけ通れる", () => {
+    // 改札→出口の向きだけの区間（車いす対応エスカレーターなど）
+    const g = withSeg("A-s4", { fromNodeId: "A-exit1", toNodeId: "A-ev2", bidirectional: false });
+    expect(byExit(findEntranceRoutes(g, "A-plat"))["A-exit1"]).toBeDefined();
+    const h = withSeg("A-s4", { fromNodeId: "A-ev2", toNodeId: "A-exit1", bidirectional: false });
+    expect(byExit(findEntranceRoutes(h, "A-plat"))["A-exit1"]).toBeUndefined();
+    expect(byExit(findExitRoutes(h, "A-plat"))["A-exit1"]).toBeDefined();
+  });
+
+  it("止まっているEVを通る経路は出さない", () => {
+    const r = byExit(findEntranceRoutes(sample, "A-plat", { blockedNodeIds: ["A-ev2"] }));
+    expect(r["A-exit1"]).toBeUndefined();
+    expect(r["A-exit3"]).toBeDefined();
+  });
+
+  it("プロフィールが使えない設備は通らない", () => {
+    const r = byExit(findEntranceRoutes(sample, "A-plat", { profile: "baby" }));
+    expect(r["A-exit2"]).toBeUndefined();
   });
 });

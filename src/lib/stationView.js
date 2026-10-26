@@ -30,13 +30,19 @@ export function indexGraph(g) {
 export const stationOptions = (g) =>
   g.stations.map((s) => ({ id: s.id, name: s.name, kana: s.nameKana, lines: s.lineIds }));
 
-/** 路線ごとの表示用情報。駅ナンバリングは路線記号（A-02 の A）で路線に対応させる */
+/** 駅ナンバリング（都営は「A-02」、メトロは「G01」）の路線記号の部分。数字の前の英字だけを見る */
+export const codeLetter = (code) => /^([A-Za-z]+)-?\d/.exec(code ?? "")?.[1] ?? null;
+
+/** 駅ナンバリングの数字の部分 */
+export const codeNumber = (code) => /(\d+)$/.exec(code ?? "")?.[1] ?? null;
+
+/** 路線ごとの表示用情報。駅ナンバリングは路線記号（A-02 の A、G01 の G）で路線に対応させる */
 export function stationLines(g, station) {
   const { line } = indexGraph(g);
   return station.lineIds.map((id) => {
     const l = line.get(id);
     const letter = id.split(":").pop();
-    const code = (station.codes ?? []).find((c) => c.startsWith(`${letter}-`)) ?? null;
+    const code = (station.codes ?? []).find((c) => codeLetter(c) === letter) ?? null;
     return { id, name: l.name, color: l.color, letter, code };
   });
 }

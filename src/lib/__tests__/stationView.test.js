@@ -4,6 +4,7 @@ import {
 } from "../stationView";
 import sample from "./fixtures/station-graph.sample.json";
 import graph from "../../data/station-graph.json";
+import { emptyGraph } from "../model/types";
 
 const route = (g, id) => g.exitRoutes.find((r) => r.id === id);
 
@@ -86,5 +87,35 @@ describe("表示用の整形", () => {
   it("時刻は日本時間", () => {
     expect(fmtTime("2026-10-25T01:05:00Z")).toBe("10:05");
     expect(fmtTime("壊れた値")).toBeNull();
+  });
+});
+
+describe("駅ナンバリングの書式（都営は A-02、メトロは G01）", () => {
+  const mini = () => ({
+    ...emptyGraph(),
+    lines: [
+      { id: "metro:G", name: "銀座線", operator: "東京地下鉄", color: "#F39700", sourceIds: ["s"] },
+      { id: "toei:A", name: "浅草線", operator: "東京都交通局", color: "#E85298", sourceIds: ["s"] },
+    ],
+    stations: [
+      { id: "metro:渋谷", name: "渋谷", nameKana: "しぶや", operator: "東京地下鉄", lineIds: ["metro:G"], codes: ["G01"], sourceIds: ["s"] },
+      { id: "toei:馬込", name: "馬込", nameKana: "まごめ", operator: "東京都交通局", lineIds: ["toei:A"], codes: ["A-02"], sourceIds: ["s"] },
+    ],
+  });
+
+  it("メトロの G01 を路線に対応させる", () => {
+    const g = mini();
+    expect(stationLines(g, g.stations[0])).toMatchObject([{ letter: "G", code: "G01" }]);
+  });
+
+  it("都営の A-02 も引き続き対応させる", () => {
+    const g = mini();
+    expect(stationLines(g, g.stations[1])).toMatchObject([{ letter: "A", code: "A-02" }]);
+  });
+
+  it("別の路線の記号の駅ナンバリングを拾わない", () => {
+    const g = mini();
+    g.stations[0].codes = ["GA01", "H01"];
+    expect(stationLines(g, g.stations[0])[0].code).toBeNull();
   });
 });
