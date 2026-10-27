@@ -1,9 +1,21 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+/* 許諾待ちの資料から作った開発用データ（Git対象外）は、開発サーバー（npm run dev）のときだけ読み込む。
+   本番ビルド・プレビュー・テストでは空のグラフに差し替え、配布物に入らないようにする。
+   さらに、デプロイ前に scripts/predeploy-check.mjs が dist/ を検査する。 */
+const dataPath = (f) => fileURLToPath(new URL(`./src/data/${f}`, import.meta.url))
+const pendingGraph = (command, mode) =>
+  command === 'serve' && mode === 'development' && existsSync(dataPath('station-graph.pending.json'))
+    ? dataPath('station-graph.pending.json')
+    : dataPath('station-graph.empty.json')
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command, mode }) => ({
+  resolve: { alias: { 'pending-graph': pendingGraph(command, mode) } },
   plugins: [
     react(),
     VitePWA({
@@ -26,4 +38,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))

@@ -26,9 +26,14 @@ export function indexGraph(g) {
   return idx;
 }
 
-/** 駅検索の候補（StationPicker が受け取る形） */
-export const stationOptions = (g) =>
-  g.stations.map((s) => ({ id: s.id, name: s.name, kana: s.nameKana, lines: s.lineIds }));
+/** 駅検索の候補（StationPicker が受け取る形）。同じ名前の駅を見分けられるよう、路線名を添える */
+export const stationOptions = (g) => {
+  const { line } = indexGraph(g);
+  return g.stations.map((s) => ({
+    id: s.id, name: s.name, kana: s.nameKana, lines: s.lineIds,
+    detail: s.lineIds.map((id) => line.get(id)?.name).filter(Boolean).join("・"),
+  }));
+};
 
 /** 駅ナンバリング（都営は「A-02」、メトロは「G01」）の路線記号の部分。数字の前の英字だけを見る */
 export const codeLetter = (code) => /^([A-Za-z]+)-?\d/.exec(code ?? "")?.[1] ?? null;
@@ -97,6 +102,21 @@ export function outagesFor(elevators, evOutages) {
   const ids = new Set(elevators.map((n) => n.externalId).filter(Boolean));
   return (evOutages ?? []).filter((o) => o.evId && ids.has(o.evId));
 }
+
+/**
+ * 当日の停止（/api/live の evOutages）に当たるエレベーターのノードID。経路探索に渡して避ける。
+ * 事業者のEV IDが無いEVは結べないので含まれない（含まれないことは「止まっていない」を意味しない）。
+ */
+export function blockedNodeIds(elevators, evOutages) {
+  const stopped = new Set(outagesFor(elevators, evOutages).map((o) => o.evId));
+  return elevators.filter((n) => stopped.has(n.externalId)).map((n) => n.id);
+}
+
+/**
+ * 停止情報の取得元があるか。EV IDを持つEVが1基も無い駅（東京メトロなど）は、
+ * 停止が無いのではなく、取得元が無い。画面はそれを「停止なし」と区別して伝える。
+ */
+export const hasOutageSource = (elevators) => elevators.some((n) => n.externalId);
 
 /** 経路の出典（重複を除いて、台帳の情報つきで） */
 export function sourcesOf(g, ...records) {

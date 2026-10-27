@@ -116,6 +116,12 @@ export default function StationPicker({ label, stations, value, onChange, limit 
                   {s.kana}
                 </span>
               )}
+              {/* 同じ名前の駅（都営の新橋とメトロの新橋など）を見分けるための路線名 */}
+              {s.detail && (
+                <span style={{ display: "block", fontSize: 12, color: T.soft, fontWeight: 600 }}>
+                  {s.detail}
+                </span>
+              )}
             </li>
           ))}
         </ul>

@@ -7,6 +7,7 @@ import StationScreen from "../screens/StationScreen";
 import ExitScreen from "../screens/ExitScreen";
 import CarScreen from "../screens/CarScreen";
 import SourcesScreen from "../screens/SourcesScreen";
+import JourneyScreen from "../screens/JourneyScreen";
 import graph from "../data/station-graph.json";
 import { T, CONF, S, CONF5_COLOR } from "../tokens";
 
@@ -32,6 +33,9 @@ const SCREENS = [
   ["出口案内", () => <ExitScreen graph={graph} stationId={platformRoute.stationId} routeId={platformRoute.id} live={live} />],
   ["号車案内", () => <CarScreen graph={graph} stationId="toei:馬込" platformId="toei:馬込:A:platform" />],
   ["出典", () => <SourcesScreen graph={graph} />],
+  ["行程（乗車1回）", () => <JourneyScreen graph={graph} fromId="toei:馬込" toId="toei:浅草橋" profile="wheel" live={live} />],
+  ["行程（乗換あり）", () => <JourneyScreen graph={graph} fromId="toei:馬込" toId="toei:本郷三丁目" profile="baby" live={live} />],
+  ["行程（案内できない）", () => <JourneyScreen graph={graph} fromId="toei:馬込" toId="toei:馬込" profile="slow" live={live} />],
 ];
 const App = TransferScreen;
 

@@ -1,5 +1,5 @@
 import { S } from "../tokens";
-import { outagesFor, fmtTime } from "../lib/stationView";
+import { outagesFor, hasOutageSource, fmtTime } from "../lib/stationView";
 
 const OFFICIAL = "https://www.kotsu.metro.tokyo.jp/subway/";
 
@@ -10,7 +10,15 @@ const OFFICIAL = "https://www.kotsu.metro.tokyo.jp/subway/";
 export default function LiveElevators({ live, elevators }) {
   const box = { fontSize: 14, lineHeight: 1.7 };
   let body;
-  if (live.state === "offline") {
+  if (!hasOutageSource(elevators)) {
+    // 取得元が無い駅（東京メトロなど）。通信の状態にかかわらず、停止が無いのではなく、このアプリでは分からない
+    body = (
+      <p style={{ margin: 0 }}>
+        <b>この駅のエレベーターの停止情報は、このアプリでは取得できません。</b>
+        事業者の公式サイトで確かめてください。
+      </p>
+    );
+  } else if (live.state === "offline") {
     body = <p style={{ margin: 0 }}>オフラインです。保存済みの設備情報を表示しています。<b>最新の停止情報は未確認です。</b></p>;
   } else if (live.state === "loading" || live.state === "idle") {
     body = <p style={{ margin: 0, color: S.soft }}>停止情報を取得しています…</p>;

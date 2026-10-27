@@ -111,24 +111,27 @@ function platformsFor(g, stationId, lineId, labels) {
   return { platforms: hit.length ? hit : all, matched: hit.length > 0 };
 }
 
-/** ホームの号車情報：エレベーター（または階段昇降機）のノード → 号車 */
-function carsOf(g, platformIds) {
+/** ホームの乗車位置：エレベーター（または階段昇降機）のノード → 乗車位置（号車と、その根拠） */
+function positionsOf(g, platformIds) {
   const m = new Map();
   for (const b of g.boardingPositions) {
-    if (platformIds.has(b.platformId) && !m.has(b.targetNodeId)) m.set(b.targetNodeId, b.carNumberFromFront);
+    if (platformIds.has(b.platformId) && !m.has(b.targetNodeId)) m.set(b.targetNodeId, b);
   }
   return m;
 }
 
-/** 経路の、ホームに接する最初（または最後）の設備の号車。設備を使わず歩く経路では null */
-function carAtPlatform(g, route, cars, platformSide) {
+/**
+ * 経路の、ホームに接する最初（または最後）の設備と、その乗車位置。設備を使わず歩く経路や、
+ * 乗車位置が資料に無い設備では、乗車位置は null（号車を断定しない）。
+ */
+function equipmentAtPlatform(g, route, positions, platformSide) {
   const { segment } = indexGraph(g);
   const ids = route.segmentIds;
   const seg = segment.get(platformSide === "first" ? ids[0] : ids.at(-1));
-  if (!seg) return null;
+  if (!seg) return { ev: null, position: null };
   // 設備ノード（区間の両端のうち、ホームでも改札でも出口でもない側）
-  for (const n of [seg.fromNodeId, seg.toNodeId]) if (cars.has(n)) return cars.get(n);
-  return null;
+  const ev = [seg.fromNodeId, seg.toNodeId].find((n) => positions.has(n)) ?? null;
+  return { ev, position: ev ? positions.get(ev) : null };
 }
 
 /**
@@ -159,12 +162,12 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
   // 出発駅：乗るホーム
   const board = platformsFor(g, fromId, first.lineId, directionLabels(first, "board"));
   if (!board.platforms.length) return { ok: false, reason: "no_platform" };
-  const boardCars = carsOf(g, new Set(board.platforms.map((p) => p.id)));
+  const boardPositions = positionsOf(g, new Set(board.platforms.map((p) => p.id)));
 
   // 到着駅：降りるホーム
   const alight = platformsFor(g, toId, last.lineId, directionLabels(last, "alight"));
   if (!alight.platforms.length) return { ok: false, reason: "no_platform" };
-  const alightCars = carsOf(g, new Set(alight.platforms.map((p) => p.id)));
+  const alightPositions = positionsOf(g, new Set(alight.platforms.map((p) => p.id)));
   const platformNodes = (stationId) => (idx.nodesByStation.get(stationId) ?? []).filter((n) => n.kind === "platform");
   const nodeOfPlatform = (p) => platformNodes(p.stationId).find((n) => n.platformId === p.id);
   // 探索の起点にしたホーム以外のホームは通らない（線路を越える経路を作らない）
@@ -174,13 +177,19 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
   const arrivals = alight.platforms.flatMap((p) => {
     const start = nodeOfPlatform(p);
     return start ? findExitRoutes(g, start.id, without(start)).map((r) => ({ ...r, fromNodeId: start.id })) : [];
-  }).map((r) => ({ ...r, car: carAtPlatform(g, r, alightCars, "first") }));
+  }).map((r) => {
+    const { ev, position } = equipmentAtPlatform(g, r, alightPositions, "first");
+    return { ...r, ev, position, car: position?.carNumberFromFront ?? null };
+  });
 
   // 出発駅：地上 → ホーム（出口ごと）
   const departures = board.platforms.flatMap((p) => {
     const goal = nodeOfPlatform(p);
     return goal ? findEntranceRoutes(g, goal.id, without(goal)).map((r) => ({ ...r, fromNodeId: r.exitNodeId, platformNodeId: goal.id })) : [];
-  }).map((r) => ({ ...r, car: carAtPlatform(g, r, boardCars, "last") }));
+  }).map((r) => {
+    const { ev, position } = equipmentAtPlatform(g, r, boardPositions, "last");
+    return { ...r, ev, position, car: position?.carNumberFromFront ?? null };
+  });
 
   const segOf = (r) => r.segmentIds.map((id) => idx.segment.get(id));
   const rank = { independently_verified: 0, official_documented: 1, estimated: 2, needs_verification: 3, unknown: 4 };
@@ -210,6 +219,12 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
       id: `${dep?.fromNodeId ?? "none"}|${arr.exitNodeId}`,
       departure: dep, arrival: arr,
       boardCar: arr.car, sameCar,
+      // 乗る号車の根拠：1号車の向きと編成両数の前提、確度、出典（号車が分からなければ null）
+      carBasis: arr.position ? {
+        carOneEnd: arr.position.directionAssumption.carOneEnd, cars: arr.position.formationAssumption.cars,
+        confidence: arr.position.confidence, sourceIds: arr.position.sourceIds,
+      } : null,
+      departureEv: dep?.ev ?? null, arrivalEv: arr.ev,
       conditions: parts.flatMap((r) => r.conditions),
       confidence: parts.flatMap(segOf).map((s) => s.confidence).reduce(weakerConfidence),
       // 出発側が無い、または乗換の構内移動が未確認なら、全体を確認済みと言わない

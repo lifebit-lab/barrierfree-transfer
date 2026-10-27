@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   routeSteps, exitsOfStation, outagesFor, stationLines, sourcesOf, fmtDate, fmtTime, exitCode, elevatorsOfStation,
+  blockedNodeIds, hasOutageSource, stationOptions,
 } from "../stationView";
 import sample from "./fixtures/station-graph.sample.json";
 import graph from "../../data/station-graph.json";
@@ -117,5 +118,41 @@ describe("駅ナンバリングの書式（都営は A-02、メトロは G01）"
     const g = mini();
     g.stations[0].codes = ["GA01", "H01"];
     expect(stationLines(g, g.stations[0])[0].code).toBeNull();
+  });
+});
+
+describe("blockedNodeIds（当日の停止をノードに結ぶ）", () => {
+  const evs = [
+    { id: "n1", externalId: "E-1" }, { id: "n2", externalId: "E-2" }, { id: "n3", externalId: null },
+  ];
+
+  it("停止するEVのノードIDを返す", () => {
+    expect(blockedNodeIds(evs, [{ evId: "E-2" }, { evId: "E-9" }])).toEqual(["n2"]);
+  });
+
+  it("事業者のEV IDが無いEVは結べない（空。停止なしという意味ではない）", () => {
+    expect(blockedNodeIds([evs[2]], [{ evId: null }, { evId: "E-1" }])).toEqual([]);
+  });
+
+  it("停止情報が無ければ空", () => {
+    expect(blockedNodeIds(evs, undefined)).toEqual([]);
+  });
+});
+
+describe("hasOutageSource（停止情報の取得元があるか）", () => {
+  it("事業者のEV IDを持つEVが1基でもあれば、取得元がある", () => {
+    expect(hasOutageSource([{ externalId: null }, { externalId: "E-1" }])).toBe(true);
+  });
+
+  it("どのEVにもEV IDが無い（東京メトロなど）なら、取得元が無い", () => {
+    expect(hasOutageSource([{ externalId: null }])).toBe(false);
+    expect(hasOutageSource([])).toBe(false);
+  });
+});
+
+describe("stationOptions の説明（同じ名前の駅を見分ける）", () => {
+  it("駅の路線名を添える", () => {
+    const opt = stationOptions(graph).find((o) => o.id === "toei:大門");
+    expect(opt.detail).toBe("都営浅草線・都営大江戸線");
   });
 });

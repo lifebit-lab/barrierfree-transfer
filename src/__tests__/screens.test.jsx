@@ -283,3 +283,22 @@ describe("地上からホームへ（指示書13.2）", () => {
       .toContain("駅に入るときの経路は未確認です");
   });
 });
+
+describe("停止情報の取得元が無い駅（東京メトロなど）", () => {
+  it("停止が無いとは言わず、取得できないと言う", () => {
+    const g = structuredClone(sample);
+    const t = text(<StationScreen graph={g} stationId="A" live={ready} />);
+    expect(t).toContain("このアプリでは取得できません");
+    expect(t).not.toContain("本日の点検予定は見つかりませんでした");
+  });
+
+  it.each([["offline"], ["error"], ["loading"]])("通信の状態（%s）にかかわらず、都営の公式サイトへは案内しない", (state) => {
+    const t = text(<StationScreen graph={structuredClone(sample)} stationId="A" live={{ state }} />);
+    expect(t).toContain("このアプリでは取得できません");
+    expect(t).not.toContain("都営地下鉄の公式サイト");
+  });
+
+  it("取得元がある駅（都営）は、これまでどおり点検予定の有無を言う", () => {
+    expect(text(<StationScreen graph={graph} stationId="toei:馬込" live={ready} />)).toContain("本日の点検予定は見つかりませんでした");
+  });
+});

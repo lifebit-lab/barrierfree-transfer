@@ -38,3 +38,28 @@ npm test
 - 許諾待ちの資料（東京メトロの公式資料・バリアフリー便利帳）からデータを作って `station-graph.json` に入れる
 - 根拠の無い号車・出口・経路を手で足す
 - 検査を通すためにテストや検証の規則を消す・弱める
+
+## デプロイの前に（必ず）
+
+```
+npm run predeploy
+```
+
+`npm run build`（データ検証つき）のあと、`scripts/predeploy-check.mjs` が `dist/` を検査する。**許諾待ちの資料（東京メトロの公式資料・バリアフリー便利帳）から作ったデータが1件でも混ざっていれば失敗する。失敗したらデプロイしない。**
+
+`wrangler pages deploy` を直接実行すると、この検査を飛ばしてしまう。必ず `npm run predeploy` が成功した直後に行う。
+
+## 開発用データ（許諾待ち）の扱い
+
+便利帳から書き起こしたデータは、**手元で使うためだけ**のもの。
+
+| ファイル | 内容 | Git |
+|---|---|---|
+| `data-src/binran/ginza.json` | 便利帳の書き起こし（銀座線19駅） | 入れない |
+| `src/data/station-graph.pending.json` | 上から生成した駅構内グラフ | 入れない |
+| `scripts/build-metro-graph.mjs` | 上を生成するスクリプト | 入れる（データを含まない） |
+
+- `npm run dev` のときだけ、開発用データが画面に入る（画面の最上部に「開発用データを含みます」と出る）。`npm run build`・`vite preview`・テストでは入らない
+- スマートフォンで見たいときは `npm run dev -- --host` で、同じWi-Fiの中から開く。インターネットには出ない
+- 開発用データを作り直す：`node scripts/build-metro-graph.mjs`
+- **開発用データを含む版を、`barrierfree-transfer.pages.dev` やプレビューURLへデプロイしてはいけない**（誰でも開けるため、公開・再配布にあたる）。許諾の回答が来るまで、メトロの案内は手元の確認だけに使う

@@ -22,3 +22,28 @@ describe("parseHash", () => {
       expect(parseHash(h)).toEqual({ name: "home" });
     });
 });
+
+describe("行程の画面（#/go/出発駅/到着駅?p=対象）", () => {
+  it("作ったURLを読み戻せる（駅IDの日本語・コロンも）", () => {
+    expect(parseHash(href.go("metro:外苑前", "metro:渋谷", "baby")))
+      .toEqual({ name: "go", fromId: "metro:外苑前", toId: "metro:渋谷", profile: "baby" });
+  });
+
+  it("対象を省くと車椅子（既定）", () => {
+    expect(href.go("toei:馬込", "toei:浅草橋")).toBe(`#/go/${encodeURIComponent("toei:馬込")}/${encodeURIComponent("toei:浅草橋")}`);
+    expect(parseHash(href.go("toei:馬込", "toei:浅草橋")).profile).toBe("wheel");
+  });
+
+  it("知らない対象は車椅子に倒す", () => {
+    expect(parseHash("#/go/a/b?p=robot").profile).toBe("wheel");
+    expect(parseHash("#/go/a/b?p=").profile).toBe("wheel");
+  });
+
+  it.each(["#/go", "#/go/a", "#/go/a/b/c", "#/go//b"])("形が違う（%s）はトップに倒す", (h) => {
+    expect(parseHash(h)).toEqual({ name: "home" });
+  });
+
+  it("対象の指定は、ほかの画面のURLを壊さない", () => {
+    expect(parseHash("#/sources?p=baby")).toEqual({ name: "sources" });
+  });
+});

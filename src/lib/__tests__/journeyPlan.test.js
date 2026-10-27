@@ -136,6 +136,25 @@ describe("号車をそろえる", () => {
   });
 });
 
+describe("号車の根拠（なぜその号車か）", () => {
+  it("1号車の向き・編成両数・確度を添える", () => {
+    const best = plan("乙", "甲").itineraries[0];
+    expect(best.carBasis).toEqual({
+      carOneEnd: "甲方面", cars: 4, confidence: "official_documented", sourceIds: ["s"],
+    });
+  });
+
+  it("号車が分からない出口には根拠も無い", () => {
+    expect(byExit(plan("乙", "甲"), "甲x2").carBasis).toBeNull();
+  });
+
+  it("出発側の号車の位置（設備のノード）も返す", () => {
+    const best = plan("乙", "甲").itineraries[0];
+    expect(best.departureEv).toBe("乙ev2");
+    expect(best.arrivalEv).toBe("甲ev1");
+  });
+});
+
 describe("ホームの選び方", () => {
   it("進む向きに合うホームから乗る", () => {
     expect(plan("乙", "甲").itineraries[0].departure.platformNodeId).toBe("乙:n1");

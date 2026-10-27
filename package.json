@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "node scripts/validate-data.mjs && vite build",
     "validate:data": "node scripts/validate-data.mjs",
+    "predeploy": "npm run build && node scripts/predeploy-check.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "oxlint",

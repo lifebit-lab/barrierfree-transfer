@@ -1,7 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import { S } from "../tokens";
 import { ExitSign, ConfidenceTag } from "../components/Signs";
-import Pictogram from "../components/Pictogram";
+import RouteList from "../components/RouteList";
 import LiveElevators from "../components/LiveElevators";
 import ReportForm from "../components/ReportForm";
 import { indexGraph, routeSteps, outagesFor, sourcesOf, fmtDate } from "../lib/stationView";
@@ -17,13 +17,6 @@ import NotFound from "./NotFound";
 const ROUTE_NOTE = {
   estimated: "複数のエレベーターを、資料で同じ名前の場所（「改札口」など）としてつないだ推定です。同じ場所かどうかは資料に書かれていないため、現地の案内で確かめてください。",
 };
-
-/* 移動の前後の場所の階から、進む向きに「B2F→B1F」と出す。どちらかの階が不明なら出さない */
-function floorsOf(steps, i) {
-  const a = steps[i - 1]?.place?.level;
-  const b = steps[i + 1]?.place?.level;
-  return a && b ? `（${a}→${b}）` : "";
-}
 
 export default function ExitScreen({ graph, stationId, routeId, live }) {
   const idx = indexGraph(graph);
@@ -84,35 +77,7 @@ export default function ExitScreen({ graph, stationId, routeId, live }) {
       )}
 
       <h2 style={h2Style}>順路</h2>
-      <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
-        {steps.map((s, i) => {
-          const last = i === steps.length - 1;
-          const n = s.place ?? s.via;
-          const down = s.via && stoppedIds.has(s.via.externalId);
-          return (
-            <li key={n.id + i} style={{ display: "grid", gridTemplateColumns: "28px 1fr", gap: 12 }}>
-              {/* 足元の誘導表示のように、場所を点、移動を線で表す */}
-              <div aria-hidden="true" style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                {s.place
-                  ? <span style={{ width: 16, height: 16, marginTop: 4, borderRadius: 999, background: S.ink }} />
-                  : <span style={{ width: 4, flex: 1, minHeight: 48, background: down ? S.alert : S.ink }} />}
-                {s.place && !last && <span style={{ width: 4, flex: 1, background: S.ink }} />}
-              </div>
-              <div style={{ padding: s.place ? "0 0 6px" : "6px 0", display: "flex", alignItems: "center", gap: 8, fontSize: s.place ? 17 : 14 }}>
-                <Pictogram kind={n.kind} size={s.place ? 22 : 18} />
-                {s.place ? (
-                  n.kind === "exit" ? <span style={{ fontWeight: 800 }}>{n.name}（地上）</span>
-                    : <span style={{ fontWeight: 800 }}>{n.name}{n.level && <span style={{ fontWeight: 600, color: S.soft, fontSize: 13 }}>　{n.level}</span>}</span>
-                ) : (
-                  <span style={{ color: down ? S.alert : S.ink, fontWeight: down ? 800 : 600 }}>
-                    エレベーターで移動{floorsOf(steps, i)}{down && "　本日点検で停止"}
-                  </span>
-                )}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+      <RouteList steps={steps} stoppedIds={stoppedIds} />
 
       {/* 地上からホームへ入るとき（指示書13.2・18）。全区間が双方向に通れるときだけ、逆にたどれると言う */}
       <p style={{ margin: "12px 0 0", fontSize: 14, lineHeight: 1.7 }}>
