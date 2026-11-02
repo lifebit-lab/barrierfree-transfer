@@ -380,3 +380,34 @@ describe("都営どうし（本番データ・乗換あり）", () => {
     expect(j.itineraries).toEqual([]);
   });
 });
+
+describe("2つの路線が共通する駅どうし（銀座線と日比谷線の銀座・上野など）", () => {
+  /* 甲と丙は、検証線（甲－乙－丙）と、甲と丙を直接結ぶ別線（U）の両方に乗り入れる。
+     先に登録された路線ではなく、途中の駅が少ない路線を選ぶ。 */
+  const twoLines = () => {
+    const h = mini();
+    h.lines.push({ id: "metro:U", name: "直通線", operator: "検証鉄道", color: "#778899", sourceIds: ["s"] });
+    for (const [name, code] of [["甲", "U01"], ["丙", "U02"]]) {
+      const st = h.stations.find((x) => x.name === name);
+      st.lineIds.push("metro:U"); st.codes.push(code);
+      h.platforms.push({ id: `${name}:U:p0`, stationId: `metro:${name}`, lineId: "metro:U", directions: ["甲方面", "丙方面"], sourceIds: ["s"] });
+      h.nodes.push({ id: `${name}:U:n0`, stationId: `metro:${name}`, kind: "platform", name: "Uホーム", platformId: `${name}:U:p0`, confidence: "official_documented", sourceIds: ["s"] });
+    }
+    return h;
+  };
+
+  it("途中の駅が少ない路線を選ぶ", () => {
+    const j = planJourney(twoLines(), network, "metro:甲", "metro:丙");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineId).toBe("metro:U");
+    expect(j.legs[0].stationNames).toEqual(["甲", "丙"]);
+  });
+
+  it("逆向きでも同じ路線を選ぶ", () => {
+    expect(planJourney(twoLines(), network, "metro:丙", "metro:甲").legs[0].lineId).toBe("metro:U");
+  });
+
+  it("共通する路線が1つなら、その路線（これまでどおり）", () => {
+    expect(plan("甲", "乙").legs[0].lineId).toBe("metro:T");
+  });
+});

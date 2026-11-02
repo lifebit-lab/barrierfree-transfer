@@ -62,10 +62,13 @@ function rideLegs(g, net, from, to, profile) {
   // 同じ路線の駅どうし：駅ナンバリングの並び
   const shared = from.lineIds.filter((id) => to.lineIds.includes(id));
   if (shared.length) {
-    const lineId = shared[0];
+    /* 2つ以上の路線が共通するとき（銀座線と日比谷線の銀座・上野など）は、駅ナンバリングの差が小さい
+       （途中の駅が少ない）路線を選ぶ。同じなら先に登録された路線。並びが分からない路線は選ばない */
+    const gap = (id) => Math.abs(lineNumber(g, from, id) - lineNumber(g, to, id));
+    const lineId = shared.filter((id) => !Number.isNaN(gap(id))).sort((x, y) => gap(x) - gap(y))[0];
+    if (!lineId) return { ok: false, reason: "no_station_order" };
     const a = lineNumber(g, from, lineId);
     const b = lineNumber(g, to, lineId);
-    if (Number.isNaN(a) || Number.isNaN(b)) return { ok: false, reason: "no_station_order" };
     const on = g.stations
       .filter((s) => s.lineIds.includes(lineId) && !Number.isNaN(lineNumber(g, s, lineId)))
       .sort((x, y) => lineNumber(g, x, lineId) - lineNumber(g, y, lineId));

@@ -36,11 +36,11 @@ describe.runIf(has)("東京メトロの開発用データ", () => {
     }
   });
 
-  it("乗換駅は、路線と駅ナンバリングが両方そろう（銀座・赤坂見附）", () => {
-    for (const name of ["銀座", "赤坂見附"]) {
+  it("乗換駅は、路線と駅ナンバリングが両方そろう（銀座は3路線・赤坂見附・上野・霞ケ関は2路線）", () => {
+    for (const [name, n] of [["銀座", 3], ["赤坂見附", 2], ["上野", 2], ["霞ケ関", 2]]) {
       const s = pending.stations.find((x) => x.name === name);
-      expect(s.lineIds.length, name).toBe(2);
-      expect(s.codes.length, name).toBe(2);
+      expect(s.lineIds.length, name).toBe(n);
+      expect(s.codes.length, name).toBe(n);
     }
   });
 
@@ -109,6 +109,26 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(arrivals.every((id) => id.includes(":G:"))).toBe(true);
     const k = plan("新宿", "銀座");
     expect(k.itineraries.map((i) => i.arrival.fromNodeId).every((id) => id.includes(":M:"))).toBe(true);
+  });
+
+  it("日比谷線：北千住方面の端が1号車・7両編成", () => {
+    const j = plan("六本木", "恵比寿");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineName).toBe("東京メトロ日比谷線");
+    for (const it of j.itineraries.filter((x) => x.carBasis)) expect(it.carBasis).toMatchObject({ carOneEnd: "北千住方面", cars: 7 });
+  });
+
+  it("銀座線と日比谷線が共通する駅どうしは、駅の数が少ない路線を使う（上野→銀座は銀座線、上野→八丁堀は日比谷線）", () => {
+    expect(plan("上野", "銀座").legs[0].lineName).toBe("東京メトロ銀座線");
+    expect(plan("上野", "築地").legs[0].lineName).toBe("東京メトロ日比谷線");
+  });
+
+  it("便利帳に書かれた階段昇降機は、車椅子で使えるが、ベビーカーでは案内しない（八丁堀）", () => {
+    const wheel = plan("築地", "八丁堀", "wheel");
+    const stairLift = (j) => j.itineraries.filter((i) => i.arrival.segmentIds.some((id) => id.includes(":sl:")));
+    expect(wheel.itineraries.length).toBeGreaterThan(0);
+    expect(wheel.itineraries[0].conditions.join()).toContain("階段昇降機");
+    expect(stairLift(plan("築地", "八丁堀", "baby"))).toEqual([]);
   });
 
   it("路線が違う駅どうしは、乗換のデータが無いので案内しない", () => {
