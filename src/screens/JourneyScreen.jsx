@@ -112,6 +112,13 @@ export default function JourneyScreen({ graph, fromId, toId, profile, live }) {
   const first = legs.find((l) => l.kind === "ride");
   const it = itineraries.find((i) => i.id === picked) ?? itineraries[0] ?? null;
   const exitNode = (i) => idx.node.get(i.arrival.exitNodeId);
+  /* 出口の名前だけでは区別できないとき（番号の無い「エレベーター専用口」が複数ある駅）、
+     その出口へ向かう直前の改札名を添える */
+  const sameName = (name) => itineraries.filter((o) => exitNode(o).name === name).length > 1;
+  const viaGate = (o) => {
+    const steps = routeSteps(graph, o.arrival);
+    return steps.map((st) => st.place).filter((n) => n?.kind === "gate").at(-1)?.name ?? null;
+  };
 
   return (
     <Shell>
@@ -212,7 +219,12 @@ export default function JourneyScreen({ graph, fromId, toId, profile, live }) {
                         ...linkStyle, width: "100%", border: 0, background: o.id === it.id ? S.surface : "transparent",
                         cursor: "pointer", justifyContent: "space-between", textAlign: "left", fontFamily: "inherit",
                       }}>
-                        {x.kind === "exit" ? <ExitSign name={x.name} /> : <span>{x.name}</span>}
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                          {x.kind === "exit" ? <ExitSign name={x.name} /> : <span>{x.name}</span>}
+                          {sameName(x.name) && viaGate(o) && (
+                            <span style={{ fontSize: 13, color: S.soft, fontWeight: 600 }}>{viaGate(o)}から</span>
+                          )}
+                        </span>
                         <span style={{ fontSize: 13, color: S.soft, fontWeight: 600 }}>
                           {o.boardCar != null ? `${o.boardCar}号車付近` : "号車は未確認"}
                         </span>

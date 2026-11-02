@@ -136,6 +136,55 @@ describe("号車をそろえる", () => {
   });
 });
 
+describe("同じ出口の行程は1つにまとめる", () => {
+  /* 終点の駅（ホームが複数ある）で降りると、どちらのホームも降りる候補になり、
+     同じ出口へ向かう行程が重複する。1つにまとめ、よい方（号車が分かる・区間が少ない・確度が強い）を残す。 */
+  it("同じ出口へ向かう行程を重複させない", () => {
+    for (const [from, to] of [["乙", "甲"], ["甲", "乙"], ["丙", "乙"], ["乙", "丙"]]) {
+      const ids = plan(from, to).itineraries.map((i) => i.arrival.exitNodeId);
+      expect(ids, `${from}→${to}`).toEqual([...new Set(ids)]);
+    }
+  });
+
+  it("まとめるとき、号車が分かる方を残す", () => {
+    // 甲は終点で、降りるホームが方面に合わず全ホームが候補。出口X1へは、号車が分かる経路がある
+    const j = plan("乙", "甲");
+    expect(byExit(j, "甲x1").boardCar).toBe(3);
+  });
+
+  it("まとめるとき、号車が分かる方を残す（号車が分からない方を残さない）", () => {
+    // 乙の出口X1へ、1番線ホームは号車が分かるEV（乙ev1・1号車付近）で、2番線ホームは号車を載せていない歩く経路で行ける。
+    // 降りる側の方面が合わない終点では両方が候補になる。号車が分かる方を残す
+    const h = mini();
+    h.platforms = h.platforms.map((p) => (p.id.startsWith("乙") ? { ...p, directions: ["丙方面"] } : p));
+    h.boardingPositions = h.boardingPositions.filter((b) => !(b.targetNodeId === "乙ev1" && b.platformId === "乙:p2"));
+    h.segments = h.segments.filter((x) => x.id !== "乙ev1:1"); // 2番線ホームとEVを結ぶ区間を外し、別の歩く経路に置き換える
+    h.segments.push({
+      id: "乙walk", stationId: "metro:乙", fromNodeId: "乙:n2", toNodeId: "乙g1", bidirectional: true, mode: "walk",
+      stepFreeStatus: "confirmed", confidence: "official_documented", sourceIds: ["s"],
+    });
+    const j = planJourney(h, network, "metro:甲", "metro:乙");
+    const x1 = j.itineraries.filter((i) => i.arrival.exitNodeId === "乙x1");
+    expect(x1).toHaveLength(1);
+    expect(x1[0].boardCar).toBe(1);
+  });
+
+  it("号車が分かる行程を、分からない行程より先に並べる", () => {
+    const j = plan("乙", "甲");
+    const cars = j.itineraries.map((i) => i.boardCar != null);
+    expect(cars).toEqual([...cars].sort((a, b) => b - a));
+    expect(cars.some((c) => c) && cars.some((c) => !c)).toBe(true);
+  });
+
+  it("両方のホームから同じ出口へ行けるとき、どちらかを残す（同じ出口が2回出ない）", () => {
+    // 乙の2つのホームは、どちらもEVで出口へ行ける。降りる側の方面が合わない終点では両方が候補になる
+    const h = mini();
+    h.platforms = h.platforms.map((p) => (p.id.startsWith("乙") ? { ...p, directions: ["丙方面"] } : p));
+    const ids = planJourney(h, network, "metro:甲", "metro:乙").itineraries.map((i) => i.arrival.exitNodeId);
+    expect(ids).toEqual([...new Set(ids)]);
+  });
+});
+
 describe("号車の根拠（なぜその号車か）", () => {
   it("1号車の向き・編成両数・確度を添える", () => {
     const best = plan("乙", "甲").itineraries[0];

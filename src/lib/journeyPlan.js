@@ -232,13 +232,27 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
         : [dep, arr].every((r) => r.routeStatus === "confirmed") ? "confirmed" : "partially_confirmed",
       warnings,
     };
-  }).sort((a, b) =>
+  });
+
+  /* よい行程が先に来る順：同じ号車でそろう → 号車が分かる → 区間が少ない */
+  const length = (i) => (i.departure?.segmentIds.length ?? 99) + i.arrival.segmentIds.length;
+  const better = (a, b) =>
     (b.sameCar === true) - (a.sameCar === true) ||
     (b.boardCar != null) - (a.boardCar != null) ||
-    (a.departure?.segmentIds.length ?? 99) + a.arrival.segmentIds.length - ((b.departure?.segmentIds.length ?? 99) + b.arrival.segmentIds.length));
+    length(a) - length(b);
+  itineraries.sort(better);
+
+  /* 同じ出口へ向かう行程は1つにまとめる。降りるホームが2つ以上の候補になる駅（終点など）では、
+     どちらのホームからも同じ出口へ行けるので、重複して並ぶ。並べ替えたあとの先頭（最もよいもの）を残す */
+  const seen = new Set();
+  const unique = itineraries.filter((i) => {
+    if (seen.has(i.arrival.exitNodeId)) return false;
+    seen.add(i.arrival.exitNodeId);
+    return true;
+  });
 
   return {
-    ok: true, from, to, profile, legs, itineraries,
+    ok: true, from, to, profile, legs, itineraries: unique,
     boardPlatformMatched: board.matched, alightPlatformMatched: alight.matched,
   };
 }

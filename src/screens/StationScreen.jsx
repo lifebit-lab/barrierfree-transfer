@@ -6,7 +6,7 @@ import LiveElevators from "../components/LiveElevators";
 import ReportForm from "../components/ReportForm";
 import { displayConfidence } from "../lib/model/confidence";
 import { useReportAggs } from "../lib/useReportAggs";
-import { indexGraph, stationLines, exitsOfStation, elevatorsOfStation, sourcesOf, fmtDate } from "../lib/stationView";
+import { indexGraph, stationLines, exitsOfStation, elevatorsOfStation, lineOfNode, sourcesOf, fmtDate } from "../lib/stationView";
 import { href } from "../lib/hashRoute";
 import Shell, { Back } from "./Shell";
 import { linkStyle, h2Style } from "./styles";
@@ -19,6 +19,9 @@ const STEP_FREE_TEXT = {
   not_step_free: "地上からホームまで、段差なく移動できる経路は公表されていません。",
   unknown: "段差なく移動できるかは情報未登録です。",
 };
+
+/* 路線名は「東京メトロ」を略して短くする（乗換駅で、改札やホームの横に添える） */
+const shortLine = (l) => l?.name.replace(/^東京メトロ/, "") ?? "";
 
 export default function StationScreen({ graph, stationId, live }) {
   const idx = indexGraph(graph);
@@ -34,6 +37,13 @@ export default function StationScreen({ graph, stationId, live }) {
   const bf = sourcesOf(graph, station).filter((s) => s.id.startsWith("tokyo-toei-barrierfree"));
   const bfDate = fmtDate(bf.map((s) => s.effectiveDate).sort()[0]);
   const status = station.stepFreeStatus ?? "unknown";
+  // 乗換駅では、同じ名前の改札やホームが路線ごとに別にあるので、路線名を添えて見分ける
+  const multi = lines.length > 1;
+  const fromLabel = (from) => {
+    const line = multi ? lineOfNode(graph, from) : null;
+    if (from.kind === "platform") return multi ? `${shortLine(line)} ${from.name}` : "ホーム";
+    return multi && line ? `${from.name}（${shortLine(line)}）` : from.name;
+  };
 
   return (
     <Shell>
@@ -71,15 +81,19 @@ export default function StationScreen({ graph, stationId, live }) {
               {exits.map(({ exit, routes }) => (
                 <li key={exit.id} style={{ padding: "10px 0" }}>
                   <ExitSign name={exit.name} />
+                  {multi && lineOfNode(graph, exit) && (
+                    <span style={{ marginLeft: 8, fontSize: 13, color: S.soft, fontWeight: 600 }}>（{shortLine(lineOfNode(graph, exit))}）</span>
+                  )}
                   <ul style={{ listStyle: "none", margin: "6px 0 0", padding: 0 }}>
                     {routes.map(({ route, from }) => (
                       <li key={route.id}>
-                        <a href={href.exit(stationId, route.id)} style={{ ...linkStyle, justifyContent: "space-between" }}>
+                        {/* 乗換駅は路線名で名前が長くなるので、確度は行の下に回す（狭い画面で折り返さないように） */}
+                        <a href={href.exit(stationId, route.id)} style={{ ...linkStyle, justifyContent: "space-between", ...(multi ? { flexWrap: "wrap", padding: "6px 0" } : {}) }}>
                           <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                             <Pictogram kind={from.kind} size={20} />
-                            {from.kind === "platform" ? "ホーム" : from.name}から
+                            {fromLabel(from)}から
                           </span>
-                          <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, ...(multi ? { marginLeft: 28 } : {}) }}>
                             <ConfidenceTag level={displayConfidence(route.confidence, aggs[route.id]).level} compact />
                             <ChevronRight size={18} aria-hidden="true" />
                           </span>

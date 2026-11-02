@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   routeSteps, exitsOfStation, outagesFor, stationLines, sourcesOf, fmtDate, fmtTime, exitCode, elevatorsOfStation,
-  blockedNodeIds, hasOutageSource, stationOptions,
+  blockedNodeIds, hasOutageSource, stationOptions, lineOfNode,
 } from "../stationView";
 import sample from "./fixtures/station-graph.sample.json";
 import graph from "../../data/station-graph.json";
@@ -154,5 +154,44 @@ describe("stationOptions の説明（同じ名前の駅を見分ける）", () =
   it("駅の路線名を添える", () => {
     const opt = stationOptions(graph).find((o) => o.id === "toei:大門");
     expect(opt.detail).toBe("都営浅草線・都営大江戸線");
+  });
+});
+
+describe("lineOfNode（乗換駅で、ノードがどの路線のものか）", () => {
+  const g = () => {
+    const x = emptyGraph();
+    x.lines.push(
+      { id: "metro:G", name: "銀座線", operator: "東京地下鉄", color: "#F39700", sourceIds: ["s"] },
+      { id: "metro:M", name: "丸ノ内線", operator: "東京地下鉄", color: "#F62E36", sourceIds: ["s"] },
+    );
+    x.stations.push({ id: "metro:赤坂見附", name: "赤坂見附", nameKana: "あかさかみつけ", operator: "東京地下鉄", lineIds: ["metro:G", "metro:M"], codes: ["G05", "M13"], sourceIds: ["s"] });
+    x.platforms.push({ id: "metro:赤坂見附:M:p4", stationId: "metro:赤坂見附", lineId: "metro:M", directions: ["池袋方面"], sourceIds: ["s"] });
+    const node = (id, kind, extra = {}) => x.nodes.push({ id, stationId: "metro:赤坂見附", kind, name: id, confidence: "official_documented", sourceIds: ["s"], ...extra });
+    node("metro:赤坂見附:M:n4", "platform", { platformId: "metro:赤坂見附:M:p4" });
+    node("metro:赤坂見附:G:g:赤坂見附方面改札", "gate");
+    node("metro:赤坂見附:M:g:赤坂見附方面改札", "gate");
+    node("metro:赤坂見附:x:A", "exit");
+    return x;
+  };
+
+  it("ホームは、ホームの記録の路線を返す", () => {
+    const x = g();
+    expect(lineOfNode(x, x.nodes[0]).name).toBe("丸ノ内線");
+  });
+
+  it("改札は、ノードIDの路線記号から返す（同じ名前の改札でも別の路線）", () => {
+    const x = g();
+    expect(lineOfNode(x, x.nodes[1]).name).toBe("銀座線");
+    expect(lineOfNode(x, x.nodes[2]).name).toBe("丸ノ内線");
+  });
+
+  it("番号つきの出入口は、路線で共有するので null", () => {
+    const x = g();
+    expect(lineOfNode(x, x.nodes[3])).toBeNull();
+  });
+
+  it("都営の駅（路線が1つ）でも壊れない", () => {
+    const n = graph.nodes.find((x) => x.kind === "gate" && x.stationId === "toei:馬込");
+    expect(lineOfNode(graph, n)?.name).toBe("都営浅草線");
   });
 });

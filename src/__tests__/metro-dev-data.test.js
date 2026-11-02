@@ -1,0 +1,127 @@
+import { describe, it, expect } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { validateStationGraph } from "../lib/model/validate";
+import { mergeGraphs, pendingRecordIds, stripPending } from "../lib/model/gate";
+import { planJourney } from "../lib/journeyPlan";
+import { routeSteps } from "../lib/stationView";
+import prod from "../data/station-graph.json";
+import network from "../data/network.json";
+
+/* 東京メトロの開発用データ（便利帳から作った、許諾待ちのもの）の検査。
+   データは Git に入れていない（src/data/station-graph.pending.json）ので、無い環境では飛ばす。
+   手元で node scripts/build-metro-graph.mjs を実行したあとに、書き起こしの誤りや生成の不具合を見つける。 */
+
+const path = fileURLToPath(new URL("../data/station-graph.pending.json", import.meta.url));
+const has = existsSync(path);
+const pending = has ? JSON.parse(readFileSync(path, "utf8")) : null;
+const merged = has ? mergeGraphs(prod, pending) : null;
+
+describe.runIf(has)("東京メトロの開発用データ", () => {
+  it("単独でも、本番データと合わせても、構造の検証を通る", () => {
+    expect(validateStationGraph(pending).errors).toEqual([]);
+    expect(validateStationGraph(merged).errors).toEqual([]);
+  });
+
+  it("すべてが許諾待ちの出典に依存している（本番ゲートで全部外れる）", () => {
+    const { graph } = stripPending(merged);
+    expect(graph.stations).toHaveLength(prod.stations.length);
+    for (const ids of Object.values(pendingRecordIds(graph))) expect(ids.size).toBe(0);
+  });
+
+  it("号車には、1号車の向きと編成両数の前提がすべてある", () => {
+    for (const b of pending.boardingPositions) {
+      expect(b.directionAssumption?.carOneEnd, b.id).toBeTruthy();
+      expect(b.formationAssumption?.cars, b.id).toBeGreaterThanOrEqual(b.carNumberFromFront);
+    }
+  });
+
+  it("乗換駅は、路線と駅ナンバリングが両方そろう（銀座・赤坂見附）", () => {
+    for (const name of ["銀座", "赤坂見附"]) {
+      const s = pending.stations.find((x) => x.name === name);
+      expect(s.lineIds.length, name).toBe(2);
+      expect(s.codes.length, name).toBe(2);
+    }
+  });
+
+  it("同じ名前の改札・ホームは、路線ごとに別のノードになる（同じ場所と決めつけない）", () => {
+    const gates = pending.nodes.filter((n) => n.stationId === "metro:赤坂見附" && n.name === "赤坂見附方面改札");
+    expect(gates).toHaveLength(2);
+    expect(new Set(gates.map((n) => n.id)).size).toBe(2);
+  });
+
+  it("番号つきの出入口は、駅で1つにまとまる（路線によらず同じ出入口）", () => {
+    const exitsA = pending.nodes.filter((n) => n.stationId === "metro:赤坂見附" && n.kind === "exit" && n.name === "10出入口(ベルビー赤坂内)");
+    expect(exitsA).toHaveLength(1);
+  });
+
+  it("エスカレーターを段差なしの区間にしていない", () => {
+    expect(pending.segments.filter((s) => s.mode === "escalator")).toEqual([]);
+  });
+
+  it("階段昇降機・車いす対応エスカレーターは条件付き", () => {
+    for (const s of pending.segments.filter((x) => ["stair_lift", "wheelchair_escalator"].includes(x.mode))) {
+      expect(s.stepFreeStatus, s.id).toBe("conditional");
+      expect(s.conditions, s.id).toBeTruthy();
+    }
+  });
+
+  it("ホームから出る経路は、反対側のホームを通らない", () => {
+    const kind = new Map(pending.nodes.map((n) => [n.id, n.kind]));
+    const seg = new Map(pending.segments.map((s) => [s.id, s]));
+    for (const r of pending.exitRoutes.filter((x) => kind.get(x.fromNodeId) === "platform")) {
+      let cur = r.fromNodeId;
+      for (const id of r.segmentIds) {
+        const s = seg.get(id);
+        cur = s.fromNodeId === cur ? s.toNodeId : s.fromNodeId;
+        if (cur !== r.exitNodeId) expect(kind.get(cur) === "platform", r.id).toBe(false);
+      }
+    }
+  });
+});
+
+describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
+  const plan = (from, to, profile = "baby") => planJourney(merged, network, `metro:${from}`, `metro:${to}`, { profile });
+  const text = (j, i) => routeSteps(merged, i).map((s) => (s.via ? "[EV]" : s.place.name));
+
+  it("外苑前→渋谷：6号車のEVでそろう（出発も到着も6号車付近）", () => {
+    const j = plan("外苑前", "渋谷");
+    expect(j.ok).toBe(true);
+    const best = j.itineraries[0];
+    expect(best.boardCar).toBe(6);
+    expect(best.sameCar).toBe(true);
+    expect(text(j, best.departure)).toEqual(["4a出入口", "[EV]", "外苑いちょう並木方面改札", "[EV]", "1番線ホーム"]);
+    expect(text(j, best.arrival)).toEqual(["ホーム", "[EV]", "明治通り方面改札", "地上(明治通り方面改札)"]);
+    expect(best.carBasis).toMatchObject({ carOneEnd: "渋谷方面", cars: 6 });
+  });
+
+  it("丸ノ内線の号車は、荻窪方面の端が1号車", () => {
+    const j = plan("新宿三丁目", "赤坂見附");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineName).toBe("東京メトロ丸ノ内線");
+    for (const it of j.itineraries.filter((x) => x.carBasis)) expect(it.carBasis).toMatchObject({ carOneEnd: "荻窪方面", cars: 6 });
+  });
+
+  it("乗換駅の銀座でも、2つの路線のホームを取り違えない", () => {
+    // 銀座線の渋谷→銀座：銀座線のホームに降りる（丸ノ内線の3号車付近のEVを使わない）
+    const j = plan("渋谷", "銀座");
+    const arrivals = j.itineraries.map((i) => i.arrival.fromNodeId);
+    expect(arrivals.every((id) => id.includes(":G:"))).toBe(true);
+    const k = plan("新宿", "銀座");
+    expect(k.itineraries.map((i) => i.arrival.fromNodeId).every((id) => id.includes(":M:"))).toBe(true);
+  });
+
+  it("路線が違う駅どうしは、乗換のデータが無いので案内しない", () => {
+    expect(plan("渋谷", "新宿")).toEqual({ ok: false, reason: "no_shared_line" });
+  });
+
+  it("東京メトロと都営をまたぐ行程は案内しない", () => {
+    expect(planJourney(merged, network, "toei:新橋", "metro:銀座", {})).toEqual({ ok: false, reason: "cross_operator" });
+  });
+
+  it("便利帳に号車が無い出口は、号車を断定しない", () => {
+    const j = plan("外苑前", "渋谷");
+    const noCar = j.itineraries.find((i) => i.boardCar == null);
+    expect(noCar.warnings.map((w) => w.type)).toContain("no_car");
+  });
+});

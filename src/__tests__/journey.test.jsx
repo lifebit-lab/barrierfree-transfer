@@ -306,3 +306,41 @@ describe("画面の切り替え（URL）", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "ゆっくり歩行" }).getAttribute("aria-pressed")).toBe("true"));
   });
 });
+
+describe("ほかの出口：名前だけでは区別できない出口", () => {
+  /* 乙の改札に、番号の無い「エレベーター専用口」が2つある（別の改札から出る）。
+     選ぶとき、名前が同じに見えるので、どの改札から出る出口かを添える。 */
+  const twoSpecial = () => {
+    const h = mini();
+    h.nodes.push(
+      { id: "甲xs1", stationId: "metro:甲", kind: "exit", name: "エレベーター専用口", confidence: "official_documented", sourceIds: ["s"] },
+      { id: "甲xs2", stationId: "metro:甲", kind: "exit", name: "エレベーター専用口", confidence: "official_documented", sourceIds: ["s"] },
+      { id: "甲g2", stationId: "metro:甲", kind: "gate", name: "別の改札", confidence: "official_documented", sourceIds: ["s"] },
+    );
+    const seg = (id, a, b) => h.segments.push({ id, stationId: "metro:甲", fromNodeId: a, toNodeId: b, bidirectional: true, mode: "elevator", stepFreeStatus: "confirmed", confidence: "official_documented", sourceIds: ["s"] });
+    h.nodes.push({ id: "甲evS1", stationId: "metro:甲", kind: "elevator", name: "EV S1", externalId: null, confidence: "official_documented", sourceIds: ["s"] });
+    h.nodes.push({ id: "甲evS2", stationId: "metro:甲", kind: "elevator", name: "EV S2", externalId: null, confidence: "official_documented", sourceIds: ["s"] });
+    seg("甲evS1:0", "甲evS1", "甲g1"); seg("甲evS1:1", "甲evS1", "甲xs1");
+    seg("甲evS2:0", "甲evS2", "甲:n0"); seg("甲evS2:1", "甲evS2", "甲g2"); seg("甲evS2:2", "甲evS2", "甲xs2");
+    return h;
+  };
+
+  it("同じ名前の出口には、どの改札から出るかを添える", () => {
+    view("metro:乙", "metro:甲", { graph: twoSpecial() });
+    const labels = screen.getAllByRole("button", { pressed: true }).concat(screen.getAllByRole("button", { pressed: false }))
+      .map((b) => b.textContent).filter((t) => t.includes("エレベーター専用口"));
+    expect(labels).toHaveLength(2);
+    expect(new Set(labels).size).toBe(2);
+    expect(labels.some((t) => t.includes("甲g1"))).toBe(true);
+  });
+
+  it("名前だけで区別できる出口には添えない（くどくしない）", () => {
+    // 甲→乙 の出口は「乙x1出入口」「乙x2出入口」と名前が違う（出口が複数ある行程）。改札名（○○から）は添えない
+    view("metro:甲", "metro:乙");
+    const buttons = screen.getAllByRole("button", { pressed: true }).concat(screen.getAllByRole("button", { pressed: false }));
+    // 出口の札は、読み上げ用の「出口 」＋番号の形（例「出口 乙x2」）
+    const exitButtons = buttons.filter((b) => /^出口 /.test(b.textContent));
+    expect(exitButtons.length).toBeGreaterThanOrEqual(2);
+    for (const b of exitButtons) expect(b.textContent).not.toMatch(/から/);
+  });
+});

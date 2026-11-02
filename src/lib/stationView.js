@@ -89,6 +89,24 @@ export function exitsOfStation(g, stationId) {
     .sort((a, b) => a.exit.name.localeCompare(b.exit.name, "ja", { numeric: true }));
 }
 
+/**
+ * ノードがどの路線のものか。乗換駅では、同じ名前の改札やホームが路線ごとに別にあるので、見分けに使う。
+ * ホームは記録の路線、それ以外は、ノードIDの「:路線記号:」（例 metro:赤坂見附:M:g:…）から。
+ * 番号つきの出入口は路線で共有するので null。
+ */
+export function lineOfNode(g, node) {
+  const idx = indexGraph(g);
+  if (node.platformId) {
+    const p = g.platforms.find((x) => x.id === node.platformId);
+    return p ? idx.line.get(p.lineId) ?? null : null;
+  }
+  const st = idx.station.get(node.stationId);
+  for (const id of st?.lineIds ?? []) {
+    if (node.id.includes(`:${id.split(":").pop()}:`)) return idx.line.get(id);
+  }
+  return null;
+}
+
 /** 駅のエレベーター */
 export const elevatorsOfStation = (g, stationId) =>
   (indexGraph(g).nodesByStation.get(stationId) ?? []).filter((n) => n.kind === "elevator");

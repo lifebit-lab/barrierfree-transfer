@@ -302,3 +302,25 @@ describe("停止情報の取得元が無い駅（東京メトロなど）", () =
     expect(text(<StationScreen graph={graph} stationId="toei:馬込" live={ready} />)).toContain("本日の点検予定は見つかりませんでした");
   });
 });
+
+describe("乗換駅の駅詳細（路線ごとに別の改札・ホーム）", () => {
+  // 銀座線と丸ノ内線に挟まれた乗換駅。同じ名前の改札が路線ごとにある
+  const transferGraph = () => {
+    const g = structuredClone(sample);
+    g.lines.push({ id: "L2", name: "東京メトロ別線", operator: "検証鉄道", color: "#445566", sourceIds: ["src-open"] });
+    g.stations.find((s) => s.id === "A").lineIds = ["L1", "L2"];
+    g.stations.find((s) => s.id === "A").codes = ["L101", "L201"];
+    return g;
+  };
+
+  it("路線が複数の駅では、ホームの出口経路に路線名とホーム名を添える", () => {
+    const t = text(<StationScreen graph={transferGraph()} stationId="A" live={ready} />);
+    expect(t).toContain("検証線 ホームから");
+  });
+
+  it("路線が1つの駅（都営）では、これまでどおり「ホームから」", () => {
+    const t = text(<StationScreen graph={graph} stationId="toei:馬込" live={ready} />);
+    expect(t).toContain("ホームから");
+    expect(t).not.toMatch(/浅草線 ホーム/);
+  });
+});
