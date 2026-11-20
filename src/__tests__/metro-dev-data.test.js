@@ -36,8 +36,8 @@ describe.runIf(has)("東京メトロの開発用データ", () => {
     }
   });
 
-  it("乗換駅は、路線と駅ナンバリングが両方そろう（銀座は3路線・赤坂見附・上野・霞ケ関は2路線）", () => {
-    for (const [name, n] of [["銀座", 3], ["赤坂見附", 2], ["上野", 2], ["霞ケ関", 2]]) {
+  it("乗換駅は、路線と駅ナンバリングが両方そろう（銀座は3路線・赤坂見附・上野・霞ケ関・大手町・日本橋・茅場町は2路線）", () => {
+    for (const [name, n] of [["銀座", 3], ["赤坂見附", 2], ["上野", 2], ["霞ケ関", 2], ["大手町", 2], ["日本橋", 2], ["茅場町", 2]]) {
       const s = pending.stations.find((x) => x.name === name);
       expect(s.lineIds.length, name).toBe(n);
       expect(s.codes.length, name).toBe(n);
@@ -116,6 +116,26 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(j.ok).toBe(true);
     expect(j.legs[0].lineName).toBe("東京メトロ日比谷線");
     for (const it of j.itineraries.filter((x) => x.carBasis)) expect(it.carBasis).toMatchObject({ carOneEnd: "北千住方面", cars: 7 });
+  });
+
+  it("東西線：西船橋方面の端が1号車・10両編成", () => {
+    const j = plan("九段下", "大手町");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineName).toBe("東京メトロ東西線");
+    const withCar = j.itineraries.filter((x) => x.carBasis);
+    expect(withCar.length).toBeGreaterThan(0);
+    for (const it of withCar) expect(it.carBasis).toMatchObject({ carOneEnd: "西船橋方面", cars: 10 });
+  });
+
+  it("東西線と共通する駅どうしは、東西線を使う（日本橋→茅場町）。銀座線とも共通なら駅の数が少ない方（日本橋→銀座は銀座線）", () => {
+    expect(plan("日本橋", "茅場町").legs[0].lineName).toBe("東京メトロ東西線");
+    expect(plan("日本橋", "銀座").legs[0].lineName).toBe("東京メトロ銀座線");
+  });
+
+  it("便利帳に書かれた階段昇降機は、車椅子で使えるが、ベビーカーでは案内しない（飯田橋のA3）", () => {
+    const stairLift = (j) => j.itineraries.filter((i) => i.arrival.segmentIds.some((id) => id.includes(":sl:")));
+    expect(stairLift(plan("神楽坂", "飯田橋", "wheel")).length).toBeGreaterThan(0);
+    expect(stairLift(plan("神楽坂", "飯田橋", "baby"))).toEqual([]);
   });
 
   it("銀座線と日比谷線が共通する駅どうしは、駅の数が少ない路線を使う（上野→銀座は銀座線、上野→八丁堀は日比谷線）", () => {
