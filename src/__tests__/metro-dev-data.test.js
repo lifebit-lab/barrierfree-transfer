@@ -36,8 +36,8 @@ describe.runIf(has)("東京メトロの開発用データ", () => {
     }
   });
 
-  it("乗換駅は、路線と駅ナンバリングが両方そろう（銀座・霞ケ関・大手町は3路線、赤坂見附・上野・日本橋・茅場町・表参道・国会議事堂前・日比谷・北千住・池袋・飯田橋は2路線）", () => {
-    for (const [name, n] of [["銀座", 3], ["霞ケ関", 3], ["大手町", 3], ["赤坂見附", 2], ["上野", 2], ["日本橋", 2], ["茅場町", 2], ["表参道", 2], ["国会議事堂前", 2], ["日比谷", 2], ["北千住", 2], ["池袋", 2], ["飯田橋", 2]]) {
+  it("乗換駅は、路線と駅ナンバリングが両方そろう（大手町は4路線、銀座・霞ケ関・表参道は3路線、ほかは2路線）", () => {
+    for (const [name, n] of [["大手町", 4], ["銀座", 3], ["霞ケ関", 3], ["表参道", 3], ["赤坂見附", 2], ["上野", 2], ["日本橋", 2], ["茅場町", 2], ["国会議事堂前", 2], ["日比谷", 2], ["北千住", 2], ["池袋", 2], ["飯田橋", 2], ["渋谷", 2], ["青山一丁目", 2], ["永田町", 2], ["九段下", 2], ["三越前", 2]]) {
       const s = pending.stations.find((x) => x.name === name);
       expect(s.lineIds.length, name).toBe(n);
       expect(s.codes.length, name).toBe(n);
@@ -119,7 +119,7 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
   });
 
   it("東西線：西船橋方面の端が1号車・10両編成", () => {
-    const j = plan("九段下", "大手町");
+    const j = plan("竹橋", "大手町");
     expect(j.ok).toBe(true);
     expect(j.legs[0].lineName).toBe("東京メトロ東西線");
     const withCar = j.itineraries.filter((x) => x.carBasis);
@@ -195,6 +195,23 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(j.ok).toBe(true);
     expect(j.legs[0].lineName).toBe("東京メトロ有楽町線");
     expect(j.itineraries).toEqual([]);
+  });
+
+  it("半蔵門線：押上方面の端が1号車・10両編成", () => {
+    const j = plan("水天宮前", "清澄白河");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineName).toBe("東京メトロ半蔵門線");
+    const withCar = j.itineraries.filter((x) => x.carBasis);
+    expect(withCar.length).toBeGreaterThan(0);
+    for (const it of withCar) expect(it.carBasis).toMatchObject({ carOneEnd: "押上方面", cars: 10 });
+  });
+
+  it("半蔵門線の大手町：地上へは改札間の階段昇降機を通るので、車椅子では案内し、ベビーカーでは案内しない", () => {
+    const wheel = plan("三越前", "大手町", "wheel");
+    expect(wheel.legs[0].lineName).toBe("東京メトロ半蔵門線");
+    expect(wheel.itineraries.length).toBeGreaterThan(0);
+    expect(wheel.itineraries.every((i) => i.arrival.segmentIds.some((id) => id.includes(":Z:sl:")))).toBe(true);
+    expect(plan("三越前", "大手町", "baby").itineraries).toEqual([]);
   });
 
   it("路線が違う駅どうしは、乗換のデータが無いので案内しない", () => {
