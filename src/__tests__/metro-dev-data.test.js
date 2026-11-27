@@ -36,8 +36,8 @@ describe.runIf(has)("東京メトロの開発用データ", () => {
     }
   });
 
-  it("乗換駅は、路線と駅ナンバリングが両方そろう（大手町は4路線、銀座・霞ケ関・表参道は3路線、ほかは2路線）", () => {
-    for (const [name, n] of [["大手町", 4], ["銀座", 3], ["霞ケ関", 3], ["表参道", 3], ["赤坂見附", 2], ["上野", 2], ["日本橋", 2], ["茅場町", 2], ["国会議事堂前", 2], ["日比谷", 2], ["北千住", 2], ["池袋", 2], ["飯田橋", 2], ["渋谷", 2], ["青山一丁目", 2], ["永田町", 2], ["九段下", 2], ["三越前", 2]]) {
+  it("乗換駅は、路線と駅ナンバリングが両方そろう（大手町は4路線、銀座・霞ケ関・表参道・飯田橋・永田町は3路線、ほかは2路線）", () => {
+    for (const [name, n] of [["大手町", 4], ["銀座", 3], ["霞ケ関", 3], ["表参道", 3], ["飯田橋", 3], ["永田町", 3], ["赤坂見附", 2], ["上野", 2], ["日本橋", 2], ["茅場町", 2], ["国会議事堂前", 2], ["日比谷", 2], ["北千住", 2], ["池袋", 2], ["渋谷", 2], ["青山一丁目", 2], ["九段下", 2], ["三越前", 2], ["市ケ谷", 2], ["溜池山王", 2], ["後楽園", 2], ["四ツ谷", 2]]) {
       const s = pending.stations.find((x) => x.name === name);
       expect(s.lineIds.length, name).toBe(n);
       expect(s.codes.length, name).toBe(n);
@@ -212,6 +212,23 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(wheel.itineraries.length).toBeGreaterThan(0);
     expect(wheel.itineraries.every((i) => i.arrival.segmentIds.some((id) => id.includes(":Z:sl:")))).toBe(true);
     expect(plan("三越前", "大手町", "baby").itineraries).toEqual([]);
+  });
+
+  it("南北線（8両と6両が混在）には号車を作らない", () => {
+    const ids = new Set(pending.platforms.filter((p) => p.lineId === "metro:N").map((p) => p.id));
+    expect(ids.size).toBeGreaterThan(0);
+    expect(pending.boardingPositions.filter((b) => ids.has(b.platformId))).toEqual([]);
+  });
+
+  it("南北線の行程は、地上から地上まで案内するが、号車は断定しない", () => {
+    const j = plan("東大前", "本駒込");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineName).toBe("東京メトロ南北線");
+    expect(j.itineraries.length).toBeGreaterThan(0);
+    for (const it of j.itineraries) {
+      expect(it.boardCar).toBeNull();
+      expect(it.warnings.map((w) => w.type)).toContain("no_car");
+    }
   });
 
   it("路線が違う駅どうしは、乗換のデータが無いので案内しない", () => {
