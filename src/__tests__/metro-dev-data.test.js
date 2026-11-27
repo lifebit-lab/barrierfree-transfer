@@ -36,8 +36,8 @@ describe.runIf(has)("東京メトロの開発用データ", () => {
     }
   });
 
-  it("乗換駅は、路線と駅ナンバリングが両方そろう（銀座は3路線・赤坂見附・上野・霞ケ関・大手町・日本橋・茅場町は2路線）", () => {
-    for (const [name, n] of [["銀座", 3], ["赤坂見附", 2], ["上野", 2], ["霞ケ関", 2], ["大手町", 2], ["日本橋", 2], ["茅場町", 2]]) {
+  it("乗換駅は、路線と駅ナンバリングが両方そろう（銀座・霞ケ関・大手町は3路線、赤坂見附・上野・日本橋・茅場町・表参道・国会議事堂前・日比谷・北千住は2路線）", () => {
+    for (const [name, n] of [["銀座", 3], ["霞ケ関", 3], ["大手町", 3], ["赤坂見附", 2], ["上野", 2], ["日本橋", 2], ["茅場町", 2], ["表参道", 2], ["国会議事堂前", 2], ["日比谷", 2], ["北千住", 2]]) {
       const s = pending.stations.find((x) => x.name === name);
       expect(s.lineIds.length, name).toBe(n);
       expect(s.codes.length, name).toBe(n);
@@ -149,6 +149,29 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(wheel.itineraries.length).toBeGreaterThan(0);
     expect(wheel.itineraries[0].conditions.join()).toContain("階段昇降機");
     expect(stairLift(plan("築地", "八丁堀", "baby"))).toEqual([]);
+  });
+
+  it("千代田線：代々木上原方面の端が1号車・10両編成", () => {
+    const j = plan("乃木坂", "赤坂");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineName).toBe("東京メトロ千代田線");
+    const withCar = j.itineraries.filter((x) => x.carBasis);
+    expect(withCar.length).toBeGreaterThan(0);
+    for (const it of withCar) expect(it.carBasis).toMatchObject({ carOneEnd: "代々木上原方面", cars: 10 });
+  });
+
+  it("千代田線の北綾瀬（10両と3両が混在）と代々木上原（便利帳に号車が無い）には、号車を作らない", () => {
+    for (const name of ["北綾瀬", "代々木上原"]) {
+      const ids = new Set(pending.platforms.filter((p) => p.stationId === `metro:${name}`).map((p) => p.id));
+      expect(ids.size, name).toBeGreaterThan(0);
+      expect(pending.boardingPositions.filter((b) => ids.has(b.platformId)), name).toEqual([]);
+    }
+  });
+
+  it("千代田線の表参道は、書き分けられた改札（北青山方面改札(エレベーター口)と北青山方面改札）をつなげない", () => {
+    const j = plan("乃木坂", "表参道");
+    expect(j.ok).toBe(true);
+    expect(j.itineraries).toEqual([]);
   });
 
   it("路線が違う駅どうしは、乗換のデータが無いので案内しない", () => {
