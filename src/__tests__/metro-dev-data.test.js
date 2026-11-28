@@ -168,10 +168,13 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     }
   });
 
-  it("千代田線の表参道は、書き分けられた改札（北青山方面改札(エレベーター口)と北青山方面改札）をつなげない", () => {
+  it("千代田線の表参道は、北青山方面改札(エレベーター口)と北青山方面改札を同じ改札と推定してつなぐ（推定情報と示す）", () => {
     const j = plan("乃木坂", "表参道");
     expect(j.ok).toBe(true);
-    expect(j.itineraries).toEqual([]);
+    const exits = j.itineraries.map((i) => merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name);
+    expect(exits).toEqual(["オーク表参道"]);
+    expect(j.itineraries[0].confidence).toBe("estimated");
+    expect(j.itineraries[0].boardCar).toBe(5);
   });
 
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
