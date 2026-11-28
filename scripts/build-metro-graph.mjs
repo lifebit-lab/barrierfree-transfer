@@ -117,8 +117,10 @@ for (const book of books) {
     const addSeg = (seg) => segs.push({
       stationId: sid, bidirectional: true, operatingHours: null, confidence: DOCUMENTED, sourceIds, ...seg,
     });
-    // 編成が混在する路線（cars が配列）は、編成ごとに乗車位置を作る。号車は数字（どの編成も同じ）か {両数: 号車}
-    const formations = Array.isArray(book.line.cars) ? book.line.cars : [book.line.cars];
+    // 編成が混在する路線（cars が配列）は、編成ごとに乗車位置を作る。号車は数字（どの編成も同じ）か {両数: 号車}。
+    // 駅に cars があれば路線の cars より優先する（有楽町線の副都心線と共通の駅など）
+    const cars = s.cars ?? book.line.cars;
+    const formations = Array.isArray(cars) ? cars : [cars];
     const pushPosition = (target, p, car) => {
       const { platformId, dirs } = platformIds.get(p);
       for (const cars of formations) {

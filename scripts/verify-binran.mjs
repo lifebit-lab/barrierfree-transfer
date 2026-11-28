@@ -52,6 +52,11 @@ for (const st of book.stations) {
     else if (k === "xn") need(st, "出口", v.split("@")[0]);
     else if (k === "v") need(st, "途中階", v);
   }
-  for (const r of st.ev) for (const g of r.groups ?? []) if (g.car != null) need(st, "号車", `${g.car}号車付近`);
+  for (const r of st.ev) for (const g of r.groups ?? []) {
+    if (g.car == null) continue;
+    // 編成ごとの号車（{両数: 号車}）は「10両編成8号車」の形で探す
+    if (typeof g.car === "object") for (const [cars, n] of Object.entries(g.car)) need(st, "号車", `${cars}両編成${n}号車`);
+    else need(st, "号車", `${g.car}号車付近`);
+  }
 }
 console.log(`確認した項目 ${checked}／見つからなかった項目 ${miss}`);

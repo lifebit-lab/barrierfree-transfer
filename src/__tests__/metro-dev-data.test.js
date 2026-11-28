@@ -36,8 +36,8 @@ describe.runIf(has)("東京メトロの開発用データ", () => {
     }
   });
 
-  it("乗換駅は、路線と駅ナンバリングが両方そろう（大手町は4路線、銀座・霞ケ関・表参道・飯田橋・永田町は3路線、ほかは2路線）", () => {
-    for (const [name, n] of [["大手町", 4], ["銀座", 3], ["霞ケ関", 3], ["表参道", 3], ["飯田橋", 3], ["永田町", 3], ["赤坂見附", 2], ["上野", 2], ["日本橋", 2], ["茅場町", 2], ["国会議事堂前", 2], ["日比谷", 2], ["北千住", 2], ["池袋", 2], ["渋谷", 2], ["青山一丁目", 2], ["九段下", 2], ["三越前", 2], ["市ケ谷", 2], ["溜池山王", 2], ["後楽園", 2], ["四ツ谷", 2]]) {
+  it("乗換駅は、路線と駅ナンバリングが両方そろう（大手町は4路線、銀座・霞ケ関・表参道・飯田橋・永田町・池袋・渋谷は3路線、ほかは2路線）", () => {
+    for (const [name, n] of [["大手町", 4], ["銀座", 3], ["霞ケ関", 3], ["表参道", 3], ["飯田橋", 3], ["永田町", 3], ["赤坂見附", 2], ["上野", 2], ["日本橋", 2], ["茅場町", 2], ["国会議事堂前", 2], ["日比谷", 2], ["北千住", 2], ["池袋", 3], ["渋谷", 3], ["青山一丁目", 2], ["九段下", 2], ["三越前", 2], ["市ケ谷", 2], ["溜池山王", 2], ["後楽園", 2], ["四ツ谷", 2], ["千川", 2], ["要町", 2], ["新宿三丁目", 2], ["明治神宮前", 2]]) {
       const s = pending.stations.find((x) => x.name === name);
       expect(s.lineIds.length, name).toBe(n);
       expect(s.codes.length, name).toBe(n);
@@ -247,6 +247,31 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     // 本駒込は両編成とも2号車、東大前は両編成とも6号車
     const best = plan("本駒込", "東大前").itineraries.find((i) => i.boardCar != null);
     expect(best.warnings).toContainEqual({ type: "walk_on_platform", from: 2, to: 6 });
+  });
+
+  it("副都心線は、1号車が和光市方面の端で、10両・8両それぞれの号車を示す", () => {
+    const j = plan("北参道", "明治神宮前");
+    expect(j.legs[0].lineName).toBe("東京メトロ副都心線");
+    const best = j.itineraries[0];
+    expect(best.boardCar).toBe(6);
+    expect(best.carBasis).toMatchObject({ carOneEnd: "和光市方面", formations: [{ cars: 10, car: 6 }, { cars: 8, car: 5 }] });
+  });
+
+  it("有楽町線は、副都心線の8両編成も止まる和光市〜小竹向原だけ8両の号車を持つ", () => {
+    const at = (station) => {
+      const ids = new Set(pending.platforms.filter((p) => p.id.startsWith(`metro:${station}:Y:`)).map((p) => p.id));
+      return new Set(pending.boardingPositions.filter((b) => ids.has(b.platformId)).map((b) => `${b.formationAssumption.cars}:${b.carNumberFromFront}`));
+    };
+    expect(at("氷川台")).toEqual(new Set(["10:5", "8:3", "10:7", "8:5"]));
+    expect(at("平和台")).toEqual(new Set(["10:4", "8:4"]));
+    expect(at("千川")).toEqual(new Set(["10:4"]));
+  });
+
+  it("雑司が谷の2出入口へは、車いすなら車いす対応エスカレーターで行ける（ベビーカーでは行かない）", () => {
+    const to2 = (profile) => plan("西早稲田", "雑司が谷", profile).itineraries.filter((i) => i.arrival.exitNodeId === "metro:雑司が谷:x:2");
+    expect(to2("wheel").length).toBeGreaterThan(0);
+    expect(to2("wheel")[0].arrival.segmentIds.some((id) => id.includes(":F:wces:"))).toBe(true);
+    expect(to2("baby")).toEqual([]);
   });
 
   it("路線が違う駅どうしは、乗換のデータが無いので案内しない", () => {
