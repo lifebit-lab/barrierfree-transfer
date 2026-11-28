@@ -257,6 +257,13 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(best.carBasis).toMatchObject({ carOneEnd: "和光市方面", formations: [{ cars: 10, car: 6 }, { cars: 8, car: 5 }] });
   });
 
+  it("有楽町線と同じホームの和光市〜小竹向原からも、副都心線の行程を案内する", () => {
+    const j = plan("平和台", "渋谷");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineName).toBe("東京メトロ副都心線");
+    expect(j.itineraries.find((i) => i.boardCar != null).carBasis.formations).toEqual([{ cars: 10, car: 5 }, { cars: 8, car: 5 }]);
+  });
+
   it("有楽町線は、副都心線の8両編成も止まる和光市〜小竹向原だけ8両の号車を持つ", () => {
     const at = (station) => {
       const ids = new Set(pending.platforms.filter((p) => p.id.startsWith(`metro:${station}:Y:`)).map((p) => p.id));
