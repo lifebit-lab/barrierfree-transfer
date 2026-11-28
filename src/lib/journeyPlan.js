@@ -28,7 +28,7 @@ const routeConfidence = (segs) => segs.map((s) => s.confidence).reduce(weakerCon
  * 乗車区間（駅の並び）を作る。
  * @returns {{ok:true, legs: object[]}|{ok:false, reason: string}}
  */
-function rideLegs(g, net, from, to, profile) {
+function rideLegs(g, net, from, to, profile, pick = null) {
   const idx = indexGraph(g);
   const isToei = (s) => s.id.startsWith("toei:");
   const lineOf = (id) => idx.line.get(id);
@@ -63,10 +63,13 @@ function rideLegs(g, net, from, to, profile) {
   const shared = from.lineIds.filter((id) => to.lineIds.includes(id));
   if (shared.length) {
     /* 2つ以上の路線が共通するとき（銀座線と日比谷線の銀座・上野など）は、駅ナンバリングの差が小さい
-       （途中の駅が少ない）路線を選ぶ。同じなら先に登録された路線。並びが分からない路線は選ばない */
+       （途中の駅が少ない）路線を選ぶ。並びが分からない路線は選ばない。差が同じ路線は利用者が選べるように
+       lineOptions で返し、指定（pick）があればその路線、無ければ先に登録された路線 */
     const gap = (id) => Math.abs(lineNumber(g, from, id) - lineNumber(g, to, id));
-    const lineId = shared.filter((id) => !Number.isNaN(gap(id))).sort((x, y) => gap(x) - gap(y))[0];
-    if (!lineId) return { ok: false, reason: "no_station_order" };
+    const ordered = shared.filter((id) => !Number.isNaN(gap(id))).sort((x, y) => gap(x) - gap(y));
+    if (!ordered.length) return { ok: false, reason: "no_station_order" };
+    const tied = ordered.filter((id) => gap(id) === gap(ordered[0]));
+    const lineId = tied.includes(pick) ? pick : tied[0];
     const a = lineNumber(g, from, lineId);
     const b = lineNumber(g, to, lineId);
     const on = g.stations
@@ -88,6 +91,7 @@ function rideLegs(g, net, from, to, profile) {
         // 進む向きの終点（ホームの方面の書き方が終点の駅名のとき用）
         terminalName: (b < a ? on[0] : on.at(-1)).name,
       }],
+      lineOptions: tied.length > 1 ? tied : null,
     };
   }
 
@@ -161,6 +165,19 @@ function equipmentAtPlatform(g, route, positions, platformSide) {
   return { ev, ...carsOf(ev ? positions.get(ev) : []) };
 }
 
+/* よい行程が先に来る順：同じ号車でそろう → 号車が分かる → 区間が少ない */
+const length = (i) => (i.departure?.segmentIds.length ?? 99) + i.arrival.segmentIds.length;
+const better = (a, b) =>
+  (b.sameCar === true) - (a.sameCar === true) ||
+  (b.boardCar != null) - (a.boardCar != null) ||
+  length(a) - length(b);
+
+/** 2つの行程案のどちらがよいか（負なら a）：案内できる → 地上へ出られる出口がある → 先頭の行程がよい */
+function comparePlans(a, b) {
+  const has = (p) => p.ok && p.itineraries.length > 0;
+  return (b.ok - a.ok) || (has(b) - has(a)) || (has(a) && has(b) ? better(a.itineraries[0], b.itineraries[0]) : 0);
+}
+
 /**
  * 地上から地上までの行程を組み立てる。
  * 到着駅の出口ごとに1つの行程を作り、出発駅は、その号車に近い設備から入る経路を選ぶ。
@@ -171,15 +188,22 @@ function equipmentAtPlatform(g, route, positions, platformSide) {
  * @param {string} toId 到着駅のID
  * @param {{profile?: string, blockedNodeIds?: Iterable<string>}} [opts]
  */
-export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNodeIds = [] } = {}) {
+export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNodeIds = [], lineId = null } = {}) {
   const idx = indexGraph(g);
   const from = idx.station.get(fromId);
   const to = idx.station.get(toId);
   if (!from || !to) return { ok: false, reason: "unknown_station" };
   if (fromId === toId) return { ok: false, reason: "same" };
 
-  const ride = rideLegs(g, net, from, to, profile);
+  const ride = rideLegs(g, net, from, to, profile, lineId);
   if (!ride.ok) return ride;
+  /* 駅数が同じ路線が2つ以上あり、路線の指定が無ければ、路線ごとに組んで案内のよいほうを返す */
+  const { lineOptions = null } = ride;
+  if (lineOptions && !lineOptions.includes(lineId)) {
+    return lineOptions
+      .map((id) => planJourney(g, net, fromId, toId, { profile, blockedNodeIds, lineId: id }))
+      .reduce((best, p) => (comparePlans(p, best) < 0 ? p : best));
+  }
   const { legs } = ride;
   const rides = legs.filter((l) => l.kind === "ride");
   const first = rides[0];
@@ -188,12 +212,12 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
 
   // 出発駅：乗るホーム
   const board = platformsFor(g, fromId, first.lineId, directionLabels(first, "board"));
-  if (!board.platforms.length) return { ok: false, reason: "no_platform" };
+  if (!board.platforms.length) return { ok: false, reason: "no_platform", ...(lineOptions && { lineOptions }) };
   const boardPositions = positionsOf(g, new Set(board.platforms.map((p) => p.id)));
 
   // 到着駅：降りるホーム
   const alight = platformsFor(g, toId, last.lineId, directionLabels(last, "alight"));
-  if (!alight.platforms.length) return { ok: false, reason: "no_platform" };
+  if (!alight.platforms.length) return { ok: false, reason: "no_platform", ...(lineOptions && { lineOptions }) };
   const alightPositions = positionsOf(g, new Set(alight.platforms.map((p) => p.id)));
   const platformNodes = (stationId) => (idx.nodesByStation.get(stationId) ?? []).filter((n) => n.kind === "platform");
   const nodeOfPlatform = (p) => platformNodes(p.stationId).find((n) => n.platformId === p.id);
@@ -259,12 +283,6 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
     };
   });
 
-  /* よい行程が先に来る順：同じ号車でそろう → 号車が分かる → 区間が少ない */
-  const length = (i) => (i.departure?.segmentIds.length ?? 99) + i.arrival.segmentIds.length;
-  const better = (a, b) =>
-    (b.sameCar === true) - (a.sameCar === true) ||
-    (b.boardCar != null) - (a.boardCar != null) ||
-    length(a) - length(b);
   itineraries.sort(better);
 
   /* 同じ出口へ向かう行程は1つにまとめる。降りるホームが2つ以上の候補になる駅（終点など）では、
@@ -277,7 +295,7 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
   });
 
   return {
-    ok: true, from, to, profile, legs, itineraries: unique,
+    ok: true, from, to, profile, legs, itineraries: unique, lineOptions,
     boardPlatformMatched: board.matched, alightPlatformMatched: alight.matched,
   };
 }

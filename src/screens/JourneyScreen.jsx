@@ -61,6 +61,9 @@ export default function JourneyScreen({ graph, fromId, toId, profile, live }) {
   const from = idx.station.get(fromId);
   const to = idx.station.get(toId);
   const [picked, setPicked] = useState(null);
+  // 駅数が同じ路線のうち、利用者が選んだもの（出発駅・到着駅の組ごと。選ぶまでは案内のよいほう）
+  const [lineSel, setLineSel] = useState(null);
+  const lineId = lineSel?.key === `${fromId}|${toId}` ? lineSel.id : null;
 
   // 出発駅・到着駅のエレベーター。当日の停止は、経路探索に渡して避ける
   const evs = useMemo(
@@ -71,9 +74,9 @@ export default function JourneyScreen({ graph, fromId, toId, profile, live }) {
   const blockedKey = live.state === "ready" ? blockedNodeIds(evs, live.evOutages).join("|") : "";
   const journey = useMemo(
     () => (from && to
-      ? planJourney(graph, network, fromId, toId, { profile, blockedNodeIds: blockedKey ? blockedKey.split("|") : [] })
+      ? planJourney(graph, network, fromId, toId, { profile, lineId, blockedNodeIds: blockedKey ? blockedKey.split("|") : [] })
       : null),
-    [graph, from, to, fromId, toId, profile, blockedKey],
+    [graph, from, to, fromId, toId, profile, lineId, blockedKey],
   );
   if (!from || !to) return <NotFound />;
 
@@ -92,6 +95,29 @@ export default function JourneyScreen({ graph, fromId, toId, profile, live }) {
     </fieldset>
   );
 
+  const lineOptions = journey.lineOptions ?? [];
+  const currentLine = journey.ok ? journey.legs.find((l) => l.kind === "ride").lineId : lineId;
+  const lineBar = lineOptions.length > 1 && (
+    <fieldset style={{ border: 0, margin: "12px 0 0", padding: 0 }}>
+      <legend style={{ fontSize: 13, color: S.soft, fontWeight: 700, marginBottom: 4 }}>乗る路線（同じ駅数で行けます）</legend>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        {lineOptions.map((id) => {
+          const line = idx.line.get(id);
+          const on = id === currentLine;
+          return (
+            <button key={id} type="button" aria-pressed={on} onClick={() => { setLineSel({ key: `${fromId}|${toId}`, id }); setPicked(null); }} style={{
+              flex: 1, minHeight: 44, borderRadius: 6, fontSize: 14, fontWeight: 800, cursor: "pointer",
+              border: `2px solid ${S.ink}`, background: on ? S.ink : S.surface, color: on ? S.surface : S.ink,
+            }}>{line.name}</button>
+          );
+        })}
+      </div>
+      <p style={{ margin: "4px 0 0", fontSize: 13, lineHeight: 1.6, color: S.soft }}>
+        路線によって、乗るホームやエレベーターの位置が違う駅があります。乗る電車の路線を選んでください。
+      </p>
+    </fieldset>
+  );
+
   const head = (
     <>
       <Back to={href.home()} label="駅をさがす" />
@@ -100,6 +126,7 @@ export default function JourneyScreen({ graph, fromId, toId, profile, live }) {
       </h1>
       <p style={{ margin: "2px 0 0", fontSize: 14, color: S.soft }}>地上から地上まで</p>
       {profileBar}
+      {lineBar}
     </>
   );
 

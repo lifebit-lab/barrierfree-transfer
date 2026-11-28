@@ -281,6 +281,28 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(to2("baby")).toEqual([]);
   });
 
+  it("駅数が同じ路線が2つあれば、路線を選べる（指定した路線のホーム・号車で案内する）", () => {
+    const j = plan("和光市", "池袋");
+    expect(j.lineOptions).toEqual(["metro:F", "metro:Y"]);
+    const y = planJourney(merged, network, "metro:和光市", "metro:池袋", { profile: "baby", lineId: "metro:Y" });
+    expect(y.legs[0].lineName).toBe("東京メトロ有楽町線");
+    expect(y.lineOptions).toEqual(["metro:F", "metro:Y"]);
+    expect(y.itineraries.find((i) => i.boardCar != null).carBasis.formations).toEqual([{ cars: 10, car: 3 }]);
+    const f = planJourney(merged, network, "metro:和光市", "metro:池袋", { profile: "baby", lineId: "metro:F" });
+    expect(f.itineraries.find((i) => i.boardCar != null).carBasis.formations).toEqual([{ cars: 10, car: 8 }, { cars: 8, car: 6 }]);
+    // 駅数が違う路線（同じ駅数の候補に無い路線）を指定しても使わない
+    expect(planJourney(merged, network, "metro:銀座", "metro:日比谷", { lineId: "metro:G" }).lineOptions).toBeNull();
+  });
+
+  it("路線を指定しなければ、案内のよい路線を選ぶ（九段下→大手町は、ベビーカーなら東西線）", () => {
+    // 半蔵門線の大手町は、階段昇降機を通らないと地上へ出られない
+    expect(plan("九段下", "大手町").legs[0].lineName).toBe("東京メトロ東西線");
+    expect(plan("九段下", "大手町").itineraries.length).toBeGreaterThan(0);
+    const z = planJourney(merged, network, "metro:九段下", "metro:大手町", { profile: "baby", lineId: "metro:Z" });
+    expect(z.legs[0].lineName).toBe("東京メトロ半蔵門線");
+    expect(z.itineraries).toEqual([]);
+  });
+
   it("路線が違う駅どうしは、乗換のデータが無いので案内しない", () => {
     expect(plan("渋谷", "新宿")).toEqual({ ok: false, reason: "no_shared_line" });
   });
