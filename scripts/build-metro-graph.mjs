@@ -117,14 +117,21 @@ for (const book of books) {
     const addSeg = (seg) => segs.push({
       stationId: sid, bidirectional: true, operatingHours: null, confidence: DOCUMENTED, sourceIds, ...seg,
     });
+    // 編成が混在する路線（cars が配列）は、編成ごとに乗車位置を作る。号車は数字（どの編成も同じ）か {両数: 号車}
+    const formations = Array.isArray(book.line.cars) ? book.line.cars : [book.line.cars];
     const pushPosition = (target, p, car) => {
       const { platformId, dirs } = platformIds.get(p);
-      dirs.forEach((direction, k) => g.boardingPositions.push({
-        id: `${target}:bp:${p}:${k}`, platformId, direction, targetNodeId: target,
-        carNumberFromFront: car, positionHint: `${car}号車付近`,
-        directionAssumption: { carOneEnd: book.line.carOneEnd }, formationAssumption: { cars: book.line.cars },
-        confidence: DOCUMENTED, sourceIds,
-      }));
+      for (const cars of formations) {
+        const n = typeof car === "object" ? car[cars] : car;
+        if (n == null) throw new Error(`${s.name}: ${cars}両編成の号車がない`);
+        const suffix = formations.length > 1 ? `:f${cars}` : "";
+        dirs.forEach((direction, k) => g.boardingPositions.push({
+          id: `${target}:bp:${p}:${k}${suffix}`, platformId, direction, targetNodeId: target,
+          carNumberFromFront: n, positionHint: `${n}号車付近`,
+          directionAssumption: { carOneEnd: book.line.carOneEnd }, formationAssumption: { cars },
+          confidence: DOCUMENTED, sourceIds,
+        }));
+      }
     };
 
     // ── エレベーター（1行＝1基。複数の乗り場ごとに号車が違う行は、乗り場ごとに別のEVとして扱う）

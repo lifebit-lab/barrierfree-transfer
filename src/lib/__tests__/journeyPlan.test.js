@@ -189,7 +189,7 @@ describe("号車の根拠（なぜその号車か）", () => {
   it("1号車の向き・編成両数・確度を添える", () => {
     const best = plan("乙", "甲").itineraries[0];
     expect(best.carBasis).toEqual({
-      carOneEnd: "甲方面", cars: 4, confidence: "official_documented", sourceIds: ["s"],
+      carOneEnd: "甲方面", cars: 4, formations: [{ cars: 4, car: best.boardCar }], confidence: "official_documented", sourceIds: ["s"],
     });
   });
 

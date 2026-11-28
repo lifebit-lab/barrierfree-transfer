@@ -25,6 +25,15 @@ const REASON_TEXT = {
   no_platform: "乗るホームか降りるホームの情報が無いため案内できません。",
 };
 
+/* 編成が混在する路線の号車。編成で号車が違えば並べ、同じなら1つ */
+const formationsDiffer = (it) => new Set((it.carBasis?.formations ?? []).map((f) => f.car)).size > 1;
+const carText = (it) => (formationsDiffer(it)
+  ? `${it.carBasis.formations.map((f) => `${f.cars}両編成${f.car}号車`).join("／")}付近`
+  : `${it.boardCar}号車付近`);
+const formationText = (b) => (b.formations.length > 1
+  ? `${b.formations.map((f) => f.cars).join("両・")}両編成とも同じ号車`
+  : `${b.cars}両編成の場合`);
+
 const directionText = (leg) => (leg.terminalName ? `${leg.terminalName}方面` : `${leg.stationNames[1]}方面`);
 
 /* 警告の文。案内のすぐ近くに出す（指示書7.3） */
@@ -37,7 +46,7 @@ function warningText(w) {
     case "transfer_route_not_detailed":
       return "乗換駅の構内の順路は、まだ載せていません。駅の案内表示に従ってください。";
     case "walk_on_platform":
-      return `出発駅のエレベーターは${w.from}号車付近で、${w.to}号車付近まではホームを歩きます（距離は資料にありません）。`;
+      return `出発駅のエレベーターは${w.from}号車付近で、${w.to}号車付近まではホームを歩きます（${w.cars ? `${w.cars}両編成の場合。` : ""}距離は資料にありません）。`;
     default:
       return null;
   }
@@ -168,14 +177,30 @@ export default function JourneyScreen({ graph, fromId, toId, profile, live }) {
           )}
 
           <Heading>2　乗る号車</Heading>
-          {it.boardCar != null ? (
+          {it.boardCar != null && formationsDiffer(it) ? (
+            <div style={{ fontSize: 15, lineHeight: 1.7 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {it.carBasis.formations.map((f) => (
+                  <span key={f.cars} style={{ display: "inline-block", border: `2px solid ${S.ink}`, borderRadius: 4, padding: "2px 12px", fontSize: 22, fontWeight: 800 }}>
+                    {f.cars}両編成なら{f.car}号車付近
+                  </span>
+                ))}
+              </div>
+              <p style={{ margin: "8px 0 0" }}>
+                {to.name}駅で、このエレベーターから地上へ出られます。電車の両数で号車が変わります。
+                何両編成かは、駅の発車案内やホームの乗車位置の表示で確かめてください。1号車は{it.carBasis.carOneEnd}の端です。
+              </p>
+              {it.sameCar === true && <p style={{ margin: "4px 0 0" }}>{from.name}駅でも同じ号車のエレベーターから入るので、ホームを歩く必要はありません。</p>}
+              <div style={{ marginTop: 8 }}><ConfidenceTag level={it.carBasis.confidence} /></div>
+            </div>
+          ) : it.boardCar != null ? (
             <div style={{ fontSize: 15, lineHeight: 1.7 }}>
               <span style={{ display: "inline-block", border: `2px solid ${S.ink}`, borderRadius: 4, padding: "2px 12px", fontSize: 28, fontWeight: 800 }}>
                 {it.boardCar}号車付近
               </span>
               <p style={{ margin: "8px 0 0" }}>
                 {to.name}駅で、{it.boardCar}号車付近のエレベーターから地上へ出られます。
-                1号車は{it.carBasis.carOneEnd}の端（{it.carBasis.cars}両編成の場合）です。
+                1号車は{it.carBasis.carOneEnd}の端（{formationText(it.carBasis)}）です。
               </p>
               {it.sameCar === true && <p style={{ margin: "4px 0 0" }}>{from.name}駅でも同じ号車のエレベーターから入るので、ホームを歩く必要はありません。</p>}
               <div style={{ marginTop: 8 }}><ConfidenceTag level={it.carBasis.confidence} /></div>
@@ -226,7 +251,7 @@ export default function JourneyScreen({ graph, fromId, toId, profile, live }) {
                           )}
                         </span>
                         <span style={{ fontSize: 13, color: S.soft, fontWeight: 600 }}>
-                          {o.boardCar != null ? `${o.boardCar}号車付近` : "号車は未確認"}
+                          {o.boardCar != null ? carText(o) : "号車は未確認"}
                         </span>
                       </button>
                     </li>

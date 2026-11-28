@@ -214,21 +214,39 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(plan("三越前", "大手町", "baby").itineraries).toEqual([]);
   });
 
-  it("南北線（8両と6両が混在）には号車を作らない", () => {
-    const ids = new Set(pending.platforms.filter((p) => p.lineId === "metro:N").map((p) => p.id));
-    expect(ids.size).toBeGreaterThan(0);
-    expect(pending.boardingPositions.filter((b) => ids.has(b.platformId))).toEqual([]);
+  it("南北線（8両と6両が混在）は、編成ごとに号車を作る", () => {
+    const at = (station) => {
+      const ids = new Set(pending.platforms.filter((p) => p.id.startsWith(`metro:${station}:N:`)).map((p) => p.id));
+      return pending.boardingPositions.filter((b) => ids.has(b.platformId))
+        .map((b) => `${b.formationAssumption.cars}:${b.carNumberFromFront}`);
+    };
+    expect(new Set(at("永田町"))).toEqual(new Set(["8:8", "6:6"]));
+    expect(new Set(at("目黒"))).toEqual(new Set(["8:5", "6:4"]));
+    expect(new Set(at("東大前"))).toEqual(new Set(["8:6", "6:6"]));
+    // 「5〜6号車」「1・2号車」と幅がある駅は断定しない
+    expect(at("駒込")).toEqual([]);
+    expect(at("王子")).toEqual([]);
   });
 
-  it("南北線の行程は、地上から地上まで案内するが、号車は断定しない", () => {
-    const j = plan("東大前", "本駒込");
-    expect(j.ok).toBe(true);
+  it("南北線の行程は、編成ごとの号車を示す", () => {
+    const j = plan("溜池山王", "永田町");
     expect(j.legs[0].lineName).toBe("東京メトロ南北線");
-    expect(j.itineraries.length).toBeGreaterThan(0);
-    for (const it of j.itineraries) {
-      expect(it.boardCar).toBeNull();
-      expect(it.warnings.map((w) => w.type)).toContain("no_car");
-    }
+    const best = j.itineraries[0];
+    expect(best.boardCar).toBe(8);
+    expect(best.carBasis).toMatchObject({ carOneEnd: "赤羽岩淵方面", formations: [{ cars: 8, car: 8 }, { cars: 6, car: 6 }] });
+  });
+
+  it("南北線でホームを歩くときは、差が大きい編成で知らせる", () => {
+    // 白金台は両編成とも1号車、白金高輪は8両5号車・6両4号車
+    const best = plan("白金台", "白金高輪").itineraries.find((i) => i.boardCar != null);
+    expect(best.sameCar).toBe(false);
+    expect(best.warnings).toContainEqual({ type: "walk_on_platform", from: 1, to: 5, cars: 8 });
+  });
+
+  it("どの編成でも歩く区間が同じなら、編成を添えない", () => {
+    // 本駒込は両編成とも2号車、東大前は両編成とも6号車
+    const best = plan("本駒込", "東大前").itineraries.find((i) => i.boardCar != null);
+    expect(best.warnings).toContainEqual({ type: "walk_on_platform", from: 2, to: 6 });
   });
 
   it("路線が違う駅どうしは、乗換のデータが無いので案内しない", () => {

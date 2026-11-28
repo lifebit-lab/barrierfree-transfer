@@ -114,13 +114,37 @@ function platformsFor(g, stationId, lineId, labels) {
   return { platforms: hit.length ? hit : all, matched: hit.length > 0 };
 }
 
-/** ホームの乗車位置：エレベーター（または階段昇降機）のノード → 乗車位置（号車と、その根拠） */
+/** ホームの乗車位置：エレベーター（または階段昇降機）のノード → 乗車位置の配列（編成ごとに1つ。号車と、その根拠） */
 function positionsOf(g, platformIds) {
   const m = new Map();
   for (const b of g.boardingPositions) {
-    if (platformIds.has(b.platformId) && !m.has(b.targetNodeId)) m.set(b.targetNodeId, b);
+    if (!platformIds.has(b.platformId)) continue;
+    const list = m.get(b.targetNodeId) ?? [];
+    if (!list.some((x) => x.formationAssumption?.cars === b.formationAssumption?.cars)) list.push(b);
+    m.set(b.targetNodeId, list);
   }
   return m;
+}
+
+/** 経路の号車：先頭の編成の号車と、編成ごとの号車（[{cars, car}]） */
+const carsOf = (list) => ({
+  position: list[0] ?? null, car: list[0]?.carNumberFromFront ?? null,
+  byFormation: list.map((b) => ({ cars: b.formationAssumption.cars, car: b.carNumberFromFront })),
+});
+
+/**
+ * 出発駅と到着駅の号車の差。同じ両数の編成どうしで比べ、差が最も大きい編成を返す
+ * （同じ両数の編成が無ければ、先頭の編成どうし）。どちらかの号車が分からなければ null。
+ * cars は、編成によって号車が違うときだけ、その編成の両数（どの編成でも同じなら null）。
+ */
+function carGap(dep, arr) {
+  if (arr.car == null || dep?.car == null) return null;
+  const pairs = arr.byFormation.map((a) => [dep.byFormation.find((d) => d.cars === a.cars), a]).filter(([d]) => d);
+  if (!pairs.length) pairs.push([dep.byFormation[0], arr.byFormation[0]]);
+  const diff = ([d, a]) => Math.abs(d.car - a.car);
+  const worst = pairs.reduce((x, y) => (diff(y) > diff(x) ? y : x));
+  const same = pairs.every(([d, a]) => d.car === worst[0].car && a.car === worst[1].car);
+  return { gap: diff(worst), from: worst[0].car, to: worst[1].car, cars: same ? null : worst[1].cars };
 }
 
 /**
@@ -131,10 +155,10 @@ function equipmentAtPlatform(g, route, positions, platformSide) {
   const { segment } = indexGraph(g);
   const ids = route.segmentIds;
   const seg = segment.get(platformSide === "first" ? ids[0] : ids.at(-1));
-  if (!seg) return { ev: null, position: null };
+  if (!seg) return { ev: null, ...carsOf([]) };
   // 設備ノード（区間の両端のうち、ホームでも改札でも出口でもない側）
   const ev = [seg.fromNodeId, seg.toNodeId].find((n) => positions.has(n)) ?? null;
-  return { ev, position: ev ? positions.get(ev) : null };
+  return { ev, ...carsOf(ev ? positions.get(ev) : []) };
 }
 
 /**
@@ -181,8 +205,7 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
     const start = nodeOfPlatform(p);
     return start ? findExitRoutes(g, start.id, without(start)).map((r) => ({ ...r, fromNodeId: start.id })) : [];
   }).map((r) => {
-    const { ev, position } = equipmentAtPlatform(g, r, alightPositions, "first");
-    return { ...r, ev, position, car: position?.carNumberFromFront ?? null };
+    return { ...r, ...equipmentAtPlatform(g, r, alightPositions, "first") };
   });
 
   // 出発駅：地上 → ホーム（出口ごと）
@@ -190,8 +213,7 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
     const goal = nodeOfPlatform(p);
     return goal ? findEntranceRoutes(g, goal.id, without(goal)).map((r) => ({ ...r, fromNodeId: r.exitNodeId, platformNodeId: goal.id })) : [];
   }).map((r) => {
-    const { ev, position } = equipmentAtPlatform(g, r, boardPositions, "last");
-    return { ...r, ev, position, car: position?.carNumberFromFront ?? null };
+    return { ...r, ...equipmentAtPlatform(g, r, boardPositions, "last") };
   });
 
   const segOf = (r) => r.segmentIds.map((id) => idx.segment.get(id));
@@ -200,20 +222,19 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
   /* 到着駅の出口ごとに、出発駅の入り方を選ぶ。
      号車が分かっているなら同じ号車の設備を優先し、無ければ近い号車、号車が分からなければ区間の少ない経路。 */
   const itineraries = arrivals.map((arr) => {
-    const score = (dep) => {
-      const known = arr.car != null && dep.car != null;
-      const gap = known ? Math.abs(dep.car - arr.car) : Infinity;
-      return [gap, dep.segmentIds.length, rank[routeConfidence(segOf(dep))] ?? 9];
-    };
+    const score = (dep) => [carGap(dep, arr)?.gap ?? Infinity, dep.segmentIds.length, rank[routeConfidence(segOf(dep))] ?? 9];
     const dep = [...departures].sort((a, b) => {
       const [x, y] = [score(a), score(b)];
       return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
     })[0] ?? null;
-    const sameCar = arr.car != null && dep?.car != null ? dep.car === arr.car : null;
+    const gap = carGap(dep, arr);
+    const sameCar = gap ? gap.gap === 0 : null;
     const warnings = [];
     if (!dep) warnings.push({ type: "no_entry" });
     if (arr.car == null) warnings.push({ type: "no_car" });
-    if (sameCar === false) warnings.push({ type: "walk_on_platform", from: dep.car, to: arr.car });
+    if (sameCar === false) warnings.push({
+      type: "walk_on_platform", from: gap.from, to: gap.to, ...(gap.cars && { cars: gap.cars }),
+    });
     // 乗換：段差なしで乗り換えられるか未確認のもの、と、乗換駅の構内の順路を載せていないこと（乗換があれば常に）
     for (const l of legs) if (l.kind === "transfer" && l.stepFree !== true) warnings.push({ type: "transfer_unconfirmed", station: l.station });
     if (legs.length > 1) warnings.push({ type: "transfer_route_not_detailed" });
@@ -225,6 +246,7 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
       // 乗る号車の根拠：1号車の向きと編成両数の前提、確度、出典（号車が分からなければ null）
       carBasis: arr.position ? {
         carOneEnd: arr.position.directionAssumption.carOneEnd, cars: arr.position.formationAssumption.cars,
+        formations: arr.byFormation,
         confidence: arr.position.confidence, sourceIds: arr.position.sourceIds,
       } : null,
       departureEv: dep?.ev ?? null, arrivalEv: arr.ev,
