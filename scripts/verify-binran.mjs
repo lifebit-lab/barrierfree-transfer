@@ -47,7 +47,7 @@ for (const st of book.stations) {
   for (const t of toks) {
     const i = t.indexOf(":");
     const [k, v] = [t.slice(0, i), t.slice(i + 1)];
-    if (k === "g") need(st, "改札", v.split(" ").at(-1).replace(/\(エレベーター専用\)/, ""));
+    if (k === "g") need(st, "改札", v.split("@")[0].split(" ").at(-1).replace(/\(エレベーター専用\)/, ""));
     else if (k === "x") need(st, "出入口", `${/^([^()]+)/.exec(v)[1]}出入口`);
     else if (k === "xn") need(st, "出口", v.split("@")[0]);
     else if (k === "v") need(st, "途中階", v);

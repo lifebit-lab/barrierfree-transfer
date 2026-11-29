@@ -226,6 +226,31 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(j.itineraries[0].boardCar).toBe(6);
   });
 
+  it("日比谷線の上野は、どちらのホームからも昭和通り南方面改札階のEVへ推定でつなぐ（推定情報と示す）", () => {
+    for (const [from, car] of [["仲御徒町", 7], ["入谷", 4]]) {
+      const j = plan(from, "上野");
+      expect(j.legs[0].lineName, from).toBe("東京メトロ日比谷線");
+      const exits = j.itineraries.map((i) => merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name);
+      expect(exits.sort(), from).toEqual(["5a出入口", "エレベーター専用口"]);
+      for (const i of j.itineraries) expect(i.confidence, from).toBe("estimated");
+      expect(j.itineraries[0].boardCar, from).toBe(car);
+    }
+  });
+
+  it("日比谷線の三ノ輪は、それぞれのホームのEVをそのホーム側の改札と推定でつなぎ、反対側へは渡らない", () => {
+    const side = (id) => id.split("@").at(-1);
+    const toward = plan("入谷", "三ノ輪");
+    expect(toward.itineraries.map((i) => side(i.arrival.exitNodeId))).toEqual(["北千住方面ホーム側"]);
+    expect(toward.itineraries[0].confidence).toBe("estimated");
+    expect(toward.itineraries[0].boardCar).toBe(7);
+    expect(plan("南千住", "三ノ輪").itineraries.map((i) => side(i.arrival.exitNodeId))).toEqual(["中目黒方面ホーム側"]);
+    expect(plan("三ノ輪", "入谷").itineraries.map((i) => side(i.departure.exitNodeId))).toEqual(["中目黒方面ホーム側"]);
+    expect(plan("三ノ輪", "南千住").itineraries.map((i) => side(i.departure.exitNodeId))).toEqual(["北千住方面ホーム側"]);
+    // ホームごとに分けた改札も、画面に出す名前は便利帳の呼び名のまま
+    const gates = merged.nodes.filter((n) => n.id.startsWith("metro:三ノ輪:H:g:三ノ輪交差点方面改札@"));
+    expect(gates.map((n) => n.name)).toEqual(["三ノ輪交差点方面改札", "三ノ輪交差点方面改札"]);
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);

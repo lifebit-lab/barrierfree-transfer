@@ -103,7 +103,7 @@ for (const book of books) {
         if (!nodes.has(id)) nodes.set(id, { id, stationId: sid, kind: k, name, level: null, confidence: DOCUMENTED, sourceIds });
         return id;
       };
-      if (kind === "g") return make(`${sid}:${lc}:g:${rest}`, "gate", rest);
+      if (kind === "g") return make(`${sid}:${lc}:g:${rest}`, "gate", rest.split("@")[0]);
       if (kind === "v") return make(`${sid}:${lc}:v:${rest}`, "other", rest);
       if (kind === "xs") return make(`${sid}:${lc}:xs:${rest}`, "street", rest);
       if (kind === "xn") return make(`${sid}:${lc}:xn:${rest}`, "exit", rest.split("@")[0]);
