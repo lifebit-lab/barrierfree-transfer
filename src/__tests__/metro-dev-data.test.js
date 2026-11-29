@@ -216,6 +216,16 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(j.itineraries[0].boardCar).toBe(3);
   });
 
+  it("銀座線の三越前は、室町三丁目方面改札と三越方面改札を推定でつなぐ（推定情報と示す）", () => {
+    const j = plan("神田", "三越前");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineName).toBe("東京メトロ銀座線");
+    const exits = j.itineraries.map((i) => merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name);
+    expect(exits.sort()).toEqual(["A5出入口", "A7出入口"]);
+    for (const i of j.itineraries) expect(i.confidence).toBe("estimated");
+    expect(j.itineraries[0].boardCar).toBe(6);
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
