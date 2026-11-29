@@ -268,6 +268,13 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     }
   });
 
+  it("副都心線の渋谷は、「宮益東改札」と「宮益坂東改札」を同じ改札と推定でつなぐ（20a出入口だけ推定情報と示す）", () => {
+    const j = planJourney(merged, network, "metro:明治神宮前", "metro:渋谷", { profile: "baby", lineId: "metro:F" });
+    const byExit = Object.fromEntries(j.itineraries.map((i) => [merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name, i.confidence]));
+    expect(byExit["20a出入口"]).toBe("estimated");
+    expect(byExit["21出入口"]).toBe("official_documented");
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
