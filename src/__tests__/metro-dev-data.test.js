@@ -177,6 +177,16 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(j.itineraries[0].boardCar).toBe(5);
   });
 
+  it("地下鉄成増は、東上線成増駅方面改札と改札階3出入口付近のEVを推定でつなぐ（有楽町線・副都心線とも、推定情報と示す）", () => {
+    for (const lineId of ["metro:Y", "metro:F"]) {
+      const j = planJourney(merged, network, "metro:平和台", "metro:地下鉄成増", { profile: "baby", lineId });
+      expect(j.ok, lineId).toBe(true);
+      const exits = j.itineraries.map((i) => merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name);
+      expect(exits, lineId).toEqual(["エレベーター専用口"]);
+      expect(j.itineraries[0].confidence, lineId).toBe("estimated");
+    }
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
