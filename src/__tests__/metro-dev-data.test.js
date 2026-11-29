@@ -286,6 +286,11 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(byExit).toEqual({ "B1出入口(メトロ・エム後楽園)": "official_documented", "6出入口": "estimated" });
   });
 
+  it("有楽町線の市ケ谷は、市谷八幡方面改札と市谷八幡方面改札階を推定でつなぐ（市谷八幡方面側だけ推定情報と示す）", () => {
+    const byExit = Object.fromEntries(plan("麹町", "市ケ谷").itineraries.map((i) => [i.arrival.exitNodeId.split("@").at(-1), [i.confidence, i.boardCar]]));
+    expect(byExit).toEqual({ "市谷八幡方面改札": ["estimated", 10], "市谷田町方面改札": ["official_documented", 1] });
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
