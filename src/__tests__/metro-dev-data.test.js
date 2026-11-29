@@ -197,6 +197,16 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(j.itineraries[0].boardCar).toBe(2);
   });
 
+  it("有楽町線の有楽町は、エレベーター専用改札とJR有楽町駅方面改札を推定でつなぐ（推定情報と示す）", () => {
+    const j = plan("桜田門", "有楽町");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineName).toBe("東京メトロ有楽町線");
+    const exits = j.itineraries.map((i) => merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name);
+    expect(exits).toEqual(["D7出入口"]);
+    expect(j.itineraries[0].confidence).toBe("estimated");
+    expect(j.itineraries[0].boardCar).toBe(4);
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
