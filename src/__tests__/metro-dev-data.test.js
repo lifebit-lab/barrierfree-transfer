@@ -280,6 +280,12 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(byExit).toEqual({ "地上": "official_documented", "エレベーター専用口": "estimated", "1出入口": "estimated" });
   });
 
+  it("丸ノ内線の後楽園は、春日通り方面改札と春日通り方面改札階を推定でつなぐ（6出入口だけ推定情報と示す）", () => {
+    const j = planJourney(merged, network, "metro:本郷三丁目", "metro:後楽園", { profile: "baby", lineId: "metro:M" });
+    const byExit = Object.fromEntries(j.itineraries.map((i) => [merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name, i.confidence]));
+    expect(byExit).toEqual({ "B1出入口(メトロ・エム後楽園)": "official_documented", "6出入口": "estimated" });
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
