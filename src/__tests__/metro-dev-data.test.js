@@ -291,6 +291,15 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(byExit).toEqual({ "市谷八幡方面改札": ["estimated", 10], "市谷田町方面改札": ["official_documented", 1] });
   });
 
+  it("東西線の大手町は、西改札と西改札(丸の内仲通り)を推定でつなぐ（B1a・B1bだけ推定情報と示す）", () => {
+    const j = planJourney(merged, network, "metro:竹橋", "metro:大手町", { profile: "baby", lineId: "metro:T" });
+    const byExit = Object.fromEntries(j.itineraries.map((i) => [merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name, i.confidence]));
+    expect(byExit).toEqual({
+      "B2c出入口(オアゾビル)": "official_documented", "OOTEMORI": "official_documented",
+      "B1a出入口(永楽ビル)": "estimated", "B1b出入口(丸の内テラス)": "estimated",
+    });
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
