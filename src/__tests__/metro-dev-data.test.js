@@ -375,6 +375,12 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(to2("baby")).toEqual([]);
   });
 
+  it("雑司が谷の2つの中二階を同じ場所と推定でつなぐ（車いすだけエレベーター口へ行け、推定情報と示す）", () => {
+    const exits = (profile) => Object.fromEntries(plan("西早稲田", "雑司が谷", profile).itineraries.map((i) => [merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name, i.confidence]));
+    expect(exits("wheel")["エレベーター口"]).toBe("estimated");
+    expect(exits("baby")).toEqual({ "1出入口": "official_documented" });
+  });
+
   it("駅数が同じ路線が2つあれば、路線を選べる（指定した路線のホーム・号車で案内する）", () => {
     const j = plan("和光市", "池袋");
     expect(j.lineOptions).toEqual(["metro:F", "metro:Y"]);
