@@ -187,6 +187,16 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     }
   });
 
+  it("有楽町線の飯田橋は、飯田橋方面改札と中央改札を推定でつなぐ（推定情報と示す）", () => {
+    const j = plan("江戸川橋", "飯田橋");
+    expect(j.ok).toBe(true);
+    expect(j.legs[0].lineName).toBe("東京メトロ有楽町線");
+    const exits = j.itineraries.map((i) => merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name);
+    expect(exits).toEqual(["エレベーター専用口"]);
+    expect(j.itineraries[0].confidence).toBe("estimated");
+    expect(j.itineraries[0].boardCar).toBe(2);
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
@@ -201,13 +211,6 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     const cars = (n) => pending.boardingPositions.filter((b) => b.platformId === platform(n)).map((b) => b.carNumberFromFront);
     expect(cars(1)).toEqual([]);
     expect(cars(2)).toEqual([8]);
-  });
-
-  it("有楽町線の飯田橋は、ホーム側の飯田橋方面改札と地上側の中央改札をつなげない", () => {
-    const j = plan("江戸川橋", "飯田橋");
-    expect(j.ok).toBe(true);
-    expect(j.legs[0].lineName).toBe("東京メトロ有楽町線");
-    expect(j.itineraries).toEqual([]);
   });
 
   it("半蔵門線：押上方面の端が1号車・10両編成", () => {
