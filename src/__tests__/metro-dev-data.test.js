@@ -207,6 +207,15 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(j.itineraries[0].boardCar).toBe(4);
   });
 
+  it("銀座線の京橋は、エレベーター専用改札を銀座方面改札・明治屋方面改札の両方と推定でつなぐ（推定情報と示す）", () => {
+    const j = plan("銀座", "京橋");
+    expect(j.ok).toBe(true);
+    const exits = j.itineraries.map((i) => merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name);
+    expect(exits.sort()).toEqual(["2出入口(相互館110タワー)", "3出入口(東京スクエアガーデン)", "8出入口(京橋エドグラン)"]);
+    for (const i of j.itineraries) expect(i.confidence).toBe("estimated");
+    expect(j.itineraries[0].boardCar).toBe(3);
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
