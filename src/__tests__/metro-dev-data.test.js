@@ -251,6 +251,23 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(gates.map((n) => n.name)).toEqual(["三ノ輪交差点方面改札", "三ノ輪交差点方面改札"]);
   });
 
+  it("丸ノ内線の池袋は、中央通路西改札と中央通路東改札を推定でつなぐ（推定情報と示す）", () => {
+    const j = plan("新大塚", "池袋");
+    expect(j.legs[0].lineName).toBe("東京メトロ丸ノ内線");
+    expect(j.itineraries.map((i) => merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name)).toEqual(["34出入口"]);
+    expect(j.itineraries[0].confidence).toBe("estimated");
+    expect(j.itineraries[0].boardCar).toBe(6);
+  });
+
+  it("丸ノ内線の荻窪・新大塚は、どちらの改札へ行けるか書かれていないので、両方の改札と推定でつなぐ（推定情報と示す）", () => {
+    for (const [from, to, want] of [["南阿佐ケ谷", "荻窪", ["南口b", "西口"]], ["茗荷谷", "新大塚", ["1出入口", "2出入口"]], ["池袋", "新大塚", ["1出入口", "2出入口"]]]) {
+      const j = plan(from, to);
+      expect(j.legs[0].lineName, to).toBe("東京メトロ丸ノ内線");
+      expect(j.itineraries.map((i) => merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name).sort(), `${from}→${to}`).toEqual(want);
+      for (const i of j.itineraries) expect(i.confidence, to).toBe("estimated");
+    }
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
