@@ -275,6 +275,11 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(byExit["21出入口"]).toBe("official_documented");
   });
 
+  it("千代田線の北綾瀬は、南口改札と南改札・北口改札と北改札を同じ改札と推定でつなぐ（推定情報と示す）", () => {
+    const byExit = Object.fromEntries(plan("綾瀬", "北綾瀬").itineraries.map((i) => [merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name, i.confidence]));
+    expect(byExit).toEqual({ "地上": "official_documented", "エレベーター専用口": "estimated", "1出入口": "estimated" });
+  });
+
   it("有楽町線：和光市方面の端が1号車・10両編成", () => {
     const j = plan("江戸川橋", "護国寺");
     expect(j.ok).toBe(true);
