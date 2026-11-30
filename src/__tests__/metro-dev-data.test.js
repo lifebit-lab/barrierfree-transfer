@@ -80,6 +80,18 @@ describe.runIf(has)("東京メトロの開発用データ", () => {
   });
 });
 
+describe.runIf(has)("推定の区間の根拠（画面に出る文）", () => {
+  it("利用者向けの言い回しで書き、文末の句点は画面が足すので付けない", () => {
+    const notes = pending.segments.filter((s) => s.confidence === "estimated").map((s) => s.note);
+    expect(notes.length).toBeGreaterThan(0);
+    for (const n of notes) {
+      expect(n, n).toBeTruthy();
+      expect(n, n).not.toMatch(/EV|◎|つない/);
+      expect(n, n).not.toMatch(/。$/);
+    }
+  });
+});
+
 describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
   const plan = (from, to, profile = "baby") => planJourney(merged, network, `metro:${from}`, `metro:${to}`, { profile });
   const text = (j, i) => routeSteps(merged, i).map((s) => (s.via ? "[EV]" : s.place.name));

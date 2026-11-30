@@ -35,9 +35,9 @@ describe.runIf(has)("行程画面：乗る路線の切り替え", () => {
     expect(exitButton("永楽ビル").textContent).toContain("推定");
     expect(exitButton("オアゾビル").textContent).not.toContain("推定");
     // 最初の案内（中央改札・B2c）は公式資料どおりなので、根拠は出ない
-    expect(screen.queryByText(/西改札\(丸の内仲通り\)は同じ改札か/)).toBeNull();
+    expect(screen.queryByText(/西改札\(丸の内仲通り\)」が書き分けられていて/)).toBeNull();
     fireEvent.click(exitButton("永楽ビル"));
-    expect(screen.getByText(/西改札\(丸の内仲通り\)は同じ改札か/).textContent).toContain("現地で確かめてください");
+    expect(screen.getByText(/西改札\(丸の内仲通り\)」が書き分けられていて/).textContent).toContain("現地で確かめてください");
   });
 
   it("路線が1つなら切り替えを出さない", () => {
