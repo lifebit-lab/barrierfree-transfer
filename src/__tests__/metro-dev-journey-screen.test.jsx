@@ -29,6 +29,17 @@ describe.runIf(has)("行程画面：乗る路線の切り替え", () => {
     expect(screen.queryByText("8両編成なら6号車付近")).toBeNull();
   });
 
+  it("推定でつないだ区間には根拠を出し、ほかの出口の一覧では推定の出口に印を付ける（東西線の大手町）", () => {
+    render(<JourneyScreen graph={graph} fromId="metro:竹橋" toId="metro:大手町" profile="baby" live={live} />);
+    const exitButton = (name) => screen.getAllByRole("button").find((b) => b.textContent.includes(name));
+    expect(exitButton("永楽ビル").textContent).toContain("推定");
+    expect(exitButton("オアゾビル").textContent).not.toContain("推定");
+    // 最初の案内（中央改札・B2c）は公式資料どおりなので、根拠は出ない
+    expect(screen.queryByText(/西改札\(丸の内仲通り\)は同じ改札か/)).toBeNull();
+    fireEvent.click(exitButton("永楽ビル"));
+    expect(screen.getByText(/西改札\(丸の内仲通り\)は同じ改札か/).textContent).toContain("現地で確かめてください");
+  });
+
   it("路線が1つなら切り替えを出さない", () => {
     render(<JourneyScreen graph={graph} fromId="metro:北参道" toId="metro:明治神宮前" profile="baby" live={live} />);
     expect(screen.queryByText("乗る路線（同じ駅数で行けます）")).toBeNull();

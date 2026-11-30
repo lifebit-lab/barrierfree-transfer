@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ChevronRight, ExternalLink } from "lucide-react";
-import { S } from "../tokens";
+import { S, CONF5_COLOR } from "../tokens";
 import network from "../data/network.json";
 import { PROFILES } from "../data/profiles";
 import { ExitSign, ConfidenceTag } from "../components/Signs";
@@ -275,6 +275,9 @@ export default function JourneyScreen({ graph, fromId, toId, profile, live }) {
                           {x.kind === "exit" ? <ExitSign name={x.name} /> : <span>{x.name}</span>}
                           {sameName(x.name) && viaGate(o) && (
                             <span style={{ fontSize: 13, color: S.soft, fontWeight: 600 }}>{viaGate(o)}から</span>
+                          )}
+                          {o.confidence === "estimated" && (
+                            <span style={{ fontSize: 12, fontWeight: 800, color: CONF5_COLOR.estimated, border: `1px solid ${CONF5_COLOR.estimated}`, borderRadius: 4, padding: "0 6px" }}>推定</span>
                           )}
                         </span>
                         <span style={{ fontSize: 13, color: S.soft, fontWeight: 600 }}>

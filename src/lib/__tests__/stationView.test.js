@@ -22,6 +22,14 @@ describe("routeSteps", () => {
     Object.assign(g.segments.find((s) => s.id === "A-s2"), { fromNodeId: "A-gate", toNodeId: "A-ev1" });
     expect(routeSteps(g, route(g, "A-r1")).at(-1).place.id).toBe("A-exit1");
   });
+
+  it("推定の区間を通って着いた場所にだけ、根拠（区間の note）を添える", () => {
+    const g = structuredClone(sample);
+    Object.assign(g.segments.find((s) => s.id === "A-s2"), { confidence: "estimated", note: "同じ改札と推定" });
+    const steps = routeSteps(g, route(g, "A-r1"));
+    expect(steps.filter((s) => "guess" in s).map((s) => [s.place.id, s.guess])).toEqual([["A-gate", "同じ改札と推定"]]);
+    expect(routeSteps(sample, route(sample, "A-r1")).some((s) => "guess" in s)).toBe(false);
+  });
 });
 
 describe("exitsOfStation", () => {

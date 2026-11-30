@@ -60,15 +60,19 @@ export function stationLines(g, station) {
 export function routeSteps(g, route) {
   const { node, segment } = indexGraph(g);
   const path = [route.fromNodeId];
+  // 推定でつないだ区間（資料に書かれていないつながり）は、着いた場所に根拠（区間の note）を添える
+  const guesses = [null];
   let cur = route.fromNodeId;
   for (const id of route.segmentIds) {
     const s = segment.get(id);
     cur = s.fromNodeId === cur ? s.toNodeId : s.fromNodeId;
     path.push(cur);
+    guesses.push(s.confidence === "estimated" ? s.note ?? "" : null);
   }
-  return path.map((id) => {
+  return path.map((id, i) => {
     const n = node.get(id);
-    return n.kind === "elevator" ? { via: n } : { place: n };
+    if (n.kind === "elevator") return { via: n };
+    return guesses[i] == null ? { place: n } : { place: n, guess: guesses[i] };
   });
 }
 

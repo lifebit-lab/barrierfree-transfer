@@ -1,4 +1,4 @@
-import { S } from "../tokens";
+import { S, CONF5_COLOR } from "../tokens";
 import Pictogram from "./Pictogram";
 
 /* 移動の前後の場所の階から、進む向きに「B2F→B1F」と出す。どちらかの階が不明なら出さない */
@@ -27,7 +27,7 @@ export default function RouteList({ steps, stoppedIds = new Set() }) {
                 : <span style={{ width: 4, flex: 1, minHeight: 48, background: down ? S.alert : S.ink }} />}
               {s.place && !last && <span style={{ width: 4, flex: 1, background: S.ink }} />}
             </div>
-            <div style={{ padding: s.place ? "0 0 6px" : "6px 0", display: "flex", alignItems: "center", gap: 8, fontSize: s.place ? 17 : 14 }}>
+            <div style={{ padding: s.place ? "0 0 6px" : "6px 0", display: "flex", alignItems: "center", gap: 8, fontSize: s.place ? 17 : 14, flexWrap: "wrap" }}>
               <Pictogram kind={n.kind} size={s.place ? 22 : 18} />
               {s.place ? (
                 n.kind === "exit" ? <span style={{ fontWeight: 800 }}>{n.name}（地上）</span>
@@ -35,6 +35,11 @@ export default function RouteList({ steps, stoppedIds = new Set() }) {
               ) : (
                 <span style={{ color: down ? S.alert : S.ink, fontWeight: down ? 800 : 600 }}>
                   エレベーターで移動{floorsOf(steps, i)}{down && "　本日点検で停止"}
+                </span>
+              )}
+              {s.guess != null && (
+                <span style={{ flexBasis: "100%", borderLeft: `4px solid ${CONF5_COLOR.estimated}`, paddingLeft: 8, fontSize: 13, lineHeight: 1.6, color: S.soft }}>
+                  <span style={{ fontWeight: 800, color: S.ink }}>推定</span>　{s.guess ? `${s.guess}。` : "資料に書かれていないつながりです。"}現地で確かめてください。
                 </span>
               )}
             </div>
