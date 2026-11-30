@@ -288,6 +288,16 @@ describe("確度と状態（指示書7）", () => {
     expect(byExit(j, "甲x1").confidence).toBe("official_documented");
   });
 
+  it("段差なく通れるか分からない区間を含む行程は、確認済みと言わず、その旨の警告を付ける", () => {
+    const h = mini();
+    h.segments.find((s) => s.id === "甲walk").stepFreeStatus = "unknown";
+    const j = planJourney(h, network, "metro:乙", "metro:甲");
+    expect(byExit(j, "甲x2").status).toBe("partially_confirmed");
+    expect(byExit(j, "甲x2").warnings.map((w) => w.type)).toContain("step_free_unknown");
+    expect(byExit(j, "甲x1").status).toBe("confirmed");
+    expect(byExit(j, "甲x1").warnings.map((w) => w.type)).not.toContain("step_free_unknown");
+  });
+
   it("特殊設備を通るなら利用条件を添える（車椅子のみ）", () => {
     const h = mini();
     const s = h.segments.find((x) => x.id === "甲ev2:1");

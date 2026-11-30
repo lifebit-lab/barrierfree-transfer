@@ -45,6 +45,8 @@ function warningText(w) {
       return `${w.station}駅の乗換は、段差なしで乗り換えられるか確認できていません。`;
     case "transfer_route_not_detailed":
       return "乗換駅の構内の順路は、まだ載せていません。駅の案内表示に従ってください。";
+    case "step_free_unknown":
+      return "順路に、段差なく通れるか資料で確かめられていない区間があります（順路の「推定」の箇所）。";
     case "walk_on_platform":
       return `出発駅のエレベーターは${w.from}号車付近で、${w.to}号車付近まではホームを歩きます（${w.cars ? `${w.cars}両編成の場合。` : ""}距離は資料にありません）。`;
     default:

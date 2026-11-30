@@ -80,7 +80,23 @@ describe.runIf(has)("東京メトロの開発用データ", () => {
   });
 });
 
-describe.runIf(has)("推定の区間の根拠（画面に出る文）", () => {
+describe.runIf(has)("推定でつないだ区間", () => {
+  it("推定でつないだ区間は、段差なく通れるか分からない（unknown）とし、資料にある区間は確認済みのまま", () => {
+    const walks = pending.segments.filter((s) => s.id.includes(":walk:"));
+    for (const s of walks) expect(s.stepFreeStatus, s.id).toBe(s.confidence === "estimated" ? "unknown" : "confirmed");
+    expect(walks.some((s) => s.confidence === "estimated")).toBe(true);
+    expect(walks.some((s) => s.confidence !== "estimated")).toBe(true);
+  });
+
+  it("推定でつないだ区間を通る行程は確認済みと言わず、通らない行程は確認済みのまま（東西線の大手町）", () => {
+    const j = planJourney(merged, network, "metro:竹橋", "metro:大手町", { profile: "baby", lineId: "metro:T" });
+    const byExit = Object.fromEntries(j.itineraries.map((i) => [merged.nodes.find((n) => n.id === i.arrival.exitNodeId).name, i]));
+    expect(byExit["B1a出入口(永楽ビル)"].status).toBe("partially_confirmed");
+    expect(byExit["B1a出入口(永楽ビル)"].warnings.map((w) => w.type)).toContain("step_free_unknown");
+    expect(byExit["B2c出入口(オアゾビル)"].status).toBe("confirmed");
+    expect(byExit["B2c出入口(オアゾビル)"].warnings.map((w) => w.type)).not.toContain("step_free_unknown");
+  });
+
   it("利用者向けの言い回しで書き、文末の句点は画面が足すので付けない", () => {
     const notes = pending.segments.filter((s) => s.confidence === "estimated").map((s) => s.note);
     expect(notes.length).toBeGreaterThan(0);

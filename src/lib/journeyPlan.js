@@ -263,6 +263,8 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
     for (const l of legs) if (l.kind === "transfer" && l.stepFree !== true) warnings.push({ type: "transfer_unconfirmed", station: l.station });
     if (legs.length > 1) warnings.push({ type: "transfer_route_not_detailed" });
     const parts = [dep, arr].filter(Boolean);
+    // 段差なく通れるか資料で確かめられていない区間（推定でつないだ区間など）
+    if (parts.flatMap(segOf).some((s) => s.stepFreeStatus === "unknown")) warnings.push({ type: "step_free_unknown" });
     return {
       id: `${dep?.fromNodeId ?? "none"}|${arr.exitNodeId}`,
       departure: dep, arrival: arr,

@@ -155,10 +155,11 @@ for (const book of books) {
     });
 
     // ── 「同一階」「スロープ」の注記で歩いて行ける区間。ホームと改札の組が書かれていれば公式資料に記載、
-    //    改札名の方面から対応を推定したものは推定情報
+    //    改札名の方面から対応を推定したものは推定情報。推定のつながりは段差なしと確認できていないので unknown
     (s.walk ?? []).forEach((w, i) => addSeg({
       id: `${sid}:${lc}:walk:${i}`, fromNodeId: place(w.a), toNodeId: place(w.b), mode: w.mode ?? "walk",
-      stepFreeStatus: "confirmed", confidence: w.basis === "explicit" ? DOCUMENTED : "estimated", note: w.label,
+      stepFreeStatus: w.basis === "explicit" ? "confirmed" : "unknown",
+      confidence: w.basis === "explicit" ? DOCUMENTED : "estimated", note: w.label,
     }));
 
     // ── 車いす対応エスカレーター・階段昇降機：駅係員の対応が必要なので「条件付き」

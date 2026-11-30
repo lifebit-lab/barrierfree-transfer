@@ -36,8 +36,11 @@ describe.runIf(has)("行程画面：乗る路線の切り替え", () => {
     expect(exitButton("オアゾビル").textContent).not.toContain("推定");
     // 最初の案内（中央改札・B2c）は公式資料どおりなので、根拠は出ない
     expect(screen.queryByText(/西改札\(丸の内仲通り\)」が書き分けられていて/)).toBeNull();
+    expect(screen.queryByText(/段差なく通れるか資料で確かめられていない区間/)).toBeNull();
     fireEvent.click(exitButton("永楽ビル"));
     expect(screen.getByText(/西改札\(丸の内仲通り\)」が書き分けられていて/).textContent).toContain("現地で確かめてください");
+    // 確かさの欄の「次の点が未確認です」の下に、何が未確認かを出す
+    expect(screen.getByText(/段差なく通れるか資料で確かめられていない区間/)).toBeTruthy();
   });
 
   it("路線が1つなら切り替えを出さない", () => {
