@@ -172,10 +172,16 @@ const better = (a, b) =>
   (b.boardCar != null) - (a.boardCar != null) ||
   length(a) - length(b);
 
-/** 2つの行程案のどちらがよいか（負なら a）：案内できる → 地上へ出られる出口がある → 先頭の行程がよい */
+/** 確度の強い方が先（負なら a が強い） */
+const stronger = (a, b) => (a === b ? 0 : weakerConfidence(a, b) === a ? 1 : -1);
+
+/** 2つの行程案のどちらがよいか（負なら a）：案内できる → 地上へ出られる出口がある → 先頭の行程の確度が強い → 先頭の行程がよい */
 function comparePlans(a, b) {
   const has = (p) => p.ok && p.itineraries.length > 0;
-  return (b.ok - a.ok) || (has(b) - has(a)) || (has(a) && has(b) ? better(a.itineraries[0], b.itineraries[0]) : 0);
+  const d = (b.ok - a.ok) || (has(b) - has(a));
+  if (d || !has(a)) return d;
+  const [x, y] = [a.itineraries[0], b.itineraries[0]];
+  return stronger(x.confidence, y.confidence) || better(x, y);
 }
 
 /**
@@ -278,6 +284,8 @@ export function planJourney(g, net, fromId, toId, { profile = "wheel", blockedNo
       departureEv: dep?.ev ?? null, arrivalEv: arr.ev,
       conditions: parts.flatMap((r) => r.conditions),
       confidence: parts.flatMap(segOf).map((s) => s.confidence).reduce(weakerConfidence),
+      // 到着駅のホームから出口までの確度（出口ごとの違いを示すとき用）
+      arrivalConfidence: routeConfidence(segOf(arr)),
       // 出発側が無い、または乗換の構内移動が未確認なら、全体を確認済みと言わない
       status: !dep || legs.length > 1 ? "partially_confirmed"
         : [dep, arr].every((r) => r.routeStatus === "confirmed") ? "confirmed" : "partially_confirmed",

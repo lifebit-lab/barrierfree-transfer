@@ -43,6 +43,15 @@ describe.runIf(has)("行程画面：乗る路線の切り替え", () => {
     expect(screen.getByText(/段差なく通れるか資料で確かめられていない区間/)).toBeTruthy();
   });
 
+  it("ほかの出口の「推定」の印は、到着駅の出口までの確かさで決める（出発駅だけが推定なら付けない）", () => {
+    // 新大塚は推定でつないだ駅。後楽園のB1出入口へは公式資料どおり、6出入口へは推定でつないだ道
+    render(<JourneyScreen graph={graph} fromId="metro:新大塚" toId="metro:後楽園" profile="baby" live={live} />);
+    const buttons = screen.getAllByRole("button").filter((b) => /出入口|号車/.test(b.textContent) && b.getAttribute("aria-pressed") !== null);
+    const marked = buttons.filter((b) => b.textContent.includes("推定")).map((b) => b.textContent);
+    expect(marked.some((t) => t.includes("6"))).toBe(true);
+    expect(marked.some((t) => t.includes("メトロ・エム後楽園"))).toBe(false);
+  });
+
   it("路線が1つなら切り替えを出さない", () => {
     render(<JourneyScreen graph={graph} fromId="metro:北参道" toId="metro:明治神宮前" profile="baby" live={live} />);
     expect(screen.queryByText("乗る路線（同じ駅数で行けます）")).toBeNull();

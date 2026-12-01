@@ -278,7 +278,7 @@ export default function JourneyScreen({ graph, fromId, toId, profile, live }) {
                           {sameName(x.name) && viaGate(o) && (
                             <span style={{ fontSize: 13, color: S.soft, fontWeight: 600 }}>{viaGate(o)}から</span>
                           )}
-                          {o.confidence === "estimated" && (
+                          {o.arrivalConfidence === "estimated" && (
                             <span style={{ fontSize: 12, fontWeight: 800, color: CONF5_COLOR.estimated, border: `1px solid ${CONF5_COLOR.estimated}`, borderRadius: 4, padding: "0 6px" }}>推定</span>
                           )}
                         </span>

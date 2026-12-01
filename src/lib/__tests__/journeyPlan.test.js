@@ -288,6 +288,14 @@ describe("確度と状態（指示書7）", () => {
     expect(byExit(j, "甲x1").confidence).toBe("official_documented");
   });
 
+  it("出発駅だけが推定なら、行程全体は推定情報、到着駅のホームから出口までは公式資料に記載", () => {
+    const h = mini();
+    for (const s of h.segments) if (s.stationId === "metro:乙") s.confidence = "estimated";
+    const j = planJourney(h, network, "metro:乙", "metro:甲");
+    expect(byExit(j, "甲x1").confidence).toBe("estimated");
+    expect(byExit(j, "甲x1").arrivalConfidence).toBe("official_documented");
+  });
+
   it("段差なく通れるか分からない区間を含む行程は、確認済みと言わず、その旨の警告を付ける", () => {
     const h = mini();
     h.segments.find((s) => s.id === "甲walk").stepFreeStatus = "unknown";

@@ -434,6 +434,17 @@ describe.runIf(has)("行程（東京メトロ・開発用データ）", () => {
     expect(exits("baby")).toEqual({ "1出入口": "official_documented" });
   });
 
+  it("駅数が同じ路線のうち、路線を選ぶ前は確かさの強い案内の路線を出す（永田町→飯田橋は、推定の有楽町線より公式資料の南北線）", () => {
+    for (const [a, b] of [["永田町", "飯田橋"], ["飯田橋", "永田町"]]) {
+      const j = plan(a, b);
+      expect(j.lineOptions, `${a}→${b}`).toEqual(expect.arrayContaining(["metro:N", "metro:Y"]));
+      expect(j.legs[0].lineId, `${a}→${b}`).toBe("metro:N");
+      expect(j.itineraries[0].confidence, `${a}→${b}`).toBe("official_documented");
+      // 有楽町線を選べば、推定の案内（同じ号車でそろう）になる
+      expect(planJourney(merged, network, `metro:${a}`, `metro:${b}`, { profile: "baby", lineId: "metro:Y" }).itineraries[0].confidence).toBe("estimated");
+    }
+  });
+
   it("駅数が同じ路線が2つあれば、路線を選べる（指定した路線のホーム・号車で案内する）", () => {
     const j = plan("和光市", "池袋");
     expect(j.lineOptions).toEqual(["metro:F", "metro:Y"]);
