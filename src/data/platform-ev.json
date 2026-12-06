@@ -1,0 +1,281 @@
+{
+  "_note": "scripts/build-platform-ev.mjs が生成。手で編集しないこと。",
+  "_generated": {
+    "at": "2026-10-17T07:18:18.604Z",
+    "dataFetchedAt": "2026-10-11T11:10:23.619Z",
+    "coverage": "都営大江戸線12駅（国交省の構内データがある駅のみ）",
+    "caveat": "号車番号は出せない。1号車がどちら側かが公開データに無く、幾何計算でも決まらないため。",
+    "attribution": {
+      "name": "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 各駅）",
+      "license": "公共データ利用規約（第1.0版）",
+      "expires": "2027-03-12（公共交通オープンデータチャレンジ2026の限定公開）"
+    }
+  },
+  "stations": {
+    "麻布十番:E": {
+      "station": "麻布十番",
+      "lineId": "E",
+      "evPositionRatio": 0.57,
+      "zone": "center",
+      "text": "エレベーターはホームのほぼ中央（中央から約10m）にあります",
+      "centerOffsetM": 10,
+      "platformLengthM": 138,
+      "evCount": 2,
+      "spread": 0.018,
+      "floors": [
+        -6
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 麻布十番駅）。ホーム階の軌道（約138m）にエレベーター2箇所を射影して算出"
+      ]
+    },
+    "東新宿:E": {
+      "station": "東新宿",
+      "lineId": "E",
+      "evPositionRatio": 0.577,
+      "zone": "center",
+      "text": "エレベーターはホームのほぼ中央（中央から約10m）にあります",
+      "centerOffsetM": 10,
+      "platformLengthM": 134,
+      "evCount": 2,
+      "spread": 0.01,
+      "floors": [
+        -3
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 東新宿駅）。ホーム階の軌道（約134m）にエレベーター2箇所を射影して算出"
+      ]
+    },
+    "六本木:E": {
+      "station": "六本木",
+      "lineId": "E",
+      "evPositionRatio": null,
+      "zone": "outside",
+      "text": "エレベーターはホームの外、端から約51m離れた位置にあります。ホーム端まで歩く必要があります",
+      "centerOffsetM": 120,
+      "platformLengthM": 137,
+      "evCount": 6,
+      "spread": 0.042,
+      "floors": [
+        -7,
+        -5
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 六本木駅）。ホーム階の軌道（約137m）にエレベーター6箇所を射影して算出"
+      ]
+    },
+    "上野御徒町:E": {
+      "station": "上野御徒町",
+      "lineId": "E",
+      "evPositionRatio": 0.608,
+      "zone": "center",
+      "text": "エレベーターはホームのほぼ中央（中央から約16m）にあります",
+      "centerOffsetM": 16,
+      "platformLengthM": 148,
+      "evCount": 2,
+      "spread": 0.009,
+      "floors": [
+        -2
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 上野御徒町駅）。ホーム階の軌道（約148m）にエレベーター2箇所を射影して算出"
+      ]
+    },
+    "代々木:E": {
+      "station": "代々木",
+      "lineId": "E",
+      "evPositionRatio": 0.423,
+      "zone": "center",
+      "text": "エレベーターはホームのほぼ中央（中央から約11m）にあります",
+      "centerOffsetM": 11,
+      "platformLengthM": 137,
+      "evCount": 2,
+      "spread": 0.01,
+      "floors": [
+        -3
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 代々木駅）。ホーム階の軌道（約137m）にエレベーター2箇所を射影して算出"
+      ]
+    },
+    "青山一丁目:E": {
+      "station": "青山一丁目",
+      "lineId": "E",
+      "evPositionRatio": 0.44,
+      "zone": "center",
+      "text": "エレベーターはホームのほぼ中央（中央から約9m）にあります",
+      "centerOffsetM": 9,
+      "platformLengthM": 142,
+      "evCount": 2,
+      "spread": 0.012,
+      "floors": [
+        -5
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 青山一丁目駅）。ホーム階の軌道（約142m）にエレベーター2箇所を射影して算出"
+      ]
+    },
+    "赤羽橋:E": {
+      "station": "赤羽橋",
+      "lineId": "E",
+      "evPositionRatio": 0.525,
+      "zone": "center",
+      "text": "エレベーターはホームのほぼ中央（中央から約3m）にあります",
+      "centerOffsetM": 3,
+      "platformLengthM": 126,
+      "evCount": 2,
+      "spread": 0.01,
+      "floors": [
+        -2
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 赤羽橋駅）。ホーム階の軌道（約126m）にエレベーター2箇所を射影して算出"
+      ]
+    },
+    "大門:E": {
+      "station": "大門",
+      "lineId": "E",
+      "evPositionRatio": 0.374,
+      "zone": "center",
+      "text": "エレベーターはホームのほぼ中央（中央から約18m）にあります",
+      "centerOffsetM": 18,
+      "platformLengthM": 146,
+      "evCount": 2,
+      "spread": 0.013,
+      "floors": [
+        -5
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 大門駅）。ホーム階の軌道（約146m）にエレベーター2箇所を射影して算出"
+      ]
+    },
+    "国立競技場:E": {
+      "station": "国立競技場",
+      "lineId": "E",
+      "evPositionRatio": 0.546,
+      "zone": "center",
+      "text": "エレベーターはホームのほぼ中央（中央から約6m）にあります",
+      "centerOffsetM": 6,
+      "platformLengthM": 137,
+      "evCount": 4,
+      "spread": 0.074,
+      "floors": [
+        -3
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 国立競技場駅）。ホーム階の軌道（約137m）にエレベーター4箇所を射影して算出"
+      ]
+    },
+    "新宿:E": {
+      "station": "新宿",
+      "lineId": "E",
+      "evPositionRatio": 0.995,
+      "zone": "end",
+      "text": "エレベーターはホームの端寄り（中央から約69m）にあります",
+      "centerOffsetM": 69,
+      "platformLengthM": 139,
+      "evCount": 2,
+      "spread": 0.011,
+      "floors": [
+        -6
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 新宿駅）。ホーム階の軌道（約139m）にエレベーター2箇所を射影して算出"
+      ]
+    },
+    "新宿西口:E": {
+      "station": "新宿西口",
+      "lineId": "E",
+      "evPositionRatio": 0.423,
+      "zone": "center",
+      "text": "エレベーターはホームのほぼ中央（中央から約11m）にあります",
+      "centerOffsetM": 11,
+      "platformLengthM": 138,
+      "evCount": 2,
+      "spread": 0.007,
+      "floors": [
+        -4
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 新宿西口駅）。ホーム階の軌道（約138m）にエレベーター2箇所を射影して算出"
+      ]
+    },
+    "都庁前:E": {
+      "station": "都庁前",
+      "lineId": "E",
+      "evPositionRatio": 0.473,
+      "zone": "center",
+      "text": "エレベーターはホームのほぼ中央（中央から約4m）にあります",
+      "centerOffsetM": 4,
+      "platformLengthM": 139,
+      "evCount": 4,
+      "spread": 0.011,
+      "floors": [
+        -3
+      ],
+      "cars": 8,
+      "recommendedCar": null,
+      "doorNo": null,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ・構内地図データ（都営大江戸線 都庁前駅）。ホーム階の軌道（約139m）にエレベーター4箇所を射影して算出"
+      ]
+    }
+  }
+}

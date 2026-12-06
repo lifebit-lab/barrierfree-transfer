@@ -1,0 +1,2824 @@
+{
+  "_note": "scripts/build-network.mjs が生成。手で編集しないこと。",
+  "_generated": {
+    "at": "2026-10-15T15:04:51.687Z",
+    "timetableFetchedAt": "2026-10-15T15:04:48.819Z",
+    "attribution": [
+      {
+        "name": "公共交通オープンデータセンター／東京都交通局",
+        "license": "CC BY 4.0",
+        "used": "路線・駅・駅間所要時間",
+        "url": "https://www.odpt.org/"
+      },
+      {
+        "name": "東京都交通局 都営地下鉄駅基本情報",
+        "license": "CC BY",
+        "used": "駅の読み",
+        "url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000018d0000000053"
+      },
+      {
+        "name": "東京都交通局 地下鉄関連情報 バリアフリー設備一覧",
+        "license": "CC BY",
+        "used": "段差なし判定・ホーム形式・駅の連絡先",
+        "url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000018d0000000059"
+      },
+      {
+        "name": "国土交通省 歩行空間ネットワークデータ（都営大江戸線 各駅）",
+        "license": "公共データ利用規約（第1.0版）",
+        "used": "乗換の段差なし経路の実測",
+        "url": "https://ckan.hokonavi.go.jp/"
+      }
+    ],
+    "coverage": "都営地下鉄4路線（浅草線・三田線・新宿線・大江戸線）"
+  },
+  "lines": {
+    "A": {
+      "name": "都営浅草線",
+      "color": "#E85298",
+      "operator": "東京都交通局",
+      "cars": 8,
+      "note": "直通運転があり列車種別が多い（各駅停車以外は通過駅あり）",
+      "source": [
+        "東京都交通局 公表の路線カラー・編成両数"
+      ],
+      "ascending": "Northbound",
+      "descending": "Southbound"
+    },
+    "I": {
+      "name": "都営三田線",
+      "color": "#0079C2",
+      "operator": "東京都交通局",
+      "cars": null,
+      "note": "6両と8両が混在するため号車位置を断定できない",
+      "source": [
+        "東京都交通局 公表の路線カラー・編成両数"
+      ],
+      "ascending": "Northbound",
+      "descending": "Southbound"
+    },
+    "E": {
+      "name": "都営大江戸線",
+      "color": "#B6007A",
+      "operator": "東京都交通局",
+      "cars": 8,
+      "note": "全列車8両で統一",
+      "source": [
+        "東京都交通局 公表の路線カラー・編成両数"
+      ],
+      "ascending": "OuterLoop",
+      "descending": "InnerLoop"
+    },
+    "S": {
+      "name": "都営新宿線",
+      "color": "#6CBB5A",
+      "operator": "東京都交通局",
+      "cars": null,
+      "note": "8両と10両が混在するため号車位置を断定できない",
+      "source": [
+        "東京都交通局 公表の路線カラー・編成両数"
+      ],
+      "ascending": "Eastbound",
+      "descending": "Westbound"
+    }
+  },
+  "stations": {
+    "白山": {
+      "name": "白山",
+      "kana": "はくさん",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-13"
+      ],
+      "lat": 35.721682,
+      "lon": 139.752134,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3815-3923"
+    },
+    "西高島平": {
+      "name": "西高島平",
+      "kana": "にしたかしまだいら",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-27"
+      ],
+      "lat": 35.791965,
+      "lon": 139.645421,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3938-4688"
+    },
+    "本所吾妻橋": {
+      "name": "本所吾妻橋",
+      "kana": "ほんじょあづまばし",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-19"
+      ],
+      "lat": 35.708565,
+      "lon": 139.804397,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "相対式",
+      "tel": "03-3623-5440"
+    },
+    "蔵前": {
+      "name": "蔵前",
+      "kana": "くらまえ",
+      "lines": [
+        "A",
+        "E"
+      ],
+      "codes": [
+        "A-17",
+        "E-11"
+      ],
+      "lat": 35.703128,
+      "lon": 139.790858,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）",
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "相対式",
+      "tel": "03-3866-8770"
+    },
+    "浅草橋": {
+      "name": "浅草橋",
+      "kana": "あさくさばし",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-16"
+      ],
+      "lat": 35.697494,
+      "lon": 139.786335,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "島式",
+      "tel": "03-3866-8765"
+    },
+    "浅草": {
+      "name": "浅草",
+      "kana": "あさくさ",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-18"
+      ],
+      "lat": 35.70892,
+      "lon": 139.796542,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "相対式",
+      "tel": "03-3844-4689"
+    },
+    "大門": {
+      "name": "大門",
+      "kana": "だいもん",
+      "lines": [
+        "A",
+        "E"
+      ],
+      "codes": [
+        "A-09",
+        "E-20"
+      ],
+      "lat": 35.65687,
+      "lon": 139.754679,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）",
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "相対式",
+      "tel": "03-3433-5671"
+    },
+    "五反田": {
+      "name": "五反田",
+      "kana": "ごたんだ",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-05"
+      ],
+      "lat": 35.626878,
+      "lon": 139.723965,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "島式",
+      "tel": "03-3447-2981"
+    },
+    "東銀座": {
+      "name": "東銀座",
+      "kana": "ひがしぎんざ",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-11"
+      ],
+      "lat": 35.669915,
+      "lon": 139.76735,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "相対式",
+      "tel": "03-3542-2072"
+    },
+    "東日本橋": {
+      "name": "東日本橋",
+      "kana": "ひがしにほんばし",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-15"
+      ],
+      "lat": 35.692123,
+      "lon": 139.784886,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "相対式",
+      "tel": "03-3661-6225"
+    },
+    "馬込": {
+      "name": "馬込",
+      "kana": "まごめ",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-02"
+      ],
+      "lat": 35.596773,
+      "lon": 139.711884,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "島式",
+      "tel": "03-3773-4210"
+    },
+    "三田": {
+      "name": "三田",
+      "kana": "みた",
+      "lines": [
+        "A",
+        "I"
+      ],
+      "codes": [
+        "A-08",
+        "I-04"
+      ],
+      "lat": 35.646749,
+      "lon": 139.746877,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）",
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "島式",
+      "tel": "03-3452-1770"
+    },
+    "中延": {
+      "name": "中延",
+      "kana": "なかのぶ",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-03"
+      ],
+      "lat": 35.605274,
+      "lon": 139.713645,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "島式",
+      "tel": "03-3786-4634"
+    },
+    "日本橋": {
+      "name": "日本橋",
+      "kana": "にほんばし",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-13"
+      ],
+      "lat": 35.681796,
+      "lon": 139.775814,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "相対式",
+      "tel": "03-3272-2409"
+    },
+    "人形町": {
+      "name": "人形町",
+      "kana": "にんぎょうちょう",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-14"
+      ],
+      "lat": 35.686345,
+      "lon": 139.782276,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "島式",
+      "tel": "03-3662-5095"
+    },
+    "西馬込": {
+      "name": "西馬込",
+      "kana": "にしまごめ",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-01"
+      ],
+      "lat": 35.58705,
+      "lon": 139.706086,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "相対式",
+      "tel": "03-3775-9611"
+    },
+    "押上": {
+      "name": "押上",
+      "kana": "おしあげ",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-20"
+      ],
+      "lat": 35.710824,
+      "lon": 139.812993,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "島式2面",
+      "tel": "03-3622-5872"
+    },
+    "泉岳寺": {
+      "name": "泉岳寺",
+      "kana": "せんがくじ",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-07"
+      ],
+      "lat": 35.638715,
+      "lon": 139.739993,
+      "stepFree": false,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "stepFreeNote": "改札〜ホーム階にエレベーターの記載がない／改札〜ホーム階は階段昇降機で代替（駅員の操作が必要。ベビーカーや大型電動車椅子では利用できない場合がある）／1ルート確保の記載：○（※階段昇降機を含む）",
+      "platformType": "島式2面",
+      "tel": "03-3447-1769"
+    },
+    "新橋": {
+      "name": "新橋",
+      "kana": "しんばし",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-10"
+      ],
+      "lat": 35.665386,
+      "lon": 139.759338,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "相対式",
+      "tel": "03-3571-1693"
+    },
+    "高輪台": {
+      "name": "高輪台",
+      "kana": "たかなわだい",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-06"
+      ],
+      "lat": 35.631751,
+      "lon": 139.730384,
+      "stepFree": false,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "stepFreeNote": "改札〜ホーム階にエレベーターの記載がない／改札〜ホーム階は階段昇降機で代替（駅員の操作が必要。ベビーカーや大型電動車椅子では利用できない場合がある）／1ルート確保の記載：○（※階段昇降機を含む）",
+      "platformType": "島式",
+      "tel": "03-3447-2983"
+    },
+    "宝町": {
+      "name": "宝町",
+      "kana": "たからちょう",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-12"
+      ],
+      "lat": 35.675606,
+      "lon": 139.771966,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "相対式",
+      "tel": "03-3535-7606"
+    },
+    "戸越": {
+      "name": "戸越",
+      "kana": "とごし",
+      "lines": [
+        "A"
+      ],
+      "codes": [
+        "A-04"
+      ],
+      "lat": 35.614421,
+      "lon": 139.716315,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（A・2023-12公表）"
+      ],
+      "verifiedAt": "2023-12",
+      "platformType": "島式",
+      "tel": "03-3786-4635"
+    },
+    "蓮根": {
+      "name": "蓮根",
+      "kana": "はすね",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-23"
+      ],
+      "lat": 35.784262,
+      "lon": 139.678947,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3968-4417"
+    },
+    "日比谷": {
+      "name": "日比谷",
+      "kana": "ひびや",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-08"
+      ],
+      "lat": 35.676585,
+      "lon": 139.760274,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3211-1901"
+    },
+    "板橋区役所前": {
+      "name": "板橋区役所前",
+      "kana": "いたばしくやくしょまえ",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-18"
+      ],
+      "lat": 35.751372,
+      "lon": 139.71012,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "stepFreeNote": "1ルート確保の記載：目黒方面 A-1出口2タイプ、西高島平方面 A-2出口3タイプ",
+      "platformType": "相対式",
+      "tel": "03-3962-9348"
+    },
+    "板橋本町": {
+      "name": "板橋本町",
+      "kana": "いたばしほんちょう",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-19"
+      ],
+      "lat": 35.761309,
+      "lon": 139.705544,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3962-9349"
+    },
+    "神保町": {
+      "name": "神保町",
+      "kana": "じんぼうちょう",
+      "lines": [
+        "I",
+        "S"
+      ],
+      "codes": [
+        "I-10",
+        "S-06"
+      ],
+      "lat": 35.695331,
+      "lon": 139.758213,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）",
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3291-2755"
+    },
+    "春日": {
+      "name": "春日",
+      "kana": "かすが",
+      "lines": [
+        "I",
+        "E"
+      ],
+      "codes": [
+        "I-12",
+        "E-07"
+      ],
+      "lat": 35.709532,
+      "lon": 139.753287,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）",
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3815-3919"
+    },
+    "目黒": {
+      "name": "目黒",
+      "kana": "めぐろ",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-01"
+      ],
+      "lat": 35.633635,
+      "lon": 139.715444,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3493-5774"
+    },
+    "本蓮沼": {
+      "name": "本蓮沼",
+      "kana": "もとはすぬま",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-20"
+      ],
+      "lat": 35.768566,
+      "lon": 139.70241,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3968-4419"
+    },
+    "西巣鴨": {
+      "name": "西巣鴨",
+      "kana": "にしすがも",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-16"
+      ],
+      "lat": 35.743568,
+      "lon": 139.728703,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3917-0218"
+    },
+    "西台": {
+      "name": "西台",
+      "kana": "にしだい",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-24"
+      ],
+      "lat": 35.787074,
+      "lon": 139.672867,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3931-3600"
+    },
+    "御成門": {
+      "name": "御成門",
+      "kana": "おなりもん",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-06"
+      ],
+      "lat": 35.660774,
+      "lon": 139.751366,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3431-4521"
+    },
+    "大手町": {
+      "name": "大手町",
+      "kana": "おおてまち",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-09"
+      ],
+      "lat": 35.684093,
+      "lon": 139.762798,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3211-1962"
+    },
+    "千石": {
+      "name": "千石",
+      "kana": "せんごく",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-14"
+      ],
+      "lat": 35.727772,
+      "lon": 139.744984,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3945-2532"
+    },
+    "芝公園": {
+      "name": "芝公園",
+      "kana": "しばこうえん",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-05"
+      ],
+      "lat": 35.654186,
+      "lon": 139.74985,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3431-4524"
+    },
+    "志村坂上": {
+      "name": "志村坂上",
+      "kana": "しむらさかうえ",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-21"
+      ],
+      "lat": 35.776082,
+      "lon": 139.695097,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3968-4413"
+    },
+    "志村三丁目": {
+      "name": "志村三丁目",
+      "kana": "しむらさんちょうめ",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-22"
+      ],
+      "lat": 35.777468,
+      "lon": 139.685751,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3968-4415"
+    },
+    "新板橋": {
+      "name": "新板橋",
+      "kana": "しんいたばし",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-17"
+      ],
+      "lat": 35.748772,
+      "lon": 139.719808,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3962-9347"
+    },
+    "新高島平": {
+      "name": "新高島平",
+      "kana": "しんたかしまだいら",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-26"
+      ],
+      "lat": 35.790289,
+      "lon": 139.65405,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3938-4681"
+    },
+    "白金高輪": {
+      "name": "白金高輪",
+      "kana": "しろかねたかなわ",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-03"
+      ],
+      "lat": 35.643283,
+      "lon": 139.734344,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式2面",
+      "tel": "03-3449-4805"
+    },
+    "白金台": {
+      "name": "白金台",
+      "kana": "しろかねだい",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-02"
+      ],
+      "lat": 35.637851,
+      "lon": 139.726007,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-5420-1513"
+    },
+    "巣鴨": {
+      "name": "巣鴨",
+      "kana": "すがも",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-15"
+      ],
+      "lat": 35.733793,
+      "lon": 139.738154,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3917-0217"
+    },
+    "水道橋": {
+      "name": "水道橋",
+      "kana": "すいどうばし",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-11"
+      ],
+      "lat": 35.70346,
+      "lon": 139.755147,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3815-7068"
+    },
+    "高島平": {
+      "name": "高島平",
+      "kana": "たかしまだいら",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-25"
+      ],
+      "lat": 35.788908,
+      "lon": 139.661361,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式2面",
+      "tel": "03-3931-3491"
+    },
+    "内幸町": {
+      "name": "内幸町",
+      "kana": "うちさいわいちょう",
+      "lines": [
+        "I"
+      ],
+      "codes": [
+        "I-07"
+      ],
+      "lat": 35.669344,
+      "lon": 139.75533,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（I・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3591-6550"
+    },
+    "赤羽橋": {
+      "name": "赤羽橋",
+      "kana": "あかばねばし",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-21"
+      ],
+      "lat": 35.654985,
+      "lon": 139.743989,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3589-1656"
+    },
+    "青山一丁目": {
+      "name": "青山一丁目",
+      "kana": "あおやまいっちょうめ",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-24"
+      ],
+      "lat": 35.673067,
+      "lon": 139.723925,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3478-6763"
+    },
+    "麻布十番": {
+      "name": "麻布十番",
+      "kana": "あざぶじゅうばん",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-22"
+      ],
+      "lat": 35.656448,
+      "lon": 139.73633,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3589-2170"
+    },
+    "東中野": {
+      "name": "東中野",
+      "kana": "ひがしなかの",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-31"
+      ],
+      "lat": 35.70716,
+      "lon": 139.683112,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3361-9085"
+    },
+    "東新宿": {
+      "name": "東新宿",
+      "kana": "ひがししんじゅく",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-02"
+      ],
+      "lat": 35.697957,
+      "lon": 139.707434,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3202-0572"
+    },
+    "光が丘": {
+      "name": "光が丘",
+      "kana": "ひかりがおか",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-38"
+      ],
+      "lat": 35.758527,
+      "lon": 139.628901,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3976-6967"
+    },
+    "本郷三丁目": {
+      "name": "本郷三丁目",
+      "kana": "ほんごうさんちょうめ",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-08"
+      ],
+      "lat": 35.70751,
+      "lon": 139.760524,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3812-6921"
+    },
+    "飯田橋": {
+      "name": "飯田橋",
+      "kana": "いいだばし",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-06"
+      ],
+      "lat": 35.702952,
+      "lon": 139.745257,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-5689-4264"
+    },
+    "勝どき": {
+      "name": "勝どき",
+      "kana": "かちどき",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-17"
+      ],
+      "lat": 35.658934,
+      "lon": 139.777138,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3536-7441"
+    },
+    "清澄白河": {
+      "name": "清澄白河",
+      "kana": "きよすみしらかわ",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-14"
+      ],
+      "lat": 35.682355,
+      "lon": 139.798758,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式2面",
+      "tel": "03-5620-9854"
+    },
+    "国立競技場": {
+      "name": "国立競技場",
+      "kana": "こくりつきょうぎじょう",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-25"
+      ],
+      "lat": 35.679896,
+      "lon": 139.714667,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3746-0254"
+    },
+    "門前仲町": {
+      "name": "門前仲町",
+      "kana": "もんぜんなかちょう",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-15"
+      ],
+      "lat": 35.672772,
+      "lon": 139.795124,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-5620-2997"
+    },
+    "森下": {
+      "name": "森下",
+      "kana": "もりした",
+      "lines": [
+        "E",
+        "S"
+      ],
+      "codes": [
+        "E-13",
+        "S-11"
+      ],
+      "lat": 35.687926,
+      "lon": 139.798251,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）",
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3632-2404"
+    },
+    "中井": {
+      "name": "中井",
+      "kana": "なかい",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-32"
+      ],
+      "lat": 35.713935,
+      "lon": 139.686296,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-5330-2751"
+    },
+    "中野坂上": {
+      "name": "中野坂上",
+      "kana": "なかのさかうえ",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-30"
+      ],
+      "lat": 35.697887,
+      "lon": 139.682899,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3368-3129"
+    },
+    "練馬春日町": {
+      "name": "練馬春日町",
+      "kana": "ねりまかすがちょう",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-37"
+      ],
+      "lat": 35.75141,
+      "lon": 139.6403,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3999-1431"
+    },
+    "練馬": {
+      "name": "練馬",
+      "kana": "ねりま",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-35"
+      ],
+      "lat": 35.737411,
+      "lon": 139.654762,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-5999-8711"
+    },
+    "西新宿五丁目": {
+      "name": "西新宿五丁目",
+      "kana": "にししんじゅくごちょうめ",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-29"
+      ],
+      "lat": 35.689892,
+      "lon": 139.684545,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3377-9152"
+    },
+    "落合南長崎": {
+      "name": "落合南長崎",
+      "kana": "おちあいみなみながさき",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-33"
+      ],
+      "lat": 35.723435,
+      "lon": 139.683389,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-5982-3715"
+    },
+    "六本木": {
+      "name": "六本木",
+      "kana": "ろっぽんぎ",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-23"
+      ],
+      "lat": 35.664106,
+      "lon": 139.731354,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "上下式",
+      "tel": "03-3470-3318"
+    },
+    "両国": {
+      "name": "両国",
+      "kana": "りょうごく",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-12"
+      ],
+      "lat": 35.696807,
+      "lon": 139.797469,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3624-4070"
+    },
+    "新江古田": {
+      "name": "新江古田",
+      "kana": "しんえごた",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-34"
+      ],
+      "lat": 35.732579,
+      "lon": 139.670498,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3992-9536"
+    },
+    "新御徒町": {
+      "name": "新御徒町",
+      "kana": "しんおかちまち",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-10"
+      ],
+      "lat": 35.707009,
+      "lon": 139.782166,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3836-2218"
+    },
+    "新宿西口": {
+      "name": "新宿西口",
+      "kana": "しんじゅくにしぐち",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-01"
+      ],
+      "lat": 35.693367,
+      "lon": 139.699121,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-5389-2254"
+    },
+    "新宿": {
+      "name": "新宿",
+      "kana": "しんじゅく",
+      "lines": [
+        "E",
+        "S"
+      ],
+      "codes": [
+        "E-27",
+        "S-01"
+      ],
+      "lat": 35.688462,
+      "lon": 139.699019,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）",
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3299-7210"
+    },
+    "汐留": {
+      "name": "汐留",
+      "kana": "しおどめ",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-19"
+      ],
+      "lat": 35.663193,
+      "lon": 139.760225,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3573-1017"
+    },
+    "都庁前": {
+      "name": "都庁前",
+      "kana": "とちょうまえ",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-28"
+      ],
+      "lat": 35.690607,
+      "lon": 139.692677,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式2面",
+      "tel": "03-5322-0255"
+    },
+    "豊島園": {
+      "name": "豊島園",
+      "kana": "としまえん",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-36"
+      ],
+      "lat": 35.741711,
+      "lon": 139.649116,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3993-1329"
+    },
+    "築地市場": {
+      "name": "築地市場",
+      "kana": "つきじしじょう",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-18"
+      ],
+      "lat": 35.664919,
+      "lon": 139.766929,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-5565-8528"
+    },
+    "月島": {
+      "name": "月島",
+      "kana": "つきしま",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-16"
+      ],
+      "lat": 35.663757,
+      "lon": 139.783912,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3532-0348"
+    },
+    "上野御徒町": {
+      "name": "上野御徒町",
+      "kana": "うえのおかちまち",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-09"
+      ],
+      "lat": 35.707949,
+      "lon": 139.773351,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3834-6485"
+    },
+    "牛込神楽坂": {
+      "name": "牛込神楽坂",
+      "kana": "うしごめかぐらざか",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-05"
+      ],
+      "lat": 35.700911,
+      "lon": 139.735894,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-5228-5318"
+    },
+    "牛込柳町": {
+      "name": "牛込柳町",
+      "kana": "うしごめやなぎちょう",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-04"
+      ],
+      "lat": 35.699501,
+      "lon": 139.72504,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3207-1730"
+    },
+    "若松河田": {
+      "name": "若松河田",
+      "kana": "わかまつかわだ",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-03"
+      ],
+      "lat": 35.699188,
+      "lon": 139.718043,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3350-0441"
+    },
+    "代々木": {
+      "name": "代々木",
+      "kana": "よよぎ",
+      "lines": [
+        "E"
+      ],
+      "codes": [
+        "E-26"
+      ],
+      "lat": 35.683505,
+      "lon": 139.701603,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（E・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-5350-4773"
+    },
+    "曙橋": {
+      "name": "曙橋",
+      "kana": "あけぼのばし",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-03"
+      ],
+      "lat": 35.692402,
+      "lon": 139.722317,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3358-0401"
+    },
+    "馬喰横山": {
+      "name": "馬喰横山",
+      "kana": "ばくろよこやま",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-09"
+      ],
+      "lat": 35.69193,
+      "lon": 139.783006,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3661-4561"
+    },
+    "船堀": {
+      "name": "船堀",
+      "kana": "ふなぼり",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-17"
+      ],
+      "lat": 35.68376,
+      "lon": 139.863955,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3689-6121"
+    },
+    "浜町": {
+      "name": "浜町",
+      "kana": "はまちょう",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-10"
+      ],
+      "lat": 35.688601,
+      "lon": 139.787725,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3667-8351"
+    },
+    "東大島": {
+      "name": "東大島",
+      "kana": "ひがしおおじま",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-16"
+      ],
+      "lat": 35.689959,
+      "lon": 139.847255,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3636-6951"
+    },
+    "九段下": {
+      "name": "九段下",
+      "kana": "くだんした",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-05"
+      ],
+      "lat": 35.695546,
+      "lon": 139.751738,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3234-7621"
+    },
+    "市ヶ谷": {
+      "name": "市ヶ谷",
+      "kana": "いちがや",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-04"
+      ],
+      "lat": 35.69153,
+      "lon": 139.737588,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3234-6251"
+    },
+    "一之江": {
+      "name": "一之江",
+      "kana": "いちのえ",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-18"
+      ],
+      "lat": 35.685987,
+      "lon": 139.882586,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3656-3840"
+    },
+    "岩本町": {
+      "name": "岩本町",
+      "kana": "いわもとちょう",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-08"
+      ],
+      "lat": 35.695607,
+      "lon": 139.775115,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式2面",
+      "tel": "03-3255-8591"
+    },
+    "菊川": {
+      "name": "菊川",
+      "kana": "きくかわ",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-12"
+      ],
+      "lat": 35.688399,
+      "lon": 139.806057,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3634-5291"
+    },
+    "住吉": {
+      "name": "住吉",
+      "kana": "すみよし",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-13"
+      ],
+      "lat": 35.68904,
+      "lon": 139.815723,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "相対式",
+      "tel": "03-3634-5261"
+    },
+    "瑞江": {
+      "name": "瑞江",
+      "kana": "みずえ",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-19"
+      ],
+      "lat": 35.69351,
+      "lon": 139.8977,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3698-3351"
+    },
+    "本八幡": {
+      "name": "本八幡",
+      "kana": "もとやわた",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-21"
+      ],
+      "lat": 35.722819,
+      "lon": 139.926613,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "047-324-5000"
+    },
+    "西大島": {
+      "name": "西大島",
+      "kana": "にしおおじま",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-14"
+      ],
+      "lat": 35.689391,
+      "lon": 139.826231,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3636-6751"
+    },
+    "小川町": {
+      "name": "小川町",
+      "kana": "おがわまち",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-07"
+      ],
+      "lat": 35.695005,
+      "lon": 139.766449,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3251-3801"
+    },
+    "大島": {
+      "name": "大島",
+      "kana": "おおじま",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-15"
+      ],
+      "lat": 35.689752,
+      "lon": 139.834705,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式2面",
+      "tel": "03-3636-6851"
+    },
+    "新宿三丁目": {
+      "name": "新宿三丁目",
+      "kana": "しんじゅくさんちょうめ",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-02"
+      ],
+      "lat": 35.691016,
+      "lon": 139.706794,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3341-2931"
+    },
+    "篠崎": {
+      "name": "篠崎",
+      "kana": "しのざき",
+      "lines": [
+        "S"
+      ],
+      "codes": [
+        "S-20"
+      ],
+      "lat": 35.706022,
+      "lon": 139.903796,
+      "stepFree": true,
+      "confidence": "estimated",
+      "source": [
+        "東京都交通局 地下鉄関連情報 バリアフリー設備一覧（S・2024-01公表）"
+      ],
+      "verifiedAt": "2024-01",
+      "platformType": "島式",
+      "tel": "03-3698-2620"
+    }
+  },
+  "edges": [
+    {
+      "from": "西馬込",
+      "to": "馬込",
+      "lineId": "A",
+      "minutes": 2
+    },
+    {
+      "from": "馬込",
+      "to": "中延",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "中延",
+      "to": "戸越",
+      "lineId": "A",
+      "minutes": 2
+    },
+    {
+      "from": "戸越",
+      "to": "五反田",
+      "lineId": "A",
+      "minutes": 2
+    },
+    {
+      "from": "五反田",
+      "to": "高輪台",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "高輪台",
+      "to": "泉岳寺",
+      "lineId": "A",
+      "minutes": 3
+    },
+    {
+      "from": "泉岳寺",
+      "to": "三田",
+      "lineId": "A",
+      "minutes": 2
+    },
+    {
+      "from": "三田",
+      "to": "大門",
+      "lineId": "A",
+      "minutes": 2
+    },
+    {
+      "from": "大門",
+      "to": "新橋",
+      "lineId": "A",
+      "minutes": 2
+    },
+    {
+      "from": "新橋",
+      "to": "東銀座",
+      "lineId": "A",
+      "minutes": 2
+    },
+    {
+      "from": "東銀座",
+      "to": "宝町",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "宝町",
+      "to": "日本橋",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "日本橋",
+      "to": "人形町",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "人形町",
+      "to": "東日本橋",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "東日本橋",
+      "to": "浅草橋",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "浅草橋",
+      "to": "蔵前",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "蔵前",
+      "to": "浅草",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "浅草",
+      "to": "本所吾妻橋",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "本所吾妻橋",
+      "to": "押上",
+      "lineId": "A",
+      "minutes": 1
+    },
+    {
+      "from": "目黒",
+      "to": "白金台",
+      "lineId": "I",
+      "minutes": 2
+    },
+    {
+      "from": "白金台",
+      "to": "白金高輪",
+      "lineId": "I",
+      "minutes": 2
+    },
+    {
+      "from": "白金高輪",
+      "to": "三田",
+      "lineId": "I",
+      "minutes": 3
+    },
+    {
+      "from": "三田",
+      "to": "芝公園",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "芝公園",
+      "to": "御成門",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "御成門",
+      "to": "内幸町",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "内幸町",
+      "to": "日比谷",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "日比谷",
+      "to": "大手町",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "大手町",
+      "to": "神保町",
+      "lineId": "I",
+      "minutes": 2
+    },
+    {
+      "from": "神保町",
+      "to": "水道橋",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "水道橋",
+      "to": "春日",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "春日",
+      "to": "白山",
+      "lineId": "I",
+      "minutes": 2
+    },
+    {
+      "from": "白山",
+      "to": "千石",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "千石",
+      "to": "巣鴨",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "巣鴨",
+      "to": "西巣鴨",
+      "lineId": "I",
+      "minutes": 2
+    },
+    {
+      "from": "西巣鴨",
+      "to": "新板橋",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "新板橋",
+      "to": "板橋区役所前",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "板橋区役所前",
+      "to": "板橋本町",
+      "lineId": "I",
+      "minutes": 2
+    },
+    {
+      "from": "板橋本町",
+      "to": "本蓮沼",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "本蓮沼",
+      "to": "志村坂上",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "志村坂上",
+      "to": "志村三丁目",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "志村三丁目",
+      "to": "蓮根",
+      "lineId": "I",
+      "minutes": 2
+    },
+    {
+      "from": "蓮根",
+      "to": "西台",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "西台",
+      "to": "高島平",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "高島平",
+      "to": "新高島平",
+      "lineId": "I",
+      "minutes": 1
+    },
+    {
+      "from": "新高島平",
+      "to": "西高島平",
+      "lineId": "I",
+      "minutes": 2
+    },
+    {
+      "from": "都庁前",
+      "to": "新宿西口",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "新宿西口",
+      "to": "東新宿",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "東新宿",
+      "to": "若松河田",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "若松河田",
+      "to": "牛込柳町",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "牛込柳町",
+      "to": "牛込神楽坂",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "牛込神楽坂",
+      "to": "飯田橋",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "飯田橋",
+      "to": "春日",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "春日",
+      "to": "本郷三丁目",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "本郷三丁目",
+      "to": "上野御徒町",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "上野御徒町",
+      "to": "新御徒町",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "新御徒町",
+      "to": "蔵前",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "蔵前",
+      "to": "両国",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "両国",
+      "to": "森下",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "森下",
+      "to": "清澄白河",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "清澄白河",
+      "to": "門前仲町",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "門前仲町",
+      "to": "月島",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "月島",
+      "to": "勝どき",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "勝どき",
+      "to": "築地市場",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "築地市場",
+      "to": "汐留",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "汐留",
+      "to": "大門",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "大門",
+      "to": "赤羽橋",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "赤羽橋",
+      "to": "麻布十番",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "麻布十番",
+      "to": "六本木",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "六本木",
+      "to": "青山一丁目",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "青山一丁目",
+      "to": "国立競技場",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "国立競技場",
+      "to": "代々木",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "代々木",
+      "to": "新宿",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "新宿",
+      "to": "都庁前",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "都庁前",
+      "to": "西新宿五丁目",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "西新宿五丁目",
+      "to": "中野坂上",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "中野坂上",
+      "to": "東中野",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "東中野",
+      "to": "中井",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "中井",
+      "to": "落合南長崎",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "落合南長崎",
+      "to": "新江古田",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "新江古田",
+      "to": "練馬",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "練馬",
+      "to": "豊島園",
+      "lineId": "E",
+      "minutes": 1
+    },
+    {
+      "from": "豊島園",
+      "to": "練馬春日町",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "練馬春日町",
+      "to": "光が丘",
+      "lineId": "E",
+      "minutes": 2
+    },
+    {
+      "from": "新宿",
+      "to": "新宿三丁目",
+      "lineId": "S",
+      "minutes": 1
+    },
+    {
+      "from": "新宿三丁目",
+      "to": "曙橋",
+      "lineId": "S",
+      "minutes": 2
+    },
+    {
+      "from": "曙橋",
+      "to": "市ヶ谷",
+      "lineId": "S",
+      "minutes": 2
+    },
+    {
+      "from": "市ヶ谷",
+      "to": "九段下",
+      "lineId": "S",
+      "minutes": 1
+    },
+    {
+      "from": "九段下",
+      "to": "神保町",
+      "lineId": "S",
+      "minutes": 1
+    },
+    {
+      "from": "神保町",
+      "to": "小川町",
+      "lineId": "S",
+      "minutes": 2
+    },
+    {
+      "from": "小川町",
+      "to": "岩本町",
+      "lineId": "S",
+      "minutes": 1
+    },
+    {
+      "from": "岩本町",
+      "to": "馬喰横山",
+      "lineId": "S",
+      "minutes": 2
+    },
+    {
+      "from": "馬喰横山",
+      "to": "浜町",
+      "lineId": "S",
+      "minutes": 1
+    },
+    {
+      "from": "浜町",
+      "to": "森下",
+      "lineId": "S",
+      "minutes": 1
+    },
+    {
+      "from": "森下",
+      "to": "菊川",
+      "lineId": "S",
+      "minutes": 1
+    },
+    {
+      "from": "菊川",
+      "to": "住吉",
+      "lineId": "S",
+      "minutes": 1
+    },
+    {
+      "from": "住吉",
+      "to": "西大島",
+      "lineId": "S",
+      "minutes": 1
+    },
+    {
+      "from": "西大島",
+      "to": "大島",
+      "lineId": "S",
+      "minutes": 1
+    },
+    {
+      "from": "大島",
+      "to": "東大島",
+      "lineId": "S",
+      "minutes": 2
+    },
+    {
+      "from": "東大島",
+      "to": "船堀",
+      "lineId": "S",
+      "minutes": 2
+    },
+    {
+      "from": "船堀",
+      "to": "一之江",
+      "lineId": "S",
+      "minutes": 2
+    },
+    {
+      "from": "一之江",
+      "to": "瑞江",
+      "lineId": "S",
+      "minutes": 2
+    },
+    {
+      "from": "瑞江",
+      "to": "篠崎",
+      "lineId": "S",
+      "minutes": 2
+    },
+    {
+      "from": "篠崎",
+      "to": "本八幡",
+      "lineId": "S",
+      "minutes": 3
+    }
+  ],
+  "transfers": [
+    {
+      "fromStation": "蔵前",
+      "fromLine": "A",
+      "toStation": "蔵前",
+      "toLine": "E",
+      "minutes": 10,
+      "distanceM": null,
+      "stepFree": null,
+      "confidence": "unknown",
+      "verifiedAt": null,
+      "source": [
+        "乗換経路が未収録。所要10分は安全側に倒した既定値で、段差なしかも未確認"
+      ]
+    },
+    {
+      "fromStation": "大門",
+      "fromLine": "A",
+      "toStation": "大門",
+      "toLine": "E",
+      "minutes": 5,
+      "distanceM": 106,
+      "stepFree": true,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ（都営大江戸線 大門駅）。車椅子で通れるリンクのみの最短経路 約106m を 徒歩40m/分＋EV待ち2分 で換算"
+      ]
+    },
+    {
+      "fromStation": "東日本橋",
+      "fromLine": "A",
+      "toStation": "馬喰横山",
+      "toLine": "S",
+      "minutes": 10,
+      "distanceM": null,
+      "stepFree": null,
+      "confidence": "unknown",
+      "verifiedAt": null,
+      "source": [
+        "乗換経路が未収録。所要10分は安全側に倒した既定値で、段差なしかも未確認"
+      ]
+    },
+    {
+      "fromStation": "三田",
+      "fromLine": "A",
+      "toStation": "三田",
+      "toLine": "I",
+      "minutes": 10,
+      "distanceM": null,
+      "stepFree": null,
+      "confidence": "unknown",
+      "verifiedAt": null,
+      "source": [
+        "乗換経路が未収録。所要10分は安全側に倒した既定値で、段差なしかも未確認"
+      ]
+    },
+    {
+      "fromStation": "神保町",
+      "fromLine": "I",
+      "toStation": "神保町",
+      "toLine": "S",
+      "minutes": 10,
+      "distanceM": null,
+      "stepFree": null,
+      "confidence": "unknown",
+      "verifiedAt": null,
+      "source": [
+        "乗換経路が未収録。所要10分は安全側に倒した既定値で、段差なしかも未確認"
+      ]
+    },
+    {
+      "fromStation": "春日",
+      "fromLine": "E",
+      "toStation": "春日",
+      "toLine": "I",
+      "minutes": 10,
+      "distanceM": null,
+      "stepFree": null,
+      "confidence": "unknown",
+      "verifiedAt": null,
+      "source": [
+        "乗換経路が未収録。所要10分は安全側に倒した既定値で、段差なしかも未確認"
+      ]
+    },
+    {
+      "fromStation": "森下",
+      "fromLine": "E",
+      "toStation": "森下",
+      "toLine": "S",
+      "minutes": 10,
+      "distanceM": null,
+      "stepFree": null,
+      "confidence": "unknown",
+      "verifiedAt": null,
+      "source": [
+        "乗換経路が未収録。所要10分は安全側に倒した既定値で、段差なしかも未確認"
+      ]
+    },
+    {
+      "fromStation": "新宿",
+      "fromLine": "E",
+      "toStation": "新宿",
+      "toLine": "S",
+      "minutes": 10,
+      "distanceM": 296,
+      "stepFree": true,
+      "confidence": "estimated",
+      "verifiedAt": "2026-10",
+      "source": [
+        "国土交通省 歩行空間ネットワークデータ（都営大江戸線 新宿駅）。車椅子で通れるリンクのみの最短経路 約296m を 徒歩40m/分＋EV待ち2分 で換算"
+      ]
+    }
+  ]
+}

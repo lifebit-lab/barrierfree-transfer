@@ -1,0 +1,270 @@
+{
+  "fetchedAt": "2026-10-11T11:10:23.619Z",
+  "source": "https://ckan.hokonavi.go.jp/api/3/action",
+  "stations": [
+    {
+      "package": "mlit_station_oedo_azabu-juban",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 麻布十番駅）",
+      "license": "公共データ利用規約(第1.0版）",
+      "organization": "国土交通省",
+      "modified": "2026-09-29T00:42:43.304601",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/c12b859f-d53a-440c-99f7-7309ff851a8d/resource/a9d65944-4c99-4e2b-9984-fa82b528abc9/download/nwd_oedo_azabu-juban_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 麻布十番駅）［GeoJSON形式］",
+          "bytes": 37125
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/c12b859f-d53a-440c-99f7-7309ff851a8d/resource/5ce2b482-a02b-498f-9ccf-b4f48f0ac363/download/stationmap_oedo_azabu-juban_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 麻布十番駅）［GeoJSON形式］",
+          "bytes": 44093
+        }
+      ]
+    },
+    {
+      "package": "mlit_station_oedo_higashi-shinjuku",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 東新宿駅）",
+      "license": "公共データ利用規約(第1.0版）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:33:10.188727",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/e45cf561-c947-4d0c-95b5-b4c31207dc08/resource/84a2a4e6-22d8-4fba-b84c-8be8c44fb09b/download/nwd_oedo_higashi-shinjuku_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 東新宿駅）［GeoJSON形式］",
+          "bytes": 19341
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/e45cf561-c947-4d0c-95b5-b4c31207dc08/resource/972012d7-2b6d-4fe4-8f7b-3304f2434c7e/download/stationmap_oedo_higashi-shinjuku_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 東新宿駅）［GeoJSON形式］",
+          "bytes": 30834
+        }
+      ]
+    },
+    {
+      "package": "mlit_station_oedo_roppongi",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 六本木駅）",
+      "license": "（ライセンス欄は空。本文の記載に従う）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:33:19.577447",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/dab17927-f6d9-4410-aaec-c5918860324c/resource/0f32c968-826f-49cb-8ec6-f4b135021353/download/nwd_oedo_roppongi_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 六本木駅）［GeoJSON形式］",
+          "bytes": 47215
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/dab17927-f6d9-4410-aaec-c5918860324c/resource/e16cd615-a618-4ca6-90d8-18a2d6b9ed8b/download/stationmap_oedo_roppongi_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 六本木駅）［GeoJSON形式］",
+          "bytes": 61817
+        }
+      ]
+    },
+    {
+      "package": "mlit_station_oedo_ueno-okachimachi",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 上野御徒町駅）",
+      "license": "（ライセンス欄は空。本文の記載に従う）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:33:27.969743",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/2e382ada-db20-4aa8-a48c-3cb8673c7db2/resource/6a7fe02a-fec1-459e-9e44-846992ba6692/download/nwd_oedo_ueno-okachimachi_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 上野御徒町駅）［GeoJSON形式］",
+          "bytes": 43544
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/2e382ada-db20-4aa8-a48c-3cb8673c7db2/resource/eadff356-e66c-49ed-b467-a450c6453a12/download/stationmap_oedo_ueno-okachimachi_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 上野御徒町駅）［GeoJSON形式］",
+          "bytes": 51173
+        }
+      ]
+    },
+    {
+      "package": "mlit_station_oedo_yoyogi",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 代々木駅）",
+      "license": "（ライセンス欄は空。本文の記載に従う）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:33:36.508190",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/573faa86-9665-43e9-8435-4940f1749cd5/resource/0f8640e1-8d05-40e4-8be5-8302e8bc03aa/download/nwd_oedo_yoyogi_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 代々木駅）［GeoJSON形式］",
+          "bytes": 24278
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/573faa86-9665-43e9-8435-4940f1749cd5/resource/83b704c0-f009-4034-b1ac-854be697e509/download/stationmap_oedo_yoyogi_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 代々木駅）［GeoJSON形式］",
+          "bytes": 31373
+        }
+      ]
+    },
+    {
+      "package": "oedo_aoyama-itchome",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 青山一丁目駅）",
+      "license": "公共データ利用規約(第1.0版）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:32:33.490271",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/ea3daead-46e4-41f8-a18e-e1f65f8835a6/resource/5b825bb9-886a-4f38-a1a9-1595497660b6/download/nwd_oedo_aoyama-itchome_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 青山一丁目駅）［GeoJSON形式］",
+          "bytes": 47705
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/ea3daead-46e4-41f8-a18e-e1f65f8835a6/resource/302b2dda-3835-4737-9b93-86d1b3ac4af3/download/stationmap_oedo_aoyama-itchome_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 青山一丁目駅）［GeoJSON形式］",
+          "bytes": 55457
+        }
+      ]
+    },
+    {
+      "package": "station_oedo_akanabebashi",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 赤羽橋駅）",
+      "license": "公共データ利用規約(第1.0版）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:32:24.455304",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/b544bc33-b4bf-416c-949e-edc257989db0/resource/a2d42479-5cbc-4c0b-8a67-b41b66570942/download/nwd_oedo_akabanebashi_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 赤羽橋駅）［GeoJSON形式］",
+          "bytes": 22094
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/b544bc33-b4bf-416c-949e-edc257989db0/resource/3ffefd6c-2066-42d3-8bca-ec2bf39c1262/download/stationmap_oedo_akabanebashi_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 赤羽橋駅）［GeoJSON形式］",
+          "bytes": 31845
+        }
+      ]
+    },
+    {
+      "package": "station_oedo_daimon",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 大門駅）",
+      "license": "公共データ利用規約(第1.0版）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:32:14.673767",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/a00afe74-d687-42d0-9ca3-65b111249063/resource/f4af3c4d-7a15-4036-ae36-3133c1206d81/download/nwd_oedo_daimon_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 大門駅）［GeoJSON形式］",
+          "bytes": 60735
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/a00afe74-d687-42d0-9ca3-65b111249063/resource/c8f3b4b6-0186-4986-acf8-e454c821e0cb/download/stationmap_oedo_daimon_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 大門駅）［GeoJSON形式］",
+          "bytes": 81299
+        }
+      ]
+    },
+    {
+      "package": "station_oedo_kokuritsu-kyogijo",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 国立競技場駅）",
+      "license": "公共データ利用規約(第1.0版）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:32:42.799324",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/1108976a-8642-452e-8d2e-ed2ca6a71f71/resource/3e8e93e6-9782-47fb-99e3-e625826019a4/download/nwd_oedo_kokuritsu-kyogijo_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 国立競技場駅）［GeoJSON形式］",
+          "bytes": 54930
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/1108976a-8642-452e-8d2e-ed2ca6a71f71/resource/c103d9fe-cd30-4e59-bdaf-d54c7e9ede76/download/stationmap_oedo_kokuritsu-kyogijo_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 国立競技場駅）［GeoJSON形式］",
+          "bytes": 56183
+        }
+      ]
+    },
+    {
+      "package": "station_oedo_shinjuku",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 新宿駅）",
+      "license": "公共データ利用規約(第1.0版）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:31:54.481330",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/2d8ff84b-f110-41ad-b5e5-7b8ec9c6cb45/resource/d4519a9a-917a-4de8-9104-83e21246c04c/download/nwd_oedo_shinjuku_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 新宿駅）［GeoJSON形式］",
+          "bytes": 42909
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/2d8ff84b-f110-41ad-b5e5-7b8ec9c6cb45/resource/9c5ecc7b-a6e4-4d92-978c-9b66ca642172/download/stationmap_oedo_shinjuku_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 新宿駅）［GeoJSON形式］",
+          "bytes": 74513
+        }
+      ]
+    },
+    {
+      "package": "station_oedo_shinjukunishiguchi",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 新宿西口駅）",
+      "license": "公共データ利用規約(第1.0版）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:32:05.132610",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/4200135e-9754-4974-a371-bd47bdb6a530/resource/1ad0189f-f289-4ba0-8bf4-b7a76420a845/download/nwd_oedo_shinjuku-nishiguchi_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 新宿西口駅）［GeoJSON形式］",
+          "bytes": 41726
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/4200135e-9754-4974-a371-bd47bdb6a530/resource/b0251aca-5a90-469f-9cc0-4c981c1d2e8f/download/stationmap_oedo_shinjuku-nishiguchi_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 新宿西口駅）［GeoJSON形式］",
+          "bytes": 54859
+        }
+      ]
+    },
+    {
+      "package": "station_oedo_tochomae",
+      "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 都庁前駅）",
+      "license": "公共データ利用規約(第1.0版）",
+      "organization": "国土交通省",
+      "modified": "2026-09-17T02:32:52.099390",
+      "expiresNote": "公共交通オープンデータチャレンジ2026の限定公開（2027-03-12まで）",
+      "files": [
+        {
+          "kind": "nwd",
+          "url": "https://ckan.hokonavi.go.jp/dataset/0497448d-15ca-44be-b27b-89d99f83c85d/resource/34a413dc-2859-4cb8-b460-b0216d646c5d/download/nwd_oedo_tochomae_geojson.zip",
+          "name": "歩行空間ネットワークデータ（都営地下鉄大江戸線 都庁前駅）［GeoJSON形式］",
+          "bytes": 48600
+        },
+        {
+          "kind": "stationmap",
+          "url": "https://ckan.hokonavi.go.jp/dataset/0497448d-15ca-44be-b27b-89d99f83c85d/resource/30a2e7a1-bfdc-45a5-b502-dac80950f936/download/stationmap_oedo_tochomae_geojson.zip",
+          "name": "構内地図データ（都営地下鉄大江戸線 都庁前駅）［GeoJSON形式］",
+          "bytes": 87829
+        }
+      ]
+    }
+  ]
+}

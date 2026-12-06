@@ -28,4 +28,20 @@ dist-ssr
 .claude/.cache/
 
 # 取り込み元の生データ（容量大・非コミット。正規化後JSONのみコミット）
-data-src/
+# ディレクトリ指定だとGitが中に降りず例外が効かないため data-src/* とする
+data-src/*
+
+# 例外：大江戸線12駅の構内データは2027-03-12に公開終了し再取得できないため保全する
+# （5.8MB → Git内部のzlib圧縮で約1.0MB）
+!data-src/hokonavi-oedo/
+
+# 許諾待ちの資料（バリアフリー便利帳）から作った開発用データ。許諾が下りるまでコミットも公開もしない。
+# 元の書き起こし（data-src/binran/）は上の data-src/* で対象外になっている
+src/data/station-graph.pending.json
+
+# 例外：都営のEV点検CSVは配布元が毎月上書きし、当月に点検があるEVしか載らない。
+# 月ごとに残して蓄積しないと出口とEVの対応が揃わない（1か月約31KB）
+!data-src/toei-ev-inspection/
+
+# wrangler のローカル実行状態（miniflare / ローカルKV）
+.wrangler/
